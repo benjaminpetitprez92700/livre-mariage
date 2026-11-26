@@ -1,0 +1,17 @@
+LE LIVRE DU MARIAGE — Benjamin & Clara — Samedi 21 novembre 2026
+
+Pour l'ouvrir :
+  1. Décompresser le fichier .zip (clic droit > « Extraire tout… »)
+  2. Ouvrir le dossier obtenu
+  3. Double-cliquer sur « index.html » : le livre s'ouvre dans le navigateur
+     (Chrome, Edge ou Firefox de préférence)
+
+Conseils :
+  - Mettre le son et passer en plein écran (bouton en bas à droite)
+  - « Feuilleter » pour tourner les pages soi-même (clic, flèches du clavier)
+  - « Lecture automatique » pour que le livre se tourne tout seul
+  - Survoler une photo puis cliquer sur la loupe pour la voir en grand
+  - Barre espace : pause / reprise
+
+Il faut garder le dossier « media » à côté de « index.html », sinon les photos,
+les vidéos et la musique ne s'afficheront pas.

@@ -1,0 +1,5 @@
+# fichiers de travail, inutiles en ligne
+serveur.ps1
+planches/
+media/*.tsv
+*.tmp.*

@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Le livre du mariage — Benjamin & Clara">
+<meta property="og:description" content="Samedi 21 novembre 2026 · Forest-l’Abbaye">
+<meta property="og:image" content="media/photos/p026.jpg">
+<title>Le livre du mariage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --W:560px; --H:760px;
+  --night:#101a15; --green:#1d2b23; --green2:#27392e;
+  --gold:#c9a35b; --gold2:#ecd8a4; --paper:#f6f0e3; --paper2:#efe6d3;
+  --ink:#3a3027; --ink2:#7a6a58; --rust:#a4532f;
+  --serif:"Cormorant Garamond",Garamond,Georgia,serif;
+  --script:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;
+  --hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--ink);font-family:var(--serif)}
+body{background:radial-gradient(ellipse at 50% 40%,#2a3a2f 0%,#16221b 55%,#0b120e 100%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- scène ---------- */
+#leaves{position:fixed;inset:0;pointer-events:none;z-index:0}
+/* décor de forêt d'automne */
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none;transition:filter 2.5s ease}
+#scene svg{position:absolute;inset:0;width:100%;height:100%}
+#scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(6,10,8,.55) 80%,rgba(4,7,5,.85) 100%)}
+/* livre ouvert : on assombrit le décor avec un simple voile et on fige ses animations (plus fluide pour les vidéos) */
+#scene::before{content:"";position:absolute;inset:0;z-index:2;background:rgba(8,12,10,.55);opacity:0;transition:opacity 2.5s ease}
+body.started #scene::before{opacity:1}
+body.started #scene *,body.started #scene canvas{animation-play-state:paused!important}
+body.started #leaves{opacity:.6}
+.bgphoto{position:absolute;inset:-2%;background:#1a120c url("media/photos/p023.jpg") 50% 62%/cover no-repeat;animation:bgkb 40s ease-in-out infinite alternate}
+@keyframes bgkb{from{transform:scale(1)}to{transform:scale(1.06) translate(-1%,-.5%)}}
+.rtree{position:absolute;bottom:-2vh}
+.rtree.l{left:-58vh}
+.rtree.r{right:-62vh;transform:scaleX(-1)}
+.rtree canvas{display:block;transform-origin:50% 100%;animation:sway 10s ease-in-out infinite alternate;filter:drop-shadow(0 0 30px rgba(0,0,0,.35))}
+.rtree.r canvas{animation-duration:12.5s;animation-delay:-5s}
+.tree{animation:sway 9s ease-in-out infinite alternate}
+.tree.b{animation-duration:11s;animation-delay:-4s}
+.tree.c{animation-duration:13s;animation-delay:-7s}
+@keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.7deg)}}
+.fog{animation:fog 40s linear infinite alternate}
+@keyframes fog{from{transform:translateX(-80px)}to{transform:translateX(80px)}}
+.rays{mix-blend-mode:screen;animation:rays 12s ease-in-out infinite alternate}
+@keyframes rays{from{opacity:.35}to{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.tree,.fog,.rays{animation:none}}
+#stage{position:fixed;inset:0;display:grid;place-items:center;z-index:1;overflow:hidden;touch-action:pan-y}
+#scaler{transition:transform 1.2s ease}
+#scaler{width:calc(var(--W)*2);height:var(--H);transform-origin:50% 50%;flex:none}
+#persp{width:100%;height:100%;perspective:2600px;perspective-origin:50% 40%}
+#book{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 2.6s cubic-bezier(.45,.05,.35,1)}
+.bshadow{position:absolute;top:0;height:100%;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 8px 18px rgba(0,0,0,.4);transition:left 2.6s cubic-bezier(.45,.05,.35,1),width 2.6s cubic-bezier(.45,.05,.35,1);transform:translateZ(-2px)}
+
+.leaf{position:absolute;left:var(--W);top:0;width:var(--W);height:var(--H);transform-origin:left center;transform-style:preserve-3d}
+.leaf.flipped{transform:rotateY(-180deg)}
+/* tournage voluptueux : la page se soulève, se courbe, passe, puis retombe avec un petit rebond */
+/* tournage simple, lent, avec la page qui se tord un peu en passant */
+.leaf.turnF{animation:turnF 2.6s cubic-bezier(.45,.05,.35,1) forwards}
+.leaf.turnB{animation:turnB 2.6s cubic-bezier(.45,.05,.35,1) forwards}
+.leaf.fast.turnF,.leaf.fast.turnB{animation-duration:.6s}
+@keyframes turnF{0%{transform:rotateY(0)}50%{transform:rotateY(-90deg) skewY(-4deg)}100%{transform:rotateY(-180deg)}}
+@keyframes turnB{0%{transform:rotateY(-180deg)}50%{transform:rotateY(-90deg) skewY(4deg)}100%{transform:rotateY(0)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.back{transform:rotateY(180deg)}
+.leaf.turning .face::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;animation:shade 2.6s ease both}
+.leaf.fast.turning .face::after{animation-duration:.6s}
+.face.front::after{background:linear-gradient(to left,rgba(0,0,0,.35),rgba(0,0,0,.05) 70%)}
+.face.back::after{background:linear-gradient(to right,rgba(0,0,0,.35),rgba(0,0,0,.05) 70%)}
+@keyframes shade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+.cast{display:none}
+
+/* ---------- papier ---------- */
+.page{background-color:var(--paper);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .37 0 0 0 0 .26 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(140,110,70,.12) 100%)}
+.page.left::before,.page.right::before{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:25;pointer-events:none}
+.page.left::before{right:0;background:linear-gradient(to left,rgba(40,25,10,.28),rgba(40,25,10,.06) 40%,transparent)}
+.page.right::before{left:0;background:linear-gradient(to right,rgba(40,25,10,.28),rgba(40,25,10,.06) 40%,transparent)}
+.page.right{border-radius:0 4px 4px 0}.page.left{border-radius:4px 0 0 4px}
+.folio{position:absolute;bottom:22px;font:italic 15px var(--serif);color:var(--ink2);z-index:26}
+.page.right .folio{right:34px}.page.left .folio{left:34px}
+.corner{position:absolute;bottom:0;width:46px;height:46px;z-index:27;pointer-events:none;opacity:.0;transition:opacity .4s}
+.page.right .corner{right:0;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.12) 52%,#fbf7ee 60%,#e8dcc4 100%);border-top-left-radius:6px}
+.page.left .corner{left:0;background:linear-gradient(225deg,transparent 50%,rgba(0,0,0,.12) 52%,#fbf7ee 60%,#e8dcc4 100%);border-top-right-radius:6px}
+.page.on .corner{animation:peel 5s 2.5s ease-in-out infinite}
+@keyframes peel{0%,70%,100%{opacity:0;width:20px;height:20px}80%{opacity:1;width:52px;height:52px}90%{opacity:1;width:40px;height:40px}}
+
+.kicker{font:600 13px var(--serif);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.orn{width:200px;height:20px;color:var(--gold);display:block;margin:0 auto}
+
+/* révélations */
+.rv{opacity:0}
+.page.on .rv{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.5s)}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+/* ---------- couverture ---------- */
+.t-cover,.t-back,.t-endpaper{background:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+  linear-gradient(135deg,#2c4234,#1b2a21 55%,#14201a)}
+.t-cover{border-radius:3px 8px 8px 3px;color:var(--gold2)}
+.t-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;background:linear-gradient(to right,rgba(0,0,0,.45),rgba(255,255,255,.05) 60%,rgba(0,0,0,.2));z-index:2}
+.cframe{position:absolute;inset:34px 34px 34px 50px;border:1.5px solid rgba(201,163,91,.75);outline:1px solid rgba(201,163,91,.35);outline-offset:-10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.cframe .kicker{color:var(--gold2)}
+.foil .amp,.t-title .amp{display:block;font:italic 400 40px/1 var(--serif);margin:2px 0 6px}
+.t-title .amp{color:var(--gold);font-size:44px}
+.foil{font:400 104px/1 var(--script);background:linear-gradient(100deg,#9c7a3c 0%,#f3e2b0 22%,#b8913f 40%,#f7e9c0 52%,#a98637 70%,#e9d59a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s linear infinite;padding:0 20px 10px}
+@keyframes foil{from{background-position:100% 0}to{background-position:-150% 0}}
+/* couverture : toile tissée, dorure en relief */
+.t-cover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 60px rgba(0,0,0,.45)}
+.t-cover .weave{position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.08) 0 1px,transparent 1px 4px)}
+.t-cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 15%,rgba(255,255,255,.09),transparent 55%),linear-gradient(110deg,transparent 40%,rgba(255,236,190,.07) 50%,transparent 60%);background-size:100% 100%,300% 100%;animation:sheen 9s ease-in-out infinite}
+@keyframes sheen{0%,55%{background-position:0 0,130% 0}100%{background-position:0 0,-60% 0}}
+.corner-orn{position:absolute;width:86px;height:86px;z-index:3;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6)) drop-shadow(0 -1px 0 rgba(255,240,200,.12))}
+.corner-orn.tl{left:44px;top:22px}.corner-orn.tr{right:22px;top:22px;transform:scaleX(-1)}
+.corner-orn.bl{left:44px;bottom:22px;transform:scaleY(-1)}.corner-orn.br{right:22px;bottom:22px;transform:scale(-1)}
+.cframe.cov2{border:0;outline:0;inset:40px 40px 40px 56px;gap:10px;z-index:4}
+.cframe.cov2 .kicker{color:var(--gold2);filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
+.medal{position:relative;width:300px;height:300px;margin:4px 0 2px}
+.wreath{width:100%;height:100%;filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.65)) drop-shadow(0 -1px 0 rgba(255,240,200,.15))}
+.mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px;padding-bottom:16px}
+.mono span,.mono em{background:linear-gradient(100deg,#9c7a3c 0%,#f3e2b0 22%,#b8913f 40%,#f7e9c0 52%,#a98637 70%,#e9d59a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s linear infinite;filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.6))}
+.mono span{font:400 104px/1 var(--script);padding:10px 12px}
+.mono em{font:italic 34px/1 var(--serif);align-self:center;margin-top:18px}
+.cov2 .foil{filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.6))}
+.cov2 .orn{filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.cplace{font:500 14px var(--serif);letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-top:-2px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff6d8;box-shadow:0 0 8px 2px rgba(255,230,160,.8);opacity:0;z-index:5;animation:twinkle 4s ease-in-out infinite}
+.spark:nth-of-type(1){left:30%;top:24%;animation-delay:.2s}.spark:nth-of-type(2){left:70%;top:30%;animation-delay:1.4s}
+.spark:nth-of-type(3){left:52%;top:12%;animation-delay:2.6s}.spark:nth-of-type(4){left:24%;top:52%;animation-delay:3.1s}
+.spark:nth-of-type(5){left:78%;top:55%;animation-delay:.9s}.spark:nth-of-type(6){left:40%;top:72%;animation-delay:2s}
+.spark:nth-of-type(7){left:64%;top:80%;animation-delay:3.5s}.spark:nth-of-type(8){left:86%;top:16%;animation-delay:1.7s}
+.spark:nth-of-type(9){left:18%;top:86%;animation-delay:2.9s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.2)}}
+/* tranche des pages */
+.edge{position:absolute;top:5px;bottom:5px;width:9px;background:repeating-linear-gradient(to right,#efe6d2 0 1px,#d9ccb0 1px 2px);transform:translateZ(-1px);transition:opacity .6s;border-radius:2px}
+.edge.r{left:calc(var(--W)*2 - 3px);box-shadow:3px 0 6px rgba(0,0,0,.35)}
+.edge.l{left:-6px;box-shadow:-3px 0 6px rgba(0,0,0,.35)}
+.foil.one{font-size:52px;white-space:nowrap;padding:4px 10px 6px;margin-top:6px}
+.foil.one span{font:italic 34px var(--serif);vertical-align:middle;padding:0 2px}
+.cdate{font:italic 22px var(--serif);letter-spacing:.06em;color:var(--gold2)}
+.cmono{width:96px;height:96px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:38px var(--script);color:var(--gold2)}
+.t-back{border-radius:8px 3px 3px 8px}
+.t-back .cframe{inset:34px 50px 34px 34px}
+
+/* ---------- pages de garde ---------- */
+.t-endpaper{display:grid;place-items:center}
+.t-endpaper .pattern{position:absolute;inset:0;opacity:.18;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'><g fill='none' stroke='%23e8d29a' stroke-width='1'><path d='M45 10c10 12 10 24 0 36-10-12-10-24 0-36z'/><path d='M0 55c12 0 22 6 22 18M90 55c-12 0-22 6-22 18'/><circle cx='45' cy='70' r='3'/></g></svg>")}
+.t-endpaper .pol{position:relative;left:auto;top:auto;transform:rotate(-3deg);width:250px}
+.t-endpaper .pol .m{aspect-ratio:3/4}
+
+/* ---------- titre ---------- */
+.t-title{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:60px}
+.t-title .name{font:400 112px/1.05 var(--script);color:var(--ink);padding:0 10px}
+.t-title .name span{display:inline-block;opacity:0}
+.page.on .t-title-in .name span,.t-title.on .name span{animation:ink 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ink{from{opacity:0;transform:translateY(20px) rotate(-6deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.t-title .sub{font:italic 24px var(--serif);color:var(--ink2)}
+.t-title .date{font:500 18px var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--rust)}
+
+/* ---------- sommaire ---------- */
+.t-toc{padding:80px 64px 60px;display:flex;flex-direction:column}
+.t-toc h2{font:400 64px var(--script);color:var(--ink);text-align:center;margin-bottom:8px}
+.toc{list-style:none;margin-top:34px}
+.toc li{display:flex;align-items:baseline;gap:12px;padding:12px 4px;cursor:pointer;border-radius:6px;transition:background .3s}
+.toc li:hover{background:rgba(201,163,91,.14)}
+.toc .n{font:600 14px var(--serif);letter-spacing:.2em;color:var(--gold);width:30px}
+.toc .l{font:500 25px var(--serif);color:var(--ink)}
+.toc .dots{flex:1;border-bottom:1.5px dotted rgba(122,106,88,.45);transform:translateY(-6px)}
+.toc .p{font:italic 19px var(--serif);color:var(--ink2)}
+.toc-foot{margin-top:auto;text-align:center;font:26px var(--hand);color:var(--ink2)}
+
+/* ---------- page merci (début) ---------- */
+.t-thanks{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:50px 40px}
+.t-thanks .pol.big{position:relative;left:auto;top:auto;width:470px;--r:-2deg;transform:rotate(-2deg);margin:18px 0 14px}
+.page.on.t-thanks .pol.big{animation:drop2 1.2s .4s cubic-bezier(.2,.8,.25,1.1) backwards}
+@keyframes drop2{0%{opacity:0;transform:translateY(-30px) rotate(-8deg) scale(1.15)}60%{opacity:1}100%{opacity:1;transform:rotate(-2deg)}}
+.t-thanks .msg{font:400 38px/1.2 var(--script);color:var(--ink)}
+.t-thanks .sign{font:34px var(--hand);color:var(--rust)}
+
+/* ---------- frise de la journée ---------- */
+.t-timeline{padding:70px 56px 60px;display:flex;flex-direction:column}
+.t-timeline h2{font:400 54px var(--script);color:var(--ink);text-align:center;margin:4px 0 6px}
+.tl{list-style:none;position:relative;margin-top:30px;display:flex;flex-direction:column;gap:22px}
+.tl-line{position:absolute;left:52px;top:40px;bottom:40px;border-left:2px dotted var(--gold);transform-origin:top;transform:scaleY(0)}
+.page.on .tl-line{transition:transform 2s .8s ease;transform:scaleY(1)}
+.tl-step{display:flex;align-items:center;gap:22px;cursor:pointer;opacity:0;padding:4px;border-radius:60px;transition:background .3s}
+.tl-step:hover{background:rgba(201,163,91,.12)}
+.page.on .tl-step{animation:rise 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+.tl-dot{position:relative;z-index:1;flex:none;width:96px;height:96px;border-radius:50%;overflow:hidden;border:3px solid #fffdf8;box-shadow:0 0 0 1.5px var(--gold),0 8px 18px rgba(60,40,20,.3)}
+.tl-dot img{width:100%;height:100%;object-fit:cover}
+.tl-step b{display:block;font:500 26px var(--serif);color:var(--ink)}
+.tl-step small{font:italic 18px var(--serif);color:var(--ink2)}
+
+/* ---------- photo pleine page ---------- */
+.t-photo{background:#111}
+.t-photo .kb{position:absolute;inset:0}
+.t-photo .kb img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.page.on .kb img{animation:kb 20s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(var(--kx,-1.5%),var(--ky,-1%))}}
+.t-photo .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,5,.72),rgba(10,8,5,.12) 42%,transparent 60%)}
+.t-photo .cap{position:absolute;left:0;right:0;bottom:64px;text-align:center;color:#fff;padding:0 40px;z-index:3}
+.t-photo .cap h3{font:400 74px/1.05 var(--script);text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.t-photo .cap p{font:italic 21px var(--serif);opacity:.9;margin-top:8px}
+.t-photo .folio{color:rgba(255,255,255,.75)}
+
+/* ---------- collage ---------- */
+.t-collage .ttl{position:absolute;top:30px;left:0;right:0;text-align:center;font:30px var(--hand);color:var(--ink2);z-index:3}
+.pol{position:absolute;background:#fffdf8;padding:10px 10px 36px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 10px 26px rgba(60,40,20,.28);transform:translate(-50%,-50%) rotate(var(--r));opacity:0}
+.pol .m{width:100%;overflow:hidden;background:#ddd;position:relative}
+.pol.lan .m{aspect-ratio:3/2}.pol.por .m{aspect-ratio:2/3}.pol.vid .m{aspect-ratio:9/16}.pol.vid.lan .m{aspect-ratio:16/9}
+.pol img,.pol video{width:100%;height:100%;object-fit:cover;display:block}
+.pol figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:22px var(--hand);color:#5a4a3a}
+.pol .badge{position:absolute;top:8px;left:8px;font:600 10px var(--serif);letter-spacing:.18em;color:#fff;background:rgba(164,83,47,.85);padding:3px 7px;border-radius:20px;text-transform:uppercase}
+.pol .tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(236,216,164,.55);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.page.on .pol{opacity:1;animation:drop 1s cubic-bezier(.2,.8,.25,1.1) backwards;animation-delay:var(--d);transition:transform .45s cubic-bezier(.2,.8,.25,1),box-shadow .45s}
+@keyframes drop{0%{opacity:0;transform:translate(-50%,-62%) rotate(calc(var(--r)*4)) scale(1.35)}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}
+/* survol : la photo se redresse et s'agrandit ; clic : plein écran */
+.zoomb{position:absolute;top:8px;right:8px;z-index:5;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(20,16,10,.6);color:#fff;font:18px/1 var(--serif);opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s;cursor:zoom-in}
+.zoomb::before{content:"";width:16px;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'><circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6'/></svg>") center/contain no-repeat}
+.pol:hover .zoomb,.t-photo:hover .zoomb{opacity:1;transform:none}
+.t-photo .zoomb{top:20px;right:22px;width:42px;height:42px}
+@media (hover:none){.zoomb{opacity:.75;transform:none}}
+.page.on .pol:hover{z-index:30;transform:translate(-50%,-50%) rotate(0deg) scale(1.45);box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 60px rgba(40,25,10,.45)}
+.page.on.t-thanks .pol.big:hover,.page.on.t-end .pol:hover,.page.on.t-endpaper .pol:hover{transform:rotate(0deg) scale(1.12);z-index:30}
+.t-endpaper .pol,.t-end .pol{transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+#lb{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(8,10,9,.88);opacity:0;pointer-events:none;transition:opacity .4s;cursor:zoom-out;padding:24px}
+#lb.on{opacity:1;pointer-events:auto}
+#lb img,#lb video{max-width:94vw;max-height:90vh;border:8px solid #fffdf8;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.92);transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+#lb.on img,#lb.on video{transform:none}
+#lb .x{position:fixed;top:16px;left:16px;color:var(--gold2);font:500 14px var(--serif);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+
+/* ---------- vidéo ---------- */
+.t-video{display:flex;flex-direction:column;align-items:center;padding:54px 40px 40px}
+.vhead{text-align:center;margin-bottom:18px}
+.vhead h3{font:400 50px/1.05 var(--script);color:var(--ink);margin-top:6px}
+.vhead p{font:italic 18px var(--serif);color:var(--ink2);margin-top:2px}
+.vframe{position:relative;height:520px;aspect-ratio:9/16;background:#0d0d0d;border:9px solid #fffdf8;box-shadow:0 2px 3px rgba(0,0,0,.2),0 18px 40px rgba(60,40,20,.35);cursor:pointer;flex:none}
+.t-video:has(.vframe.full){padding:0;background:#0d0d0d}
+.vfull-bg{position:absolute;inset:0;background:center/cover no-repeat}
+.vframe.full{position:absolute;top:0;bottom:0;left:50%;height:100%;transform:translateX(-50%);border:0;box-shadow:0 0 50px rgba(0,0,0,.6)}
+.vframe video{will-change:transform}
+.vframe.full::before,.vframe.full::after{display:none}
+.t-video .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,8,5,.75),transparent 35%)}
+.t-video .cap{position:absolute;left:0;right:0;bottom:56px;text-align:center;color:#fff;z-index:3;pointer-events:none}
+.t-video .cap h3{font:400 70px/1.05 var(--script);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.t-video .cap p{font:italic 21px var(--serif);opacity:.9;margin-top:6px}
+.t-video:has(.vframe.full) .folio{color:rgba(255,255,255,.7)}
+.vframe.land{height:auto;width:470px;aspect-ratio:16/9;margin-top:70px}
+.vframe video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.vframe::before,.vframe::after{content:"";position:absolute;width:40px;height:40px;z-index:3;border:2px solid var(--gold);pointer-events:none}
+.vframe::before{top:-18px;left:-18px;border-right:0;border-bottom:0}
+.vframe::after{bottom:-18px;right:-18px;border-left:0;border-top:0}
+.vbtn{position:absolute;inset:0;display:grid;place-items:center;z-index:2;transition:opacity .4s;background:radial-gradient(circle,rgba(0,0,0,.25),transparent 60%)}
+.vbtn::before{content:"";width:74px;height:74px;border-radius:50%;background:rgba(255,253,248,.92) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M8 5v14l11-7z' fill='%23a4532f'/></svg>") 56% 50%/34px no-repeat;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.vframe.playing .vbtn{opacity:0}
+.vframe.playing:hover .vbtn{opacity:.85}
+.vframe.playing .vbtn::before{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 5h4v14H7zM13 5h4v14h-4z' fill='%23a4532f'/></svg>");background-position:50% 50%}
+.vbar{width:320px;display:flex;align-items:center;gap:12px;margin-top:20px}
+.vframe.land~.vbar{width:470px}
+.vprog{flex:1;height:4px;background:rgba(122,106,88,.25);border-radius:4px;cursor:pointer;position:relative}
+.vprog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--rust);border-radius:4px}
+.vtime{font:italic 15px var(--serif);color:var(--ink2);min-width:84px;text-align:right}
+
+/* ---------- ouverture de chapitre / chanson ---------- */
+.t-opener{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px}
+.t-opener h2{font:400 76px/1.05 var(--script);color:var(--ink);margin:6px 0 24px}
+.vinyl{position:relative;width:290px;height:290px;cursor:pointer}
+.disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),transparent 40%),repeating-radial-gradient(circle,#141414 0 1.5px,#222 1.5px 3px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.disc .lbl{position:absolute;inset:31%;border-radius:50%;overflow:hidden;border:4px solid var(--gold)}
+.disc .lbl img{width:100%;height:100%;object-fit:cover}
+.disc .lbl::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--paper)}
+.arm{position:absolute;right:-26px;top:-10px;width:26px;height:190px;transform-origin:13px 13px;transform:rotate(-28deg);transition:transform 1.2s cubic-bezier(.3,.7,.3,1)}
+.arm::before{content:"";position:absolute;left:5px;top:5px;width:16px;height:16px;border-radius:50%;background:#b9b2a5;box-shadow:inset 0 -2px 3px rgba(0,0,0,.3)}
+.arm::after{content:"";position:absolute;left:11px;top:16px;width:4px;height:160px;background:linear-gradient(#cfc8ba,#8d867a);border-radius:2px;box-shadow:-6px 158px 0 3px #6d675e}
+.arm{transform:rotate(4deg);transition:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song{margin-top:30px;display:flex;align-items:center;gap:14px}
+.song b{display:block;font:500 23px var(--serif);color:var(--ink)}
+.song small{font:italic 17px var(--serif);color:var(--ink2)}
+.eq{display:flex;gap:3px;align-items:flex-end;height:22px}
+.eq i{width:3px;height:6px;background:var(--rust);border-radius:2px}
+.t-opener.playing .eq i{animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
+@keyframes eq{from{height:4px}to{height:22px}}
+.t-opener:has(.lyric){padding:36px 26px;justify-content:space-evenly}
+.t-opener:has(.lyric) h2{font-size:56px;margin:0}
+.lyric{position:relative;margin:6px 0;padding:22px 4px;font:400 40px/1.28 var(--script);text-wrap:balance;color:var(--ink);border-top:1px solid rgba(201,163,91,.5);border-bottom:1px solid rgba(201,163,91,.5)}
+.lyric .q{font:400 80px/0 var(--serif);color:var(--gold);vertical-align:-28px;padding:0 6px;opacity:.8}
+.hint{margin-top:16px;font:21px var(--hand);color:var(--ink2)}
+
+/* ---------- fin ---------- */
+.t-end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 56px;gap:16px}
+.t-end h2{font:400 120px/1 var(--script);color:var(--ink)}
+.t-end p{font:italic 22px/1.5 var(--serif);color:var(--ink2);max-width:380px}
+.t-end .pol{position:relative;left:auto;top:auto;width:190px;transform:rotate(3deg);margin-top:10px}
+.page.on.t-end .pol{animation:none;opacity:1}
+
+/* ---------- interface ---------- */
+#bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,30px);opacity:0;z-index:5;display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:40px;background:rgba(14,22,18,.6);border:1px solid rgba(201,163,91,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--gold2);transition:all .8s ease}
+body.started #bar{transform:translate(-50%,0);opacity:1}
+#bar button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:background .3s}
+#bar button:hover{background:rgba(201,163,91,.18)}
+#bar svg{width:20px;height:20px}
+#top{position:fixed;top:16px;right:16px;z-index:6;display:flex;gap:10px}
+#restart{opacity:0;pointer-events:none;transition:opacity .6s,background .3s}
+body.started #restart{opacity:1;pointer-events:auto}
+.tbtn{display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:40px;background:rgba(14,22,18,.65);border:1px solid rgba(201,163,91,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--gold2);font:500 14px var(--serif);letter-spacing:.06em;transition:background .3s}
+.tbtn:hover{background:rgba(201,163,91,.25)}
+.tbtn svg{width:20px;height:20px}
+#mute.off{background:rgba(164,83,47,.55)}
+#bar{overflow:hidden}
+#aprog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);opacity:0;transition:opacity .4s}
+body.auto #aprog{opacity:1}
+body.auto #autoTog{background:rgba(201,163,91,.3);color:#fff}
+body.paused #auto{background:rgba(164,83,47,.6)}
+#lbl{font:italic 16px var(--serif);padding:0 10px;min-width:210px;text-align:center;white-space:nowrap}
+#lbl b{font-style:normal;font-weight:600;letter-spacing:.12em;font-size:12px;text-transform:uppercase;margin-right:8px}
+#gate{position:fixed;inset:0;z-index:4;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;cursor:pointer;transition:opacity .9s}
+#gate{flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+#gate .gbtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:0 12px}
+#gate p{font:italic 14px var(--serif);color:var(--gold2);opacity:.7}
+#gate span[data-auto]{background:rgba(201,163,91,.22)}
+#gate span:hover{background:rgba(201,163,91,.3)}
+#gate span{cursor:pointer;font:500 15px var(--serif);letter-spacing:.34em;text-transform:uppercase;color:var(--gold2);padding:14px 30px;border:1px solid rgba(201,163,91,.6);border-radius:40px;background:rgba(14,22,18,.45);backdrop-filter:blur(6px);animation:pulse 2.4s ease-in-out infinite}
+#gate small{display:block;font:italic 14px var(--serif);letter-spacing:.04em;text-transform:none;opacity:.75;margin-top:4px;text-align:center}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(201,163,91,.0),0 0 30px rgba(201,163,91,.35)}}
+body.started #gate{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .leaf,#book,.bshadow{transition-duration:.01s}
+  .page.on .kb img,.foil,#float,.page.on .corner{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div>
+<canvas id="leaves"></canvas>
+<div id="stage"><div id="scaler"><div id="float"><div id="persp"><div id="book"><div class="bshadow"></div><div class="edge l"></div><div class="edge r"></div></div></div></div></div></div>
+<div id="gate" role="button" aria-label="Ouvrir le livre"><div class="gbtns"><span>Feuilleter<small>à votre rythme</small></span><span data-auto>Lecture automatique<small>il se tourne tout seul</small></span></div><p>avec le son, c'est encore mieux</p></div>
+<div id="lb" role="dialog" aria-label="Photo en grand"><span class="x">✕ fermer</span></div>
+<div id="top"><button id="restart" class="tbtn" aria-label="Revenir au début"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 5v14M18 5l-8 7 8 7"/></svg><span>Revenir au début</span></button>
+<button id="mute" class="tbtn" aria-label="Couper le son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/><path class="x" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg><span>Couper le son</span></button></div>
+<nav id="bar">
+  <button id="home" aria-label="Retour au début" title="Retour au début"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button>
+  <button id="prev" aria-label="Page précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="lbl"></div>
+  <button id="next" aria-label="Page suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="auto" aria-label="Pause" title="Pause / reprendre (tout)"><svg viewBox="0 0 24 24" fill="currentColor"><path class="pl" d="M8 5v14l11-7z" style="display:none"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <button id="autoTog" aria-label="Lecture automatique" title="Lecture automatique : le livre se tourne tout seul"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0113.7-5.7L20 8.6M20 4v4.6h-4.6M20 12a8 8 0 01-13.7 5.7L4 15.4M4 20v-4.6h4.6"/></svg></button>
+  <i id="aprog"></i>
+  <button id="snd" aria-label="Couper le son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/><path class="x" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg></button>
+  <button id="fs" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+
+<script>
+/* =====================================================================
+   CONTENU DU LIVRE — tout se règle ici
+   ===================================================================== */
+const COUPLE = { names: ["Benjamin", "Clara"], mono: "B&C", date: "Samedi 21 novembre 2026", place: "Forest-l’Abbaye", sub: "Le livre de notre mariage" };
+
+// ✎ TEXTE DE LA PAGE 15 (à la place du disque) — écris ton texte entre les deux accents graves ` … `
+//   Tu peux aller à la ligne normalement (chaque retour à la ligne = une nouvelle ligne dans le livre).
+const QUOTE_15 = `Mais si la vie par malchance me fait louper quelques rendez-vous
+Pour cause de mollesse, négligence de jeunesse
+Même si ensemble finalement, on ne devait pas aller au bout
+Mais ça fait 10 ans que t'es passée devant mes yeux
+10 ans que j'me dis que, c'est ce qui m'est arrivé de mieux`;
+
+const MUSIC = {
+  intro:    { src: "10-ans-de-nous.mp3",       title: "10 ans de nous",                    artist: "Ben Mazué" },
+  jirai:    { src: "jirai-ou-tu-iras.mp3",     title: "J’irai où tu iras",                 artist: "Céline Dion" },
+  doutes:   { src: "mes-doutes.mp3",           title: "Mes doutes avec toi",               artist: "Grand Corps Malade" },
+  nousdeux: { src: "nous-deux.mp3",            title: "Nous deux contre le reste du monde", artist: "Ben Mazué" },
+  snowman:  { src: "snowman.mp3",              title: "Snowman",                           artist: "Sia" },
+};
+
+const CH = {
+  intro:  { name: "Prologue",                 music: "intro" },
+  prep:   { name: "Les préparatifs",          num: "I",   music: "intro",    label: "p025", desc: "les photos en famille et entre amis" },
+  mairie: { name: "La mairie",                num: "II",  music: "jirai",    label: "p044", desc: "l’arrivée, le « oui », les alliances" },
+  fete:   { name: "La fête",                  num: "III", music: "nousdeux", label: "p065", desc: "les discours, les chants, le gâteau" },
+  danse:  { name: "Et on a dansé",            num: "IV",  music: "jirai",    label: "p073", desc: "jusqu’au bout de la nuit" },
+  fin:    { name: "Épilogue",                 music: "doutes" },
+};
+
+const P = [];
+const sec = (ch, arr) => arr.forEach(p => { p.ch = ch; P.push(p); });
+
+sec("intro", [
+  { t: "cover" },
+  { t: "endpaper", src: "w012", cap: "avec tout notre amour" },
+  { t: "photo", src: "p026", cap: "Benjamin &amp; Clara", small: true, sub: "Il était une fois… un samedi d’automne, sous un grand soleil", pos: "50% 35%" },
+  { t: "toc" },
+  { t: "thanks", src: "p027", msg: "Merci de nous avoir accompagnés<br>dans cette belle journée" },
+]);
+sec("prep", [
+  { t: "opener" },
+  { t: "photo", src: "p025", cap: "Eux deux", pos: "55% 40%" },
+  { t: "collage", items: ["p031", "p032", "p033"], caps: ["", "", "les sourires"] },
+  { t: "collage", items: ["p028", "p029", "p030"] },
+  { t: "collage", items: ["p024", "w008"] },
+  { t: "collage", items: ["w010", "w007"] },
+  { t: "collage", items: ["p034", "p035", "p036"], caps: ["toute la famille", "", ""] },
+  { t: "collage", items: ["p037", "p038"] },
+  { t: "collage", items: ["w009", "w014", "w011"], caps: ["", "", "le photographe"] },
+  { t: "photo", src: "w013", cap: "Juste avant le grand moment", small: true, pos: "50% 60%" },
+]);
+sec("mairie", [
+  { t: "opener", music: "intro", quote: () => QUOTE_15 },                                              // Ben Mazué continue… (texte au lieu du disque)
+  { t: "video", v: "v02", title: "L’arrivée", sub: "à la mairie", full: true, mute: true, music: "intro" },   // …jusqu'à la fin de la page 16   // sans le son de la vidéo : la musique continue
+  { t: "collage", items: ["p039", "p040", "p044", "p042"], caps: ["", "", "le grand moment", ""] },
+  { t: "video", v: "v12", title: "La cérémonie" },
+  { t: "video", v: "v08", title: "Le discours du marié" },
+  { t: "collage", items: ["p045", "p048", "p050"], caps: ["les mots", "l’émotion", ""] },
+  { t: "photo", src: "p047", cap: "Oui.", sub: "pour la vie", pos: "50% 50%" },
+  { t: "video", v: "v01", title: "Les alliances" },
+  { t: "video", v: "v05", title: "Le chant du marié" },
+  { t: "collage", items: ["w003", "w004", "w005", { v: "v15" }], caps: ["", "", "", "les témoins"] },
+  { t: "collage", items: ["p051", "p052", "p053", "p049"] },
+  { t: "video", v: "v14", title: "La sortie", sub: "sur les marches de la mairie" },
+  { t: "photo", src: "p054", cap: "Vive les mariés !", pos: "42% 50%" },
+  { t: "photo", src: "p023", cap: "Puis le soleil s’est couché…", sub: "et la fête a commencé" },
+]);
+sec("fete", [
+  { t: "opener" },
+  { t: "collage", items: ["p055", "p056", "p057", "p058"], caps: ["", "les petites choses", "", ""] },
+  { t: "collage", items: ["p059", "p060", "p061", { v: "v16" }] },
+  { t: "video", v: "v07", title: "Les mots de Marie-Claude" },
+  { t: "collage", items: ["p062", "p063", "p064"] },
+  { t: "video", v: "v09", title: "Le discours de Jean" },
+  { t: "photo", src: "p065", cap: "Une bougie, un baiser", pos: "40% 50%" },
+  { t: "video", v: "v10", title: "Le discours de Maxime" },
+  { t: "collage", items: ["p066", "p067", "p068", "p070"] },
+  { t: "video", v: "v11", title: "Le discours de Gérard et Catherine" },
+  { t: "video", v: "v04", title: "En musique" },
+  { t: "collage", items: ["p069", "w001", { v: "v21" }], caps: ["", "", "un petit mot"] },
+  { t: "video", v: "v06", title: "Le chant de la famille Petitprez" },
+  { t: "video", v: "v18", title: "Tous en chœur", land: true },
+  { t: "collage", items: ["p071", "p072", { v: "v22" }], caps: ["", "", "le cadeau"] },
+  { t: "video", v: "v13", title: "Un mot sur le tilleul" },
+  { t: "collage", items: ["p075", "p076", { v: "v19" }] },
+]);
+sec("danse", [
+  { t: "opener" },
+  { t: "video", v: "v03", title: "Le rythme dans la peau", sub: "Alexandrie Alexandra" },
+  { t: "collage", items: [{ v: "v23" }, { v: "v25" }, { v: "v28" }, "p073"] },
+  { t: "collage", items: ["p074", "w015", "w016", "w017", "w018"] },
+  { t: "collage", items: [{ v: "v24" }, { v: "v26" }, { v: "v27" }, "w019"] },
+  { t: "video", v: "v17", title: "Sous les étoiles" },
+  { t: "collage", items: [{ v: "v29" }, { v: "v20" }, "w020"] },
+]);
+sec("fin", [
+  { t: "photo", src: "p077", cap: "Et l’histoire continue…" },
+  { t: "end", src: "w021" },
+  { t: "back" },
+]);
+
+/* photos verticales & vidéos horizontales (pour la mise en page des collages) */
+const PORTRAIT = new Set("w002 w009 w011 w012 w013 w015 w016 w017 w018 w019 w020 w021 w022 p026 p039 p040 p041 p043 p045 p050 p051 p052 p053 p055 p064".split(" "));
+const LANDV = new Set(["v18", "v21"]);
+
+/* =====================================================================
+   MOTEUR DU LIVRE
+   ===================================================================== */
+const W = 560, H = 760, N = P.length / 2;
+const $ = s => document.querySelector(s);
+const book = $("#book"), shadow = $(".bshadow");
+const ORN = `<svg class="orn" viewBox="0 0 240 24" aria-hidden="true"><path d="M8 12h86M146 12h86" stroke="currentColor"/><path d="M120 3l9 9-9 9-9-9z" fill="none" stroke="currentColor"/><circle cx="120" cy="12" r="2.2" fill="currentColor"/><path d="M104 12c-6-7-14-7-18-4 5 1 10 3 18 4zm32 0c6-7 14-7 18-4-5 1-10 3-18 4zM104 12c-6 7-14 7-18 4 5-1 10-3 18-4zm32 0c6 7 14 7 18 4-5-1-10-3-18-4z" fill="currentColor"/></svg>`;
+const ph = id => `media/photos/${id}.jpg`;
+
+/* couronne de feuillage dorée de la couverture (générée) */
+const WREATH = (() => {
+  const cx = 160, cy = 160, r = 118, rad = d => d * Math.PI / 180;
+  let s = `<svg class="wreath" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e7b8"/><stop offset=".35" stop-color="#c9a35b"/><stop offset=".55" stop-color="#f3dfa6"/><stop offset=".8" stop-color="#a8813a"/><stop offset="1" stop-color="#e6cf8f"/></linearGradient></defs>`;
+  for (const side of [1, -1]) {
+    const end = 90 - side * 162, ex = cx + r * Math.cos(rad(end)), ey = cy + r * Math.sin(rad(end));
+    s += `<path d="M${cx} ${cy + r} A${r} ${r} 0 0 ${side > 0 ? 0 : 1} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="url(#gold)" stroke-width="1.6"/>`;
+    for (let k = 0; k < 12; k++) {
+      const th = 90 - side * (10 + k * 13.2), x = cx + r * Math.cos(rad(th)), y = cy + r * Math.sin(rad(th));
+      const tan = th - side * 90, sz = 1 - k * .035;
+      for (const tilt of [38, -38]) s += `<path d="M0 0C6-7 19-7 26 0 19 7 6 7 0 0z" fill="url(#gold)" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(tan + tilt * side).toFixed(1)}) scale(${sz.toFixed(2)})"/>`;
+      if (k % 3 === 1) s += `<circle cx="${(cx + (r - 14) * Math.cos(rad(th + side * 5))).toFixed(1)}" cy="${(cy + (r - 14) * Math.sin(rad(th + side * 5))).toFixed(1)}" r="3" fill="url(#gold)"/>`;
+    }
+  }
+  s += `<g fill="none" stroke="url(#gold)" stroke-width="1.6"><path d="M160 278c-14-14-30-10-26 0 3 7 18 4 26 0zM160 278c14-14 30-10 26 0-3 7-18 4-26 0z"/><path d="M158 280l-12 22M162 280l12 22"/></g><circle cx="160" cy="278" r="4.5" fill="url(#gold)"/>`;
+  s += `<circle cx="160" cy="160" r="86" fill="none" stroke="url(#gold)" stroke-width=".8" stroke-dasharray="2 5"/></svg>`;
+  return s;
+})();
+const firstPage = {};
+P.forEach((p, i) => { if (!(p.ch in firstPage)) firstPage[p.ch] = i; });
+
+const TPL = {
+  1: [[50, 48, 80, -2]],
+  2: [[42, 31, 68, -4], [58, 70, 66, 3]],
+  3: [[35, 24, 58, -5], [65, 49, 56, 4], [38, 76, 58, -2]],
+  4: [[29, 26, 50, -4], [71, 29, 48, 3], [30, 72, 48, 2], [70, 74, 50, -3]],
+  5: [[28, 21, 46, -4], [72, 23, 44, 3], [50, 50, 44, -1], [28, 79, 46, 3], [72, 79, 44, -3]],
+};
+
+const R = {
+  cover: () => `<div class="weave"></div>${["tl", "tr", "bl", "br"].map(c => `<svg class="corner-orn ${c}" viewBox="0 0 90 90" aria-hidden="true"><path d="M6 84V22Q6 6 22 6h62M14 84V28q0-14 14-14h56" fill="none" stroke="url(#gold)" stroke-width="1.6"/><path d="M28 28c10-2 16 4 14 12-2 7-12 7-12 0 0-4 5-5 6-2" fill="none" stroke="url(#gold)" stroke-width="1.4"/><path d="M48 14c4 6 10 7 16 4-5-5-11-6-16-4zM14 48c6 4 7 10 4 16-5-5-6-11-4-16z" fill="url(#gold)"/><circle cx="22" cy="22" r="2.5" fill="url(#gold)"/></svg>`).join("")}
+    <div class="cframe cov2"><div class="kicker rv0">Le mariage de</div><div class="medal">${WREATH}<div class="mono"><span>${COUPLE.names[0][0]}</span><em>&amp;</em><span>${COUPLE.names[1][0]}</span></div></div><div class="foil one">${COUPLE.names[0]} <span>&amp;</span> ${COUPLE.names[1]}</div>${ORN}<div class="cdate">${COUPLE.date}</div><div class="cplace">${COUPLE.place}</div></div>${'<i class="spark"></i>'.repeat(9)}`,
+  back: () => `<div class="cframe"><div class="cmono">${COUPLE.mono}</div><div class="cdate" style="font-size:17px">${COUPLE.date}</div></div>`,
+  endpaper: p => `<div class="pattern"></div><figure class="pol por" style="opacity:1"><span class="tape"></span><div class="m"><img data-src="${ph(p.src)}" alt=""></div><figcaption>${p.cap}</figcaption></figure>`,
+  title: () => `<div class="kicker rv" style="--d:.3s">${COUPLE.sub}</div>${ORN}<div class="name">${[...COUPLE.names[0]].map((c, i) => `<span style="animation-delay:${.5 + i * .1}s">${c}</span>`).join("")}<em class="amp rv" style="--d:1.3s">&amp;</em>${[...COUPLE.names[1]].map((c, i) => `<span style="animation-delay:${1.5 + i * .12}s">${c}</span>`).join("")}</div><div class="sub rv" style="--d:1.4s">Un jour d’automne, entourés de ceux qu’ils aiment</div><div class="date rv" style="--d:1.7s">${COUPLE.date}</div>`,
+  toc: () => `<div class="kicker rv" style="text-align:center;--d:.2s">Au fil des pages</div><h2 class="rv" style="--d:.35s">Sommaire</h2>${ORN}<ul class="toc">${Object.entries(CH).filter(([k]) => k !== "intro").map(([k, c], i) => `<li class="rv" style="--d:${.6 + i * .15}s" data-go="${firstPage[k]}"><span class="n">${c.num || "✦"}</span><span class="l">${c.name}</span><span class="dots"></span><span class="p">${firstPage[k]}</span></li>`).join("")}</ul><div class="toc-foot rv" style="--d:1.5s">touchez un chapitre pour y aller</div>`,
+  thanks: p => `<div class="kicker rv" style="--d:.2s">${COUPLE.date}</div><figure class="pol lan big"><span class="tape"></span><div class="m"><img data-src="${ph(p.src)}" alt=""></div></figure><p class="msg rv" style="--d:1.2s">${p.msg}</p>${ORN}<div class="sign rv" style="--d:1.7s">${COUPLE.names[0]} &amp; ${COUPLE.names[1]}</div>`,
+  timeline: () => `<div class="kicker rv" style="text-align:center;--d:.2s">${COUPLE.date}</div><h2 class="rv" style="--d:.35s">Le fil de la journée</h2>${ORN}<ul class="tl"><span class="tl-line"></span>${Object.entries(CH).filter(([k, c]) => c.label).map(([k, c], i) => `<li class="tl-step" style="--d:${.9 + i * .35}s" data-go="${firstPage[k]}"><span class="tl-dot"><img data-src="${ph(c.label)}" alt=""></span><div><b>${c.name}</b><small>${c.desc}</small></div></li>`).join("")}</ul>`,
+  photo: p => `<div class="kb"><img data-src="${ph(p.src)}" alt="" style="object-position:${p.pos || "50% 50%"}"></div><div class="veil"></div><div class="cap"><h3 class="rv" style="--d:.7s;${p.small ? "font-size:52px" : ""}">${p.cap || ""}</h3>${p.sub ? `<p class="rv" style="--d:1.1s">${p.sub}</p>` : ""}</div>`,
+  collage: p => {
+    const tpl = TPL[p.items.length];
+    return p.items.map((it, k) => {
+      const [x, y, w, r] = tpl[k];
+      const isV = typeof it === "object", id = isV ? it.v : it;
+      const por = isV ? !LANDV.has(id) : PORTRAIT.has(id);
+      const ww = isV ? (por ? w * .44 : w) : (por ? w * .56 : w);
+      const cap = (p.caps && p.caps[k]) || "";
+      const media = isV
+        ? `<video class="loop" data-src="media/videos/${id}.mp4" data-poster="media/videos/${id}.jpg" muted loop playsinline preload="none"></video><span class="badge">vidéo</span>`
+        : `<img data-src="${ph(id)}" alt="">`;
+      return `<figure class="pol ${por ? "por" : "lan"} ${isV ? "vid" : ""}" style="left:${x}%;top:${y}%;width:${ww}%;--r:${r}deg;--d:${.35 + k * .2}s">${k % 2 ? "" : '<span class="tape"></span>'}<div class="m">${media}</div>${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
+    }).join("");
+  },
+  video: p => p.full
+    ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap"><h3 class="rv" style="--d:.7s">${p.title}</h3>${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
+    : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div><div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>`,
+  opener: p => { const c = CH[p.ch], m = MUSIC[p.music || c.music];
+    if (p.quote) return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2>${ORN}<blockquote class="lyric rv" style="--d:.9s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote><div class="song rv" style="--d:1.4s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div>`;
+    return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2><div class="vinyl rv" style="--d:.7s" title="Musique : lecture / pause"><div class="disc"><div class="lbl"><img data-src="${ph(c.label)}" alt=""></div></div><div class="arm"></div></div><div class="song rv" style="--d:1s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div><div class="hint rv" style="--d:1.3s">touchez le disque pour la musique</div>`; },
+  end: p => `<div class="kicker rv" style="--d:.2s">${COUPLE.date}</div><h2 class="rv" style="--d:.4s">Merci</h2>${ORN}<p class="rv" style="--d:.8s">À tous ceux qui ont chanté, dansé, parlé, pleuré et ri avec nous ce jour-là. Ce livre est le vôtre aussi.</p><figure class="pol por rv" style="--d:1.1s"><span class="tape"></span><div class="m"><img data-src="${ph(p.src)}" alt=""></div><figcaption>à suivre…</figcaption></figure>`,
+};
+
+const pageEls = [], leaves = [];
+function buildFace(idx, side) {
+  const p = P[idx], el = document.createElement("div");
+  const plain = ["cover", "back", "endpaper", "photo"].includes(p.t);
+  el.className = `face ${side} page ${idx % 2 ? "left" : "right"} t-${p.t}`;
+  el.dataset.p = idx;
+  el.innerHTML = R[p.t](p) + `<div class="cast"></div>`;
+  // petite loupe sur chaque photo (et sur les photos pleine page) pour l'ouvrir en grand
+  el.querySelectorAll(".pol").forEach(f => f.insertAdjacentHTML("beforeend", `<button class="zoomb" aria-label="Agrandir la photo"></button>`));
+  if (p.t === "photo") el.insertAdjacentHTML("beforeend", `<button class="zoomb" aria-label="Agrandir la photo"></button>`);
+  el.insertAdjacentHTML("beforeend", (p.t === "cover" || p.t === "back" ? "" : `<div class="corner"></div>`) + (plain && p.t !== "photo" ? "" : `<div class="folio">${idx}</div>`));
+  pageEls[idx] = el;
+  return el;
+}
+for (let i = 0; i < N; i++) {
+  const L = document.createElement("div");
+  L.className = "leaf";
+  L.append(buildFace(2 * i, "front"), buildFace(2 * i + 1, "back"));
+  book.append(L); leaves.push(L);
+}
+
+/* ---------- état ---------- */
+let cur = 0, fp = 0, single = false, started = false, muted = false, musicOff = false, feature = null;
+const visible = () => single ? [fp] : [2 * cur - 1, 2 * cur].filter(i => i >= 0 && i < 2 * N);
+
+function setZ() {
+  leaves.forEach((L, i) => { if (!L.classList.contains("turning")) L.style.zIndex = L.classList.contains("flipped") ? i + 1 : N - i; });
+}
+function cast(idx, kind) {
+  const c = pageEls[idx] && pageEls[idx].querySelector(".cast"); if (!c) return;
+  c.classList.remove("early", "late"); void c.offsetWidth; c.classList.add(kind);
+}
+function turn(li, fwd, fast) {
+  const L = leaves[li];
+  L.classList.remove("turnF", "turnB"); void L.offsetWidth;
+  L.classList.toggle("fast", !!fast);
+  L.style.zIndex = 1000 + (fwd ? li : N - li);
+  L.classList.add("turning", fwd ? "turnF" : "turnB");
+  L.classList.toggle("flipped", fwd);
+  clearTimeout(L._t);
+  L._t = setTimeout(() => { L.classList.remove("turning", "fast", "turnF", "turnB"); setZ(); }, fast ? 650 : 2650);
+}
+/* froissement de papier (synthétisé, très discret) */
+let actx = null;
+function rustle() {
+  if (muted || !started || paused) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const len = actx.sampleRate * .9, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() < .3 ? 1 : .35);
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const bp = actx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = .8;
+    const g = actx.createGain(), t = actx.currentTime;
+    bp.frequency.setValueAtTime(900, t); bp.frequency.exponentialRampToValueAtTime(3200, t + .45); bp.frequency.exponentialRampToValueAtTime(1400, t + .85);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .12); g.gain.linearRampToValueAtTime(.045, t + .5); g.gain.exponentialRampToValueAtTime(.001, t + .88);
+    src.connect(bp).connect(g).connect(actx.destination); src.start(t + .15);
+  } catch (e) {}
+}
+function flipTo(n, fast) {
+  n = Math.max(0, Math.min(N, n));
+  const steps = [];
+  if (n > cur) for (let i = cur; i < n; i++) steps.push([i, true]);
+  else for (let i = cur - 1; i >= n; i--) steps.push([i, false]);
+  steps.forEach(([li, f], k) => setTimeout(() => turn(li, f, fast || steps.length > 1), k * 110));
+  cur = n;
+}
+
+function next() {
+  if (single) {
+    if (fp >= 2 * N - 1) return;
+    if (fp % 2 === 1) fp++; else { flipTo(cur + 1); fp++; }
+  } else {
+    if (cur >= N) return;
+    flipTo(cur + 1); fp = cur === N ? 2 * N - 1 : 2 * cur;
+  }
+  after();
+}
+function prev() {
+  if (single) {
+    if (fp <= 0) return;
+    if (fp % 2 === 0) fp--; else { flipTo(cur - 1); fp--; }
+  } else {
+    if (cur <= 0) return;
+    flipTo(cur - 1); fp = 2 * cur;
+  }
+  after();
+}
+function goPage(idx) {
+  const n = idx % 2 ? (idx + 1) / 2 : idx / 2;
+  flipTo(n, true);
+  fp = single ? idx : (cur === N ? 2 * N - 1 : 2 * cur);
+  after();
+}
+
+/* ---------- mise en page / échelle ---------- */
+function layout() {
+  const vw = innerWidth, vh = innerHeight;
+  const wasSingle = single;
+  single = vw < 760 && vh > vw;
+  if (wasSingle && !single) fp = cur === N ? 2 * N - 1 : 2 * cur;
+  if (!wasSingle && single) fp = cur === N ? 2 * N - 1 : 2 * cur;
+  const padb = started ? 62 : 150;              // avant l'ouverture : place pour les boutons sous le livre
+  $("#stage").style.setProperty("--padb", padb + "px");
+  const avail = vh - padb - 24;
+  const s = single ? Math.min((vw - 12) / W, avail / H) : Math.min((vw - 32) / (2 * W), avail / H);
+  $("#scaler").style.transform = `translateY(${-padb / 2 + 6}px) scale(${s})`;   // centré dans l'espace au-dessus des boutons
+  let shift = 0;
+  if (single) shift = fp % 2 ? W / 2 : -W / 2;
+  else if (cur === 0) shift = -W / 2;
+  else if (cur === N) shift = W / 2;
+  book.style.transform = `translateX(${shift}px)`;
+  const closedFront = cur === 0, closedBack = cur === N;
+  shadow.style.left = (closedFront ? W : 0) + "px";
+  shadow.style.width = (closedFront || closedBack ? W : 2 * W) + "px";
+  $(".edge.l").style.opacity = cur > 0 ? 1 : 0;
+  $(".edge.r").style.opacity = cur < N ? 1 : 0;
+}
+addEventListener("resize", () => { layout(); refresh(); });
+
+/* ---------- chargement paresseux ---------- */
+function hydrate(idx) {
+  const el = pageEls[idx]; if (!el || el._h) return; el._h = 1;
+  el.querySelectorAll("[data-src]").forEach(m => { m.src = m.dataset.src; });
+  el.querySelectorAll("[data-poster]").forEach(m => { m.poster = m.dataset.poster; });
+  el.querySelectorAll("[data-bg]").forEach(m => { m.style.backgroundImage = `url("${m.dataset.bg}")`; });
+}
+
+/* ---------- pages visibles, animations, médias ---------- */
+let onSet = new Set();
+function refresh() {
+  const vis = visible();
+  for (let i = fp - 5; i <= fp + 8; i++) hydrate(i);
+  vis.forEach(i => pageEls[i].classList.add("on"));
+  const leaving = [...onSet].filter(i => !vis.includes(i));
+  setTimeout(() => leaving.forEach(i => { if (!visible().includes(i)) pageEls[i].classList.remove("on"); }), 2700);
+  onSet = new Set(vis);
+
+  // vidéos : on met en pause tout ce qui n'est plus visible
+  document.querySelectorAll("video").forEach(v => {
+    const idx = +v.closest(".page").dataset.p;
+    if (!vis.includes(idx)) { if (!v.paused) v.pause(); }
+  });
+  // boucles muettes des collages
+  if (!paused) vis.forEach(i => pageEls[i].querySelectorAll("video.loop").forEach(v => { v.muted = true; v.play().catch(() => {}); }));
+  // vidéo principale : lecture automatique de la première visible
+  if (started && !paused) {
+    const feats = vis.flatMap(i => [...pageEls[i].querySelectorAll("video.feat")]);
+    if (feats.length && !feats.some(v => !v.paused)) {
+      const v = feats[0];
+      setTimeout(() => { if (visible().includes(+v.closest(".page").dataset.p) && v.paused) playFeature(v); }, 1600);
+    }
+  }
+  updateMusic();
+  label();
+  schedule();
+}
+function after() { layout(); refresh(); }
+
+/* ---------- lecture automatique ---------- */
+// temps passé sur chaque type de page (ms) ; les vidéos, elles, sont lues jusqu'au bout
+const DWELL = { cover: 3500, endpaper: 8000, title: 9000, toc: 8000, thanks: 11000, photo: 10000, collage: 13000, opener: 11000, end: 13000, back: 5000, video: 8000 };
+let auto = false, autoT = null;
+const aprog = $("#aprog");
+function progress(ms) {
+  aprog.style.transition = "none"; aprog.style.width = "0";
+  if (!ms) return;
+  void aprog.offsetWidth;
+  aprog.style.transition = `width ${ms}ms linear,opacity .4s`; aprog.style.width = "100%";
+}
+function visFeats() { return visible().flatMap(i => [...pageEls[i].querySelectorAll("video.feat")]); }
+function schedule() {
+  clearTimeout(autoT); progress(0);
+  if (!auto || !started) return;
+  const atEnd = single ? fp >= 2 * N - 1 : cur >= N;
+  const feats = visFeats();
+  feats.forEach(v => v._done = false);
+  if (feats.length && !atEnd) return;               // on attend la fin des vidéos (événement "ended")
+  const ms = Math.max(...visible().map(i => DWELL[P[i].t] || 7000));
+  progress(ms);
+  autoT = setTimeout(() => { if (atEnd) setAuto(false); else next(); }, ms);
+}
+function onFeatureEnded(v) {
+  v._done = true;
+  if (!auto) { if (v.hasAttribute("data-mute")) { v.currentTime = 0; v.play().catch(() => {}); } return; }   // la vidéo muette tourne en boucle
+  const rest = visFeats().filter(o => !o._done);
+  if (rest.length) setTimeout(() => playFeature(rest[0]), 1200);
+  else { progress(1800); clearTimeout(autoT); autoT = setTimeout(next, 1800); }
+}
+function setAuto(on) {
+  if (on && paused) setPaused(false);
+  auto = on;
+  document.body.classList.toggle("auto", on);
+  if (on) { const f = visFeats(); if (f.length && f.every(v => v.paused)) playFeature(f[0]); }
+  schedule();
+}
+
+/* ---------- pause générale : musique + vidéos + défilement ---------- */
+let paused = false, wasAuto = false;
+function pauseIcons() {
+  document.body.classList.toggle("paused", paused);
+  $("#auto .pl").style.display = paused ? "" : "none"; $("#auto .pa").style.display = paused ? "none" : "";
+  $("#auto").title = paused ? "Reprendre" : "Pause (tout)";
+}
+function setPaused(p) {
+  if (p === paused) return;
+  paused = p;
+  if (p) {
+    wasAuto = auto; auto = false; document.body.classList.remove("auto"); schedule();
+    document.querySelectorAll("video").forEach(v => { if (!v.paused) { v._was = true; v.pause(); } });
+  } else {
+    const vis = visible();
+    document.querySelectorAll("video").forEach(v => {
+      if (v._was && vis.includes(+v.closest(".page").dataset.p)) v.classList.contains("feat") ? playFeature(v) : v.play().catch(() => {});
+      v._was = false;
+    });
+    if (wasAuto) { wasAuto = false; setAuto(true); }
+  }
+  pauseIcons(); updateMusic();
+}
+
+/* ---------- vidéos principales ---------- */
+const fmt = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "–:–";
+function playFeature(v) {
+  if (paused) { paused = false; pauseIcons(); }   // lancer une vidéo à la main sort de la pause
+  document.querySelectorAll("video.feat").forEach(o => { if (o !== v && !o.paused) o.pause(); });
+  v.muted = muted || v.hasAttribute("data-mute");
+  v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+}
+document.querySelectorAll("video.feat").forEach(v => {
+  const fr = v.closest(".vframe"), page = v.closest(".page");
+  const bar = page.querySelector(".vprog i") || { style: {} }, time = page.querySelector(".vtime") || {};
+  const silent = v.hasAttribute("data-mute");   // vidéo muette : la musique continue sans baisser
+  v.addEventListener("play", () => { fr.classList.add("playing"); if (!silent) { feature = v; updateMusic(); } });
+  const stop = () => { fr.classList.remove("playing"); if (feature === v) { feature = null; updateMusic(); } };
+  v.addEventListener("pause", stop); v.addEventListener("ended", () => { stop(); onFeatureEnded(v); });
+  v.addEventListener("loadedmetadata", () => { time.textContent = `0:00 / ${fmt(v.duration)}`; });
+  v.addEventListener("timeupdate", () => { bar.style.width = (100 * v.currentTime / v.duration) + "%"; time.textContent = `${fmt(v.currentTime)} / ${fmt(v.duration)}`; });
+  fr.addEventListener("click", e => { e.stopPropagation(); v.paused ? playFeature(v) : v.pause(); });
+  page.querySelector(".vprog")?.addEventListener("click", e => {
+    e.stopPropagation();
+    const r = e.currentTarget.getBoundingClientRect();
+    if (v.duration) v.currentTime = v.duration * (e.clientX - r.left) / r.width;
+  });
+});
+
+/* ---------- musique (fondus enchaînés) ---------- */
+const audios = {};
+function aud(k) {
+  if (!audios[k]) { const a = new Audio("media/musique/" + MUSIC[k].src); a.loop = true; a.volume = 0; a._t = 0; audios[k] = a; }
+  return audios[k];
+}
+// musique d'une page (réglable page par page) — pages 17 à 26 : silence, on n'entend que la mairie
+const SILENCE = [17, 26];
+const trackOf = i => (i >= SILENCE[0] && i <= SILENCE[1]) ? "silence" : (P[i].music || CH[P[i].ch].music);
+function currentTrack() { const vis = visible(); return trackOf(Math.max(...vis)); }
+function updateMusic() {
+  let want = (!started || muted || musicOff || feature || paused) ? null : currentTrack();
+  if (want === "silence") want = null;
+  if (want) { const a = aud(want); a._t = 1; if (a.paused) a.play().catch(() => {}); }
+  Object.entries(audios).forEach(([k, a]) => { if (k !== want) a._t = 0; });
+  document.querySelectorAll(".t-opener").forEach(el => el.classList.toggle("playing", !!want && trackOf(+el.dataset.p) === want));
+}
+setInterval(() => {
+  Object.values(audios).forEach(a => {
+    const d = a._t - a.volume;
+    if (Math.abs(d) > .005) a.volume = Math.min(1, Math.max(0, a.volume + Math.sign(d) * Math.min(Math.abs(d), .02)));
+    if (a._t === 0 && a.volume <= .006 && !a.paused) a.pause();
+  });
+}, 30);
+document.querySelectorAll(".vinyl").forEach(v => v.addEventListener("click", e => {
+  e.stopPropagation();
+  if (paused) { setPaused(false); musicOff = false; }
+  else if (feature) { feature.pause(); musicOff = false; } else musicOff = !musicOff;
+  updateMusic();
+}));
+
+/* ---------- sommaire ---------- */
+document.querySelectorAll("[data-go]").forEach(li => li.addEventListener("click", e => { e.stopPropagation(); goPage(+li.dataset.go); }));
+
+/* ---------- barre ---------- */
+function label() {
+  const i = Math.max(...visible());
+  const c = CH[P[i].ch];
+  $("#lbl").innerHTML = cur === 0 && !single ? "<b>Couverture</b>" : `<b>${c.num || "✦"}</b>${c.name} · ${Math.min(i, 2 * N - 2)}/${2 * N - 2}`;
+}
+$("#prev").onclick = e => { e.stopPropagation(); prev(); };
+$("#next").onclick = e => { e.stopPropagation(); next(); };
+function toggleMute(e) {
+  e && e.stopPropagation(); muted = !muted;
+  ["#snd", "#mute"].forEach(s => { $(s + " .w").style.display = muted ? "none" : ""; $(s + " .x").style.display = muted ? "" : "none"; });
+  $("#mute").classList.toggle("off", muted);
+  $("#mute span").textContent = muted ? "Remettre le son" : "Couper le son";
+  document.querySelectorAll("video").forEach(v => v.muted = muted || v.classList.contains("loop") || v.hasAttribute("data-mute"));
+  updateMusic();
+}
+$("#snd").onclick = toggleMute;
+$("#mute").onclick = toggleMute;
+$("#mute").addEventListener("pointerdown", e => e.stopPropagation());
+$("#fs").onclick = e => { e.stopPropagation(); document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); };
+$("#bar").addEventListener("click", e => e.stopPropagation());
+
+/* ---------- ouverture ---------- */
+$("#gate").addEventListener("click", e => {
+  if (started) return;
+  started = true; document.body.classList.add("started");
+  if (e.target.closest("[data-auto]")) setAuto(true);
+  updateMusic();
+  setTimeout(next, 500);
+});
+$("#auto").onclick = e => { e.stopPropagation(); setPaused(!paused); };
+$("#autoTog").onclick = e => { e.stopPropagation(); setAuto(!auto); };
+
+/* ---------- photo en grand (clic) ---------- */
+const lb = $("#lb");
+function openLB(el) {
+  const vid = el.querySelector("video"), img = el.querySelector("img");
+  const m = vid ? Object.assign(document.createElement("video"), { src: vid.currentSrc || vid.src, muted: true, loop: true, autoplay: true, playsInline: true })
+                : Object.assign(document.createElement("img"), { src: img.currentSrc || img.src, alt: "" });
+  if (vid) m.currentTime = vid.currentTime;
+  lb.querySelectorAll("img,video").forEach(x => x.remove());
+  lb.append(m);
+  requestAnimationFrame(() => lb.classList.add("on"));
+  clearTimeout(autoT); progress(0);      // la lecture automatique attend
+}
+function closeLB() {
+  if (!lb.classList.contains("on")) return false;
+  lb.classList.remove("on");
+  setTimeout(() => lb.querySelectorAll("img,video").forEach(x => { if (!lb.classList.contains("on")) x.remove(); }), 450);
+  schedule();
+  return true;
+}
+lb.addEventListener("click", e => { e.stopPropagation(); closeLB(); });
+lb.addEventListener("pointerdown", e => e.stopPropagation());
+
+/* ---------- retour au début : on referme le livre ---------- */
+function resetToStart() {
+  setAuto(false);
+  paused = false; wasAuto = false; pauseIcons();
+  document.querySelectorAll("video").forEach(v => { v.pause(); });
+  document.querySelectorAll("video.feat").forEach(v => { try { v.currentTime = 0; } catch (e) {} });
+  feature = null; musicOff = false;
+  goPage(0);
+  started = false; document.body.classList.remove("started");
+  layout();
+  updateMusic();
+  Object.values(audios).forEach(a => { setTimeout(() => { if (!started) a.currentTime = 0; }, 2000); });
+}
+$("#home").onclick = e => { e.stopPropagation(); resetToStart(); };
+$("#restart").onclick = e => { e.stopPropagation(); resetToStart(); };
+$("#top").addEventListener("pointerdown", e => e.stopPropagation());
+
+/* ---------- navigation : clic, glisser, clavier ---------- */
+let sx = null, swiped = false;
+const stage = $("#stage");
+stage.addEventListener("pointerdown", e => { sx = e.clientX; swiped = false; });
+stage.addEventListener("pointerup", e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx; sx = null;
+  if (Math.abs(dx) > 50 && started) { swiped = true; dx < 0 ? next() : prev(); }
+});
+stage.addEventListener("click", e => {
+  if (!started) { $("#gate").click(); return; }
+  if (swiped) { swiped = false; return; }
+  if (e.target.closest(".zoomb")) return openLB(e.target.closest(".pol,.t-photo"));   // la loupe ouvre la photo en grand
+  if (e.target.closest("button,.vframe,.vinyl,.vprog,[data-go]")) return;
+  if (!single && cur === 0) return next();
+  if (!single && cur === N) return prev();
+  e.clientX > innerWidth / 2 ? next() : prev();
+});
+addEventListener("keydown", e => {
+  if (lb.classList.contains("on")) { if (e.key === "Escape" || e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === " ") { e.preventDefault(); closeLB(); } return; }
+  if (!started && (e.key === "Enter" || e.key === " " || e.key === "ArrowRight")) { $("#gate").click(); return; }
+  if (e.key === "ArrowRight" || e.key === "PageDown") next();
+  if (e.key === "ArrowLeft" || e.key === "PageUp") prev();
+  if (e.key === " ") { e.preventDefault(); setPaused(!paused); }
+  if (e.key === "a" || e.key === "A") setAuto(!auto);
+  if (e.key === "m" || e.key === "M") toggleMute();
+  if (e.key === "Home") resetToStart();
+  if (e.key === "End") goPage(2 * N - 1);
+});
+
+/* ---------- décor : forêt d'automne au coucher du soleil ---------- */
+(function scene() {
+  let seed = 7;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = a => a[rnd() * a.length | 0];
+  const f = n => n.toFixed(1);
+  function tree(x, base, h, tw, cols, n, trunk, cls = "", lean = 0) {
+    const top = base - h * .72, cy = base - h * .74, R = h * .36;
+    let s = `<g class="tree ${cls}" style="transform-origin:${f(x)}px ${f(base)}px">`;
+    s += `<path d="M${f(x - tw / 2)} ${f(base)}Q${f(x - tw * .25)} ${f(base - h * .4)} ${f(x - tw * .14 + lean)} ${f(top)}L${f(x + tw * .14 + lean)} ${f(top)}Q${f(x + tw * .25)} ${f(base - h * .4)} ${f(x + tw / 2)} ${f(base)}Z" fill="${trunk}"/>`;
+    for (let b = 0; b < 4; b++) {
+      const by = base - h * (.42 + b * .08), dir = b % 2 ? 1 : -1;
+      s += `<path d="M${f(x + lean * .5)} ${f(by)}q${f(dir * R * .3)} ${f(-h * .06)} ${f(dir * R * .62)} ${f(-h * .16)}" stroke="${trunk}" stroke-width="${f(tw * .22)}" fill="none" stroke-linecap="round"/>`;
+    }
+    for (let i = 0; i < n; i++) {
+      const a = rnd() * 6.283, d = Math.sqrt(rnd());
+      const px = x + lean + Math.cos(a) * d * R * 1.15, py = cy + Math.sin(a) * d * R * .82 - (1 - d) * R * .15;
+      const lightUp = py < cy && px < x ? 1 : 0;
+      const rr = R * (.05 + rnd() * .09) * (i < n * .25 ? 2.2 : 1);   // quelques masses puis du détail
+      s += `<ellipse cx="${f(px)}" cy="${f(py)}" rx="${f(rr)}" ry="${f(rr * (.7 + rnd() * .3))}" fill="${lightUp && rnd() < .5 ? cols[cols.length - 1] : pick(cols)}" opacity="${f(.7 + rnd() * .3)}" transform="rotate(${f(rnd() * 180)} ${f(px)} ${f(py)})"/>`;
+    }
+    return s + "</g>";
+  }
+  let s = `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a15"/><stop offset=".45" stop-color="#26302a"/><stop offset=".68" stop-color="#6b4a2a"/><stop offset=".8" stop-color="#a7652e"/></linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd08a" stop-opacity=".75"/><stop offset=".35" stop-color="#f0a050" stop-opacity=".35"/><stop offset="1" stop-color="#c06a2a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a18"/><stop offset="1" stop-color="#140f0a"/></linearGradient>
+    <linearGradient id="fogG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d9b0" stop-opacity="0"/><stop offset=".5" stop-color="#f3d9b0" stop-opacity=".22"/><stop offset="1" stop-color="#f3d9b0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdca0" stop-opacity="0"/><stop offset=".6" stop-color="#ffdca0" stop-opacity=".16"/><stop offset="1" stop-color="#ffdca0" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <circle cx="800" cy="650" r="460" fill="url(#sun)"/>`;
+  // ligne d'arbres lointaine
+  s += `<g filter="url(#soft)" opacity=".5">`;
+  for (let x = -40; x < 1660; x += 26 + rnd() * 30) s += tree(x, 720, 110 + rnd() * 110, 6, ["#3b3022", "#47361f", "#4f3a22", "#5a3f22"], 14, "#2a2117");
+  s += `</g>`;
+  // rayons de lumière
+  s += `<g class="rays">${[-.5, -.2, .15, .45].map(k => `<path d="M${800 + k * 120} 300L${800 + k * 900 - 90} 900H${800 + k * 900 + 90}Z" fill="url(#ray)"/>`).join("")}</g>`;
+  s += `<rect class="fog" x="-100" y="640" width="1800" height="170" fill="url(#fogG)"/>`;
+  // sol et tapis de feuilles
+  s += `<path d="M0 770Q400 740 800 760T1600 750V900H0Z" fill="url(#ground)"/>`;
+  for (let i = 0; i < 380; i++) { const x = rnd() * 1600, y = 765 + rnd() * 135; s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(3 + rnd() * 6)}" ry="${f(1.5 + rnd() * 2.5)}" fill="${pick(["#a4532f", "#c97a30", "#d9a441", "#7a3a20", "#e0b050"])}" opacity="${f(.35 + rnd() * .5)}" transform="rotate(${f(rnd() * 180)} ${f(x)} ${f(y)})"/>`; }
+  // arrière-plan : la photo du coucher de soleil (IMG_1823) en permanence
+  $("#scene").innerHTML = `<div class="bgphoto"></div>`;
+})();
+
+/* deux grands arbres "réalistes" : ramification récursive + milliers de feuilles */
+function realTree(seed, H) {
+  const dpr = Math.min(2, devicePixelRatio || 1), W = H * 1.3;
+  const c = document.createElement("canvas");
+  c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px";
+  const g = c.getContext("2d"); g.scale(dpr, dpr);
+  let s = seed;
+  const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const leaves = [], MAXD = 10, up = -Math.PI / 2;
+  function br(x, y, len, ang, wid, d) {
+    const a2 = ang + (rnd() - .5) * .22;
+    const ex = x + Math.cos(a2) * len, ey = y + Math.sin(a2) * len;
+    const cx = x + Math.cos(ang) * len * .5 + (rnd() - .5) * len * .3, cy = y + Math.sin(ang) * len * .5 + (rnd() - .5) * len * .15;
+    g.lineCap = "round";
+    g.strokeStyle = d < 3 ? "#24180f" : d < 6 ? "#2e2015" : "#3b2a1c"; g.lineWidth = wid;
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(cx, cy, ex, ey); g.stroke();
+    if (d < 5) {   // reflet d'écorce côté lumière
+      g.strokeStyle = "rgba(150,110,70,.22)"; g.lineWidth = wid * .28;
+      g.beginPath(); g.moveTo(x + wid * .25, y); g.quadraticCurveTo(cx + wid * .25, cy, ex + wid * .2, ey); g.stroke();
+    }
+    if (d >= 5) for (let k = 0; k < (d >= 8 ? 7 : 3); k++) { const t = rnd(); leaves.push([x + (ex - x) * t + (rnd() - .5) * len * .6, y + (ey - y) * t + (rnd() - .5) * len * .6]); }
+    if (d >= MAXD || len < 3) { for (let k = 0; k < 10; k++) leaves.push([ex + (rnd() - .5) * 16, ey + (rnd() - .5) * 16]); return; }
+    const n = d < 1 ? 2 : rnd() < .38 ? 3 : 2;
+    for (let i = 0; i < n; i++) {
+      const sign = i % 2 ? 1 : -1;
+      let na = i === 2 ? a2 + (rnd() - .5) * .25 : a2 + sign * ((d < 2 ? .28 : .3) + rnd() * .42);
+      if (d < 4) na += (up - na) * .12; else if (d > 6) na += .05;   // monte d'abord, retombe au bout
+      br(ex, ey, len * (.62 + rnd() * .24) * (d === 0 ? .95 : 1), na, Math.max(.5, wid * (i === 2 ? .55 : .62)), d + 1);
+    }
+  }
+  br(W * .5, H, H * .27, up + (rnd() - .5) * .08, H * .038, 0);
+  // feuillage : plaques de couleurs (rouge → or), lumière venant de la droite (vers le livre)
+  let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+  for (const [x, y] of leaves) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+  const col = (x, y, dark) => {
+    const nx = (x - minX) / (maxX - minX + 1), ny = (y - minY) / (maxY - minY + 1);
+    const patch = Math.sin(x * .021 + seed) * Math.cos(y * .017 - seed) * .5 + .5;
+    const h = 10 + patch * 34 + (rnd() - .5) * 8;
+    const light = (nx * .55 + (1 - ny) * .45);
+    const l = (dark ? 12 : 24) + light * (dark ? 10 : 30) + (rnd() - .5) * 8;
+    return `hsl(${h.toFixed(0)},${(55 + patch * 25).toFixed(0)}%,${l.toFixed(0)}%)`;
+  };
+  for (const pass of [1, 0]) {   // 1 = ombre du feuillage, 0 = feuilles éclairées
+    leaves.forEach(([x, y]) => {
+      if (!pass && rnd() < .25) return;
+      g.fillStyle = col(x, y, pass);
+      g.globalAlpha = pass ? .8 : .9;
+      const r = (pass ? 3.4 : 2.6) + rnd() * 2.4;
+      g.beginPath(); g.ellipse(x + (pass ? 2 : 0), y + (pass ? 3 : 0), r, r * (.45 + rnd() * .3), rnd() * 3.14, 0, 6.283); g.fill();
+    });
+  }
+  g.globalAlpha = 1;
+  return c;
+}
+function drawTrees() {
+  const H = innerHeight * 1.02;
+  [[".rtree.l", 31], [".rtree.r", 77]].forEach(([sel, seed]) => {
+    const el = $(sel); el.innerHTML = ""; el.append(realTree(seed, H));
+  });
+}
+
+/* ---------- feuilles d'automne en arrière-plan ---------- */
+(function leavesFx() {
+  const cv = $("#leaves"), ctx = cv.getContext("2d");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols = ["#c9a35b", "#a4532f", "#d9b56b", "#8a5a2b", "#b8733d"];
+  let L = [];
+  const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
+  size(); addEventListener("resize", size);
+  const mk = top => ({ x: Math.random() * cv.width, y: top ? -40 : Math.random() * cv.height, s: (6 + Math.random() * 10) * devicePixelRatio, vy: (.25 + Math.random() * .5) * devicePixelRatio, ph: Math.random() * 6.28, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .02, c: cols[Math.random() * cols.length | 0], a: .25 + Math.random() * .35 });
+  for (let i = 0; i < 60; i++) L.push(mk(false));
+  (function draw() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const target = started ? 26 : 60;   // plus de feuilles pendant l'intro
+    L.forEach((l, i) => {
+      l.ph += .012; l.y += l.vy; l.x += Math.sin(l.ph) * .6 * devicePixelRatio; l.rot += l.vr;
+      if (l.y > cv.height + 40) { if (L.length > target) l.dead = 1; else L[i] = mk(true); }
+      ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.rot); ctx.scale(1, .55 + .45 * Math.abs(Math.sin(l.ph * 1.3)));
+      ctx.globalAlpha = l.a; ctx.fillStyle = l.c;
+      ctx.beginPath(); ctx.moveTo(0, -l.s); ctx.quadraticCurveTo(l.s * .9, 0, 0, l.s); ctx.quadraticCurveTo(-l.s * .9, 0, 0, -l.s); ctx.fill();
+      ctx.globalAlpha = l.a * .6; ctx.strokeStyle = "#3a2a18"; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(0, -l.s); ctx.lineTo(0, l.s * 1.25); ctx.stroke();
+      ctx.restore();
+    });
+    L = L.filter(l => !l.dead);
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ---------- diaporama de la couverture ---------- */
+setInterval(() => {
+  const imgs = [...document.querySelectorAll(".arch img")]; if (imgs.length < 2) return;
+  const k = imgs.findIndex(i => i.classList.contains("on"));
+  imgs[k].classList.remove("on"); imgs[(k + 1) % imgs.length].classList.add("on");
+}, 4500);
+
+/* ---------- citation de la page 15 : la taille s'adapte pour que chaque ligne tienne ---------- */
+function fitLyrics() {
+  document.querySelectorAll(".lyric").forEach(q => {
+    let fs = 44;
+    q.style.fontSize = fs + "px";
+    while (q.scrollHeight > 530 && fs > 24) { fs -= 1; q.style.fontSize = fs + "px"; }
+  });
+}
+fitLyrics();
+document.fonts && document.fonts.ready.then(fitLyrics);   // une fois la police manuscrite chargée
+
+/* ---------- démarrage ---------- */
+const noAnim = [book, shadow, $("#scaler"), $("#stage")];
+noAnim.forEach(el => el.style.transition = "none");
+setZ(); layout(); refresh();
+requestAnimationFrame(() => requestAnimationFrame(() => { noAnim.forEach(el => el.style.transition = ""); }));
+</script>
+</body>
+</html>
