@@ -924,7 +924,7 @@ function after() { layout(); refresh(); }
 
 /* ---------- lecture automatique ---------- */
 // temps passé sur chaque type de page (ms) ; les vidéos, elles, sont lues jusqu'au bout
-const DWELL = { pano: 8000, slides: 9000, cover: 3500, endpaper: 13000, title: 9000, toc: 8000, thanks: 11000, photo: 10000, collage: 13000, opener: 11000, end: 13000, back: 5000, video: 8000 };
+const DWELL = { pano: 6000, slides: 7000, cover: 1500, endpaper: 11000, title: 7000, toc: 6000, thanks: 9000, photo: 8000, collage: 11000, opener: 9000, end: 11000, back: 3000, video: 6000 };   // pages 1-2 : réglage à part (dwell)
 let auto = false, autoT = null;
 const aprog = $("#aprog");
 function progress(ms) {
