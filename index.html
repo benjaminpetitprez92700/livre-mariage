@@ -268,6 +268,7 @@ body.mobile .t-pano .mcap{display:block}
 .t-pano.page.left::before,.t-pano.page.right::before{width:26px;opacity:.6}
 /* ---------- page texte (ex. page 35) ---------- */
 .t-text{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;gap:8px}
+.t-text .orn+.lyric{margin-top:14px}
 .t-text .txtpol{position:relative;left:auto;top:auto;width:340px;transform:rotate(-2deg);opacity:1;padding-bottom:22px;margin-bottom:10px}
 .page.on.t-text .pol{animation:fadeIn 1.2s ease both}
 @media (hover:hover){.page.on.t-text .pol:hover{transform:rotate(0) scale(1.05)}}
@@ -575,7 +576,7 @@ sec("mairie", [
   { t: "collage", items: ["m342", "m335", "m334", "m344"], caps: ["", "", "", "les éclats de rire"] },
   { t: "photo", src: "p047", cap: "Oui.", sub: "pour la vie", pos: "50% 50%" },
   { t: "video", v: "v01", title: "Les alliances" },
-  { t: "text", img: "m339", quote: () => QUOTE_35 },   // texte (réglable en haut du fichier, QUOTE_35) + photo des alliances
+  { t: "text", quote: () => QUOTE_35 },   // texte seul (réglable en haut du fichier, QUOTE_35)
   { t: "video", v: "v05", title: "Le chant du marié" },
   { t: "collage", items: ["m173", "m171", "m188", "m208"], caps: ["les signatures", "", "", "c’est officiel"] },
   { t: "collage", items: ["w003", "w004", "w005", { v: "v15" }], caps: ["", "", "", "les témoins"] },
