@@ -1027,7 +1027,8 @@ function aud(k) {
 }
 // musique d'une page (réglable page par page) — pages 17 à 26 : silence, on n'entend que la mairie
 // pas de musique pendant la mairie : de la page qui suit l'arrivée (v02) jusqu'à la vidéo de la sortie (v14) incluse
-const SILENCE = [P.findIndex(p => p.v === "v02") + 1, P.findIndex(p => p.v === "v14") - 1];   // Ben Mazué (Nous deux) reprend dès la sortie
+// plus de silence pendant la mairie : « Nous deux contre le reste du monde » dès la page qui suit l'arrivée (elle s'efface pendant les vidéos qui ont du son)
+const SILENCE = [-1, -1];
 const trackOf = i => (i >= SILENCE[0] && i <= SILENCE[1]) ? "silence" : (P[i].music || CH[P[i].ch].music);
 function currentTrack() { const vis = visible(); return trackOf(Math.max(...vis)); }
 function updateMusic() {
@@ -1035,7 +1036,9 @@ function updateMusic() {
   if (typeof moOpen !== "undefined" && moOpen) want = muted ? null : "snowman";   // musique douce pendant le making of
   if (want === "silence") want = null;
   if (want) { const a = aud(want); a._t = 1; if (a.paused) a.play().catch(() => {}); }
-  Object.entries(audios).forEach(([k, a]) => { if (k !== want) a._t = 0; });
+  // changement de chanson en tournant les pages : fondu de sortie lent (~4 s) ; pause, son coupé ou vidéo : fondu rapide
+  const slow = started && !muted && !paused && !feature && !musicOff;
+  Object.entries(audios).forEach(([k, a]) => { if (k !== want) { if (a._t !== 0) a._slow = slow; a._t = 0; } });
   document.querySelectorAll(".t-opener").forEach(el => el.classList.toggle("playing", !!want && trackOf(+el.dataset.p) === want));
 }
 // iPhone/iPad : le volume ne peut pas être réglé par programme → pas de fondu, on coupe/relance directement
@@ -1044,7 +1047,11 @@ setInterval(() => {
   Object.values(audios).forEach(a => {
     if (!CAN_FADE) { if (a._t === 0 && !a.paused) a.pause(); return; }
     const d = a._t - a.volume;
-    if (Math.abs(d) > .005) a.volume = Math.min(1, Math.max(0, a.volume + Math.sign(d) * Math.min(Math.abs(d), .02)));
+    // la nouvelle chanson attend que l'ancienne soit presque éteinte (pas de mélange des deux)
+    if (d > 0 && Object.values(audios).some(o => o !== a && o._slow && o.volume > .2)) return;
+    const step = d < 0 && a._slow ? .0075 : .02;
+    if (Math.abs(d) > .005) a.volume = Math.min(1, Math.max(0, a.volume + Math.sign(d) * Math.min(Math.abs(d), step)));
+    if (a._t === 0 && a.volume <= .006) a._slow = false;
     if (a._t === 0 && a.volume <= .006 && !a.paused) a.pause();
   });
 }, 30);
