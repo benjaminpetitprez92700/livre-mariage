@@ -376,8 +376,8 @@ body.mobile .edge{display:none}
 body.mobile .leaf{left:0;transform:none!important;animation:none!important;transform-style:flat;z-index:auto!important}
 body.mobile .leaf .face{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible;visibility:hidden;transform-origin:left center;z-index:1}
 body.mobile .leaf .face.mshow{visibility:visible;z-index:2}
-body.mobile .leaf .face.mout{visibility:visible;z-index:3;animation:mOut 1.1s cubic-bezier(.45,.05,.55,.95) forwards}
-body.mobile .leaf .face.min{visibility:visible;z-index:3;animation:mIn 1.1s cubic-bezier(.45,.05,.55,.95) forwards}
+body.mobile .leaf .face.mout{visibility:visible;z-index:3;animation:mOut .85s cubic-bezier(.45,.05,.55,.95) forwards}
+body.mobile .leaf .face.min{visibility:visible;z-index:3;animation:mIn .85s cubic-bezier(.45,.05,.55,.95) forwards}
 body.mobile .leaf .face::after{display:none}
 /* pages plein écran sur téléphone : contenus centrés, vidéos plus grandes, textes un peu plus gros */
 body.mobile .t-video{justify-content:center;padding:30px 24px}
@@ -752,11 +752,11 @@ function mobileShow() {
   else if (fwd) {                      // la page actuelle pivote et s'en va, la suivante est dessous
     const o = pageEls[old]; o.classList.remove("mshow", "min"); o.classList.add("mout");
     now.classList.remove("mout", "min"); now.classList.add("mshow");
-    setTimeout(() => o.classList.remove("mout"), 1150);
+    setTimeout(() => o.classList.remove("mout"), 900);
   } else {                             // retour : la page précédente revient en pivotant par-dessus
     const o = pageEls[old];
     now.classList.remove("mout"); now.classList.add("min");
-    setTimeout(() => { now.classList.remove("min"); now.classList.add("mshow"); o.classList.remove("mshow"); }, 1150);
+    setTimeout(() => { now.classList.remove("min"); now.classList.add("mshow"); o.classList.remove("mshow"); }, 900);
   }
   mPrev = fp;
 }
@@ -810,7 +810,8 @@ function schedule() {
   const feats = visFeats();
   feats.forEach(v => v._done = false);
   if (feats.length && !atEnd) return;               // on attend la fin des vidéos (événement "ended")
-  const ms = Math.max(...visible().map(i => DWELL[P[i].t] || 7000));
+  // téléphone : une seule page par écran → chaque page reste moins longtemps (≈ 55 % du temps ordinateur)
+  const ms = Math.round(Math.max(...visible().map(i => DWELL[P[i].t] || 7000)) * (single ? .55 : 1));
   progress(ms);
   autoT = setTimeout(() => { if (atEnd) setAuto(false); else next(); }, ms);
 }
