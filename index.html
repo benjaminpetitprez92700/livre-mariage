@@ -163,7 +163,7 @@ body.started #leaves{opacity:.6}
 .page.on.t-endpaper .pol{animation:fadeIn 1.2s ease both}
 .page.on.t-endpaper .pol:nth-child(2){animation-delay:.5s}
 /* ordinateur : le verso (le petit mot) vient se placer en grand pour être lu, puis retourne à sa place */
-@media (hover:hover){body:not(.mobile) .page.on.t-endpaper .pol:nth-child(2){z-index:20;animation:fadeIn 1.2s .5s both,readCard 18s 2.6s cubic-bezier(.45,.05,.35,1) both}}
+@media (hover:hover){body:not(.mobile) .page.on.t-endpaper .pol:nth-child(2){z-index:20;animation:fadeIn 1.2s .5s both,readCard 15s 2.6s cubic-bezier(.45,.05,.35,1) both}}
 @keyframes readCard{0%{transform:rotate(3deg)}8%,92%{transform:translateX(-130px) rotate(0) scale(1.9);box-shadow:0 30px 70px rgba(0,0,0,.55)}100%{transform:rotate(3deg)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
@@ -517,8 +517,8 @@ const sec = (ch, arr) => arr.forEach(p => { p.ch = ch; P.push(p); });
 
 sec("intro", [
   { t: "cover" },
-  { t: "endpaper", src: "w012", cap: "avec tout notre amour", src2: "w078", cap2: "", dwell: 21000 },   // temps de lecture du petit mot   // carte recto / verso côte à côte
-  { t: "photo", src: "p026", dwell: 21000, cap: "Benjamin &amp; Clara", small: true, sub: "Il était une fois… un samedi d’automne, sous un grand soleil", pos: "50% 35%" },
+  { t: "endpaper", src: "w012", cap: "avec tout notre amour", src2: "w078", cap2: "", dwell: 18000 },   // temps de lecture du petit mot   // carte recto / verso côte à côte
+  { t: "photo", src: "p026", dwell: 18000, cap: "Benjamin &amp; Clara", small: true, sub: "Il était une fois… un samedi d’automne, sous un grand soleil", pos: "50% 35%" },
   { t: "toc" },
   { t: "thanks", src: "p027", msg: "Merci de nous avoir accompagnés<br>dans cette belle journée" },
 ]);
