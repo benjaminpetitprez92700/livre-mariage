@@ -500,6 +500,7 @@ const MUSIC = {
   jirai:    { src: "jirai-ou-tu-iras.mp3",     title: "J’irai où tu iras",                 artist: "Céline Dion" },
   doutes:   { src: "mes-doutes.mp3",           title: "Mes doutes avec toi",               artist: "Grand Corps Malade" },
   nousdeux: { src: "nous-deux.mp3",            title: "Nous deux contre le reste du monde", artist: "Ben Mazué" },
+  bonheur:  { src: "bonheur.mp3",              title: "Il est où le bonheur",              artist: "Christophe Maé" },
   snowman:  { src: "snowman.mp3",              title: "Snowman",                           artist: "Sia" },
 };
 
@@ -646,6 +647,11 @@ const SLIDES = {
   }
   // le livre doit avoir un nombre pair de pages : au besoin, une page de garde avant la 4e de couverture
   if (P.length % 2) P.splice(P.length - 1, 0, { t: "endpaper", ch: "fin", src: "w022", cap: "la famille", src2: "", cap2: "" });
+})();
+// sortie de la mairie (de la vidéo « La sortie » jusqu'au coucher de soleil) : Christophe Maé – Il est où le bonheur
+(function () {
+  const a = P.findIndex(p => p.v === "v14"), b = P.findIndex(p => p.src === "p023");
+  for (let i = a; i >= 0 && i < b; i++) if (!P[i].music) P[i].music = "bonheur";
 })();
 
 /* photos verticales & vidéos horizontales (pour la mise en page des collages) */
