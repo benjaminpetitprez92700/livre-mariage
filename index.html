@@ -162,6 +162,9 @@ body.started #leaves{opacity:.6}
 .t-endpaper .pol .m{aspect-ratio:3/4}
 .page.on.t-endpaper .pol{animation:fadeIn 1.2s ease both}
 .page.on.t-endpaper .pol:nth-child(2){animation-delay:.5s}
+/* ordinateur : le verso (le petit mot) vient se placer en grand pour être lu, puis retourne à sa place */
+@media (hover:hover){body:not(.mobile) .page.on.t-endpaper .pol:nth-child(2){z-index:20;animation:fadeIn 1.2s .5s both,readCard 9s 2.6s cubic-bezier(.45,.05,.35,1) both}}
+@keyframes readCard{0%{transform:rotate(3deg)}14%,84%{transform:translateX(-130px) rotate(0) scale(1.9);box-shadow:0 30px 70px rgba(0,0,0,.55)}100%{transform:rotate(3deg)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
 /* ---------- titre ---------- */
@@ -213,6 +216,8 @@ body.started #leaves{opacity:.6}
 .t-photo .kb img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
 .page.on .kb img{animation:kb 20s ease-out forwards}
 @keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(var(--kx,-1.5%),var(--ky,-1%))}}
+.fitc .blurbg{position:absolute;inset:0;background:center/cover no-repeat}
+.t-photo .fitc img{position:relative;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55))}
 .t-photo .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,5,.72),rgba(10,8,5,.12) 42%,transparent 60%)}
 .t-photo .cap{position:absolute;left:0;right:0;bottom:64px;text-align:center;color:#fff;padding:0 40px;z-index:3}
 .t-photo .cap h3{font:400 74px/1.05 var(--script);text-shadow:0 2px 18px rgba(0,0,0,.5)}
@@ -241,6 +246,37 @@ body.started #leaves{opacity:.6}
   .page.on.t-thanks .pol.big:hover,.page.on.t-end .pol:hover,.page.on.t-endpaper .pol:hover{transform:rotate(0deg) scale(1.12);z-index:30}
 }
 .t-endpaper .pol,.t-end .pol{transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+/* ---------- diaporama « au même moment » ---------- */
+.t-slides{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 34px}
+.sl-t{font:400 52px/1.05 var(--script);color:var(--ink);margin-top:4px}
+.sl-s{font:italic 19px var(--serif);color:var(--ink2);margin:2px 0 18px}
+.sl-frame{position:relative;width:470px;height:500px;background:#1d1a16;border:10px solid #fffdf8;border-bottom-width:34px;box-shadow:0 2px 3px rgba(0,0,0,.2),0 18px 40px rgba(60,40,20,.35);transform:rotate(-1.2deg);overflow:hidden}
+.sl-frame img,.pip img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.04);transition:opacity 1.4s ease,transform 6s ease-out}
+.sl-frame img.on,.pip img.on{opacity:1;transform:scale(1)}
+.sl-dots{display:flex;gap:7px;margin-top:16px}
+.sl-dots i{width:7px;height:7px;border-radius:50%;background:rgba(122,106,88,.3);transition:background .4s}
+.sl-dots i.on{background:var(--rust)}
+.pip{display:none}
+body.mobile .pip{display:block;position:absolute;right:26px;bottom:110px;width:190px;height:190px;border-radius:50%;overflow:hidden;border:5px solid #fffdf8;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:6;background:#1d1a16}
+body.mobile .pip img{object-fit:cover}
+/* ---------- making of ---------- */
+.mkbtn{margin-top:4px;padding:8px 22px;border-radius:30px;border:1px dashed rgba(201,163,91,.6);background:rgba(14,22,18,.55);color:var(--gold2);font:500 14px var(--serif);letter-spacing:.12em;cursor:pointer;text-transform:uppercase}
+.mkbtn small{display:block;font:italic 13px var(--serif);letter-spacing:.02em;text-transform:none;opacity:.75}
+.mkbtn:hover{background:rgba(201,163,91,.25)}
+#mo{position:fixed;inset:0;z-index:15;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:radial-gradient(ellipse at 50% 0%,#2a3a2f,#0e1612 70%);opacity:0;pointer-events:none;transition:opacity .5s;-webkit-user-select:none;user-select:none}
+#mo.on{opacity:1;pointer-events:auto}
+.mo-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 26px 16px;background:linear-gradient(#18241d,rgba(24,36,29,.85) 70%,transparent)}
+.mo-head h2{font:400 60px/1 var(--script);color:var(--gold2)}
+.mo-head p{font:italic 18px var(--serif);color:var(--gold2);opacity:.8}
+.mo-x{width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,163,91,.5);color:var(--gold2);font-size:20px;background:rgba(14,22,18,.7);cursor:pointer}
+.mo-grid{columns:4 230px;column-gap:22px;padding:10px 30px 60px}
+.mo-grid .pol{position:relative;left:auto;top:auto;opacity:1;break-inside:avoid;margin:0 0 26px;width:100%;transform:rotate(var(--r));transition:transform .35s;cursor:zoom-in;display:inline-block}
+.mo-grid .pol .m{aspect-ratio:auto}
+.mo-grid .pol img{height:auto}
+#mo.on .mo-grid .pol{animation:moIn .7s cubic-bezier(.2,.8,.25,1.1) backwards;animation-delay:var(--d)}
+@keyframes moIn{from{opacity:0;transform:translateY(30px) rotate(calc(var(--r)*3)) scale(.9)}}
+@media (hover:hover){.mo-grid .pol:hover{transform:rotate(0) scale(1.06);z-index:3}}
+@media (max-width:700px){.mo-grid{columns:2 140px;column-gap:12px;padding:6px 12px 50px}.mo-head h2{font-size:44px}.mo-head p{font-size:15px}.mo-grid .pol{margin-bottom:16px;padding:6px 6px 24px}}
 #lb{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(8,10,9,.88);opacity:0;pointer-events:none;transition:opacity .4s;cursor:zoom-out;padding:24px}
 #lb.on{opacity:1;pointer-events:auto}
 #lb img,#lb video{max-width:94vw;max-height:90vh;border:8px solid #fffdf8;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.92);transition:transform .45s cubic-bezier(.2,.8,.25,1)}
@@ -409,7 +445,8 @@ body.mobile .folio{display:none}
 <div id="scene" aria-hidden="true"></div>
 <canvas id="leaves"></canvas>
 <div id="stage"><div id="scaler"><div id="float"><div id="persp"><div id="book"><div class="bshadow"></div><div class="edge l"></div><div class="edge r"></div></div></div></div></div></div>
-<div id="gate" role="button" aria-label="Ouvrir le livre"><div class="gbtns"><span>Feuilleter<small>à votre rythme</small></span><span data-auto>Lecture automatique<small>il se tourne tout seul</small></span></div><p>avec le son, c'est encore mieux</p></div>
+<div id="gate" role="button" aria-label="Ouvrir le livre"><div class="gbtns"><span>Feuilleter<small>à votre rythme</small></span><span data-auto>Lecture automatique<small>il se tourne tout seul</small></span></div><button class="mkbtn" data-making>😄 Making of<small>les coulisses et les fous rires</small></button><p>avec le son, c'est encore mieux</p></div>
+<div id="mo" aria-hidden="true"><div class="mo-head"><div><div class="kicker">les coulisses</div><h2>Making of</h2><p>grimaces, fous rires et moments volés</p></div><button class="mo-x" aria-label="Fermer">✕</button></div><div class="mo-grid"></div></div>
 <div id="lb" role="dialog" aria-label="Photo en grand"><span class="x">✕ fermer</span></div>
 <div id="top"><button id="restart" class="tbtn" aria-label="Revenir au début"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 5v14M18 5l-8 7 8 7"/></svg><span>Revenir au début</span></button>
 <button id="mute" class="tbtn" aria-label="Couper le son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/><path class="x" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg><span>Couper le son</span></button></div>
@@ -468,49 +505,89 @@ sec("intro", [
 ]);
 sec("prep", [
   { t: "opener" },
-  { t: "photo", src: "p025", cap: "Eux deux", pos: "55% 40%" },
+  { t: "photo", src: "p025", cap: "Eux deux", fit: "contain" },   // photo entière (les deux visages), fond flouté
+  { t: "collage", items: ["m101", "m084", "m107", "m122"], caps: ["en famille", "", "", ""] },
   { t: "collage", items: ["p031", "p032", "p033"], caps: ["", "", "les sourires"] },
+  { t: "collage", items: ["m020", "m069", "m060", "m073"], caps: ["", "les fous rires", "", ""] },
   { t: "collage", items: ["p028", "p029", "p030"] },
+  { t: "collage", items: ["m128", "m032", "m007", "m008"], caps: ["les petits bouts", "", "", ""] },
   { t: "collage", items: ["p024", "w008"] },
   { t: "collage", items: ["w010", "w007"] },
+  { t: "collage", items: ["m094", "m021", "m138", "m151"] },
   { t: "collage", items: ["p034", "p035", "p036"], caps: ["toute la famille", "", ""] },
   { t: "collage", items: ["p037", "p038"] },
+  { t: "collage", items: ["m072", "m083", "m002"] },
   { t: "collage", items: ["w009", "w014", "w011"], caps: ["", "", "le photographe"] },
   { t: "photo", src: "w013", cap: "Juste avant le grand moment", small: true, pos: "50% 60%" },
 ]);
 sec("mairie", [
   { t: "opener", music: "intro", quote: () => QUOTE_15 },                                              // Ben Mazué continue… (texte au lieu du disque)
-  { t: "video", v: "v02", title: "L’arrivée", sub: "à la mairie", full: true, mute: true, music: "intro" },   // …jusqu'à la fin de la page 16   // sans le son de la vidéo : la musique continue
+  { t: "video", v: "v02", title: "L’arrivée", sub: "à la mairie", full: true, mute: true, music: "intro" },   // …jusqu'à la fin de l'arrivée ; vidéo muette, la musique continue
+  { t: "collage", items: ["m260", "m194", "m209", "m213"], caps: ["les voilà !", "", "", ""] },
   { t: "collage", items: ["p039", "p040", "p044", "p042"], caps: ["", "", "le grand moment", ""] },
+  { t: "collage", items: ["m174", "m261", "m330", "m332"], caps: ["monsieur le maire", "", "", ""] },
   { t: "video", v: "v12", title: "La cérémonie" },
+  { t: "collage", items: ["m321", "m112", "m129", "m140"], caps: ["dans la salle", "", "", ""] },
   { t: "video", v: "v08", title: "Le discours du marié" },
+  { t: "collage", items: ["m077", "m292", "m318", "m215"], caps: ["", "", "", "Clara"] },
   { t: "collage", items: ["p045", "p048", "p050"], caps: ["les mots", "l’émotion", ""] },
+  { t: "collage", items: ["m342", "m335", "m334", "m344"], caps: ["", "", "", "les éclats de rire"] },
   { t: "photo", src: "p047", cap: "Oui.", sub: "pour la vie", pos: "50% 50%" },
   { t: "video", v: "v01", title: "Les alliances" },
+  { t: "collage", items: ["m339", "m046", "m203", "m233"], caps: ["les alliances", "", "", ""] },
   { t: "video", v: "v05", title: "Le chant du marié" },
+  { t: "collage", items: ["m173", "m171", "m188", "m208"], caps: ["les signatures", "", "", "c’est officiel"] },
   { t: "collage", items: ["w003", "w004", "w005", { v: "v15" }], caps: ["", "", "", "les témoins"] },
+  { t: "collage", items: ["m164", "m079", "m299", "m333"] },
   { t: "collage", items: ["p051", "p052", "p053", "p049"] },
+  { t: "collage", items: ["m182", "m329", "m327"] },
+  { t: "collage", items: ["m267", "m336", "m056", "m271"], caps: ["bravo !", "", "", ""] },
+  { t: "collage", items: ["m006", "m248", "m264", "m282"], caps: ["les félicitations", "", "", ""] },
+  { t: "collage", items: ["m279", "m272", "m274", "m276"] },
+  { t: "collage", items: ["m014", "m015", "m043", "m062"] },
+  { t: "collage", items: ["m063", "m095", "m160", "m255"] },
   { t: "video", v: "v14", title: "La sortie", sub: "sur les marches de la mairie" },
   { t: "photo", src: "p054", cap: "Vive les mariés !", pos: "42% 50%" },
+  { t: "collage", items: ["m222", "m229", "m221", "m226"], caps: ["", "", "", "sous les applaudissements"] },
+  { t: "collage", items: ["m228", "m031", "m099", "m108"] },
+  { t: "collage", items: ["m270", "m146", "m184", "m110"], caps: ["les embrassades", "", "", ""] },
+  { t: "collage", items: ["m291", "m295", "m302", "m281"] },
+  { t: "collage", items: ["m170", "m247", "m253", "m288"], caps: ["", "", "", "au soleil couchant"] },
+  { t: "collage", items: ["m175", "m300", "m301", "m304"] },
+  { t: "collage", items: ["m009", "m172", "m180", "m051"] },
   { t: "photo", src: "p023", cap: "Puis le soleil s’est couché…", sub: "et la fête a commencé" },
 ]);
 sec("fete", [
   { t: "opener" },
   { t: "collage", items: ["p055", "p056", "p057", "p058"], caps: ["", "les petites choses", "", ""] },
+  { t: "collage", items: ["m232", "m258", "m052", "m115"], caps: ["les petits bonheurs", "", "", ""] },
+  { t: "collage", items: ["m143", "m016", "m076", "m130"], caps: ["santé !", "", "", ""] },
   { t: "collage", items: ["p059", "p060", "p061", { v: "v16" }] },
+  { t: "collage", items: ["m127", "m205", "m214", "m086"], caps: ["", "", "", "eux deux"] },
   { t: "video", v: "v07", title: "Les mots de Marie-Claude" },
+  { t: "collage", items: ["m074", "m315", "m198", "m207"], caps: ["les discours", "", "", ""] },
   { t: "collage", items: ["p062", "p063", "p064"] },
   { t: "video", v: "v09", title: "Le discours de Jean" },
+  { t: "collage", items: ["m290", "m319", "m326", "m313"], caps: ["la bougie", "", "", ""] },
   { t: "photo", src: "p065", cap: "Une bougie, un baiser", pos: "40% 50%" },
   { t: "video", v: "v10", title: "Le discours de Maxime" },
+  { t: "collage", items: ["m010", "m011", "m018", "m070"] },
   { t: "collage", items: ["p066", "p067", "p068", "p070"] },
   { t: "video", v: "v11", title: "Le discours de Gérard et Catherine" },
+  { t: "collage", items: ["m104", "m148", "m082", "m218"], caps: ["", "", "", "rayonnante"] },
   { t: "video", v: "v04", title: "En musique" },
   { t: "collage", items: ["p069", "w001", { v: "v21" }], caps: ["", "", "un petit mot"] },
+  { t: "collage", items: ["m102", "m117", "m067", "m022"], caps: ["en chœur", "", "", ""] },
   { t: "video", v: "v06", title: "Le chant de la famille Petitprez" },
   { t: "video", v: "v18", title: "Tous en chœur", land: true },
+  { t: "collage", items: ["m225", "m064", "m068", "m026"], caps: ["les petits", "", "", ""] },
   { t: "collage", items: ["p071", "p072", { v: "v22" }], caps: ["", "", "le cadeau"] },
+  { t: "collage", items: ["m181", "m039", "m040", "m093"] },
   { t: "video", v: "v13", title: "Un mot sur le tilleul" },
+  { t: "collage", items: ["m159", "m152", "m158", "m224"], caps: ["main dans la main", "", "", ""] },
+  { t: "collage", items: ["m019", "m029", "m244", "m316"] },
+  { t: "collage", items: ["m235", "m150", "m177", "m058"] },
+  { t: "collage", items: ["m044", "m121", "m109", "m116"], caps: ["le gâteau", "", "", ""] },
   { t: "collage", items: ["p075", "p076", { v: "v19" }] },
 ]);
 sec("danse", [
@@ -528,8 +605,31 @@ sec("fin", [
   { t: "back" },
 ]);
 
+/* ---------- DIAPORAMAS « au même moment » : photos prises pendant un discours, en face de la vidéo ----------
+   clé = vidéo du discours, valeur = photos (dans l'ordre). Sur ordinateur : une page diaporama en face de la vidéo ;
+   sur téléphone : un petit médaillon qui défile sur la page de la vidéo. */
+const SLIDES = {
+  v08: ["m341", "m317", "m343", "p041", "m078", "m238", "p043"],                                   // le discours du marié
+  v07: ["m165", "m038", "m120", "m004"],                                                           // Marie-Claude
+  v09: ["m201", "m287", "m200", "m210", "m325", "m303", "m227", "m204", "m219", "m284"],          // Jean
+  v11: ["m023", "m066", "m105", "m090", "m166"],                                                   // Gérard et Catherine
+};
+(function addSlides() {
+  for (let i = 0; i < P.length; i++) {
+    const p = P[i];
+    if (p.t !== "video" || !SLIDES[p.v] || p.slides) continue;
+    p.slides = SLIDES[p.v];
+    const sp = { t: "slides", ch: p.ch, ids: SLIDES[p.v], title: p.title, music: p.music };
+    if (i % 2 === 1) P.splice(i + 1, 0, sp);                          // vidéo à gauche → diaporama à droite
+    else { const X = P[i - 1]; P.splice(i - 1, 2, sp, p, X); }        // vidéo à droite → diaporama à gauche
+    i++;
+  }
+  // le livre doit avoir un nombre pair de pages : au besoin, une page de garde avant la 4e de couverture
+  if (P.length % 2) P.splice(P.length - 1, 0, { t: "endpaper", ch: "fin", src: "w022", cap: "la famille", src2: "", cap2: "" });
+})();
+
 /* photos verticales & vidéos horizontales (pour la mise en page des collages) */
-const PORTRAIT = new Set("w002 w009 w011 w012 w013 w015 w016 w017 w018 w019 w020 w021 w022 p026 p039 p040 p041 p043 p045 p050 p051 p052 p053 p055 p064".split(" "));
+const PORTRAIT = new Set("w002 w009 w011 w012 w013 w015 w016 w017 w018 w019 w020 w021 w022 p026 p039 p040 p041 p043 p045 p050 p051 p052 p053 p055 p064 m128 m094 m194 m330 m341 m317 m078 m238 m342 m233 m173 m171 m188 m267 m271 m282 m279 m272 m274 m276 m015 m043 m063 m031 m108 m051 m258 m130 m205 m201 m105 m319 m303 m068 m181 m039 m040 m093 m159 m316 m150 m121 m131 m189 m024 m036 m017 m106 m196 m318 m215 m315 m198 m070 m313".split(" "));
 const LANDV = new Set(["v18", "v21"]);
 
 /* =====================================================================
@@ -580,7 +680,7 @@ const R = {
   toc: () => `<div class="kicker rv" style="text-align:center;--d:.2s">Au fil des pages</div><h2 class="rv" style="--d:.35s">Sommaire</h2>${ORN}<ul class="toc">${Object.entries(CH).filter(([k]) => k !== "intro").map(([k, c], i) => `<li class="rv" style="--d:${.6 + i * .15}s" data-go="${firstPage[k]}"><span class="n">${c.num || "✦"}</span><span class="l">${c.name}</span><span class="dots"></span><span class="p">${firstPage[k]}</span></li>`).join("")}</ul><div class="toc-foot rv" style="--d:1.5s">touchez un chapitre pour y aller</div>`,
   thanks: p => `<div class="kicker rv" style="--d:.2s">${COUPLE.date}</div><figure class="pol lan big"><span class="tape"></span><div class="m"><img data-src="${ph(p.src)}" alt=""></div></figure><p class="msg rv" style="--d:1.2s">${p.msg}</p>${ORN}<div class="sign rv" style="--d:1.7s">${COUPLE.names[0]} &amp; ${COUPLE.names[1]}</div>`,
   timeline: () => `<div class="kicker rv" style="text-align:center;--d:.2s">${COUPLE.date}</div><h2 class="rv" style="--d:.35s">Le fil de la journée</h2>${ORN}<ul class="tl"><span class="tl-line"></span>${Object.entries(CH).filter(([k, c]) => c.label).map(([k, c], i) => `<li class="tl-step" style="--d:${.9 + i * .35}s" data-go="${firstPage[k]}"><span class="tl-dot"><img data-src="${ph(c.label)}" alt=""></span><div><b>${c.name}</b><small>${c.desc}</small></div></li>`).join("")}</ul>`,
-  photo: p => `<div class="kb"><img data-src="${ph(p.src)}" alt="" style="object-position:${p.pos || "50% 50%"}"></div><div class="veil"></div><div class="cap"><h3 class="rv" style="--d:.7s;${p.small ? "font-size:52px" : ""}">${p.cap || ""}</h3>${p.sub ? `<p class="rv" style="--d:1.1s">${p.sub}</p>` : ""}</div>`,
+  photo: p => `<div class="kb${p.fit ? " fitc" : ""}">${p.fit ? `<div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div>` : ""}<img data-src="${ph(p.src)}" alt="" style="object-position:${p.pos || "50% 50%"}"></div><div class="veil"></div><div class="cap"><h3 class="rv" style="--d:.7s;${p.small ? "font-size:52px" : ""}">${p.cap || ""}</h3>${p.sub ? `<p class="rv" style="--d:1.1s">${p.sub}</p>` : ""}</div>`,
   collage: p => {
     const tpl = TPL[p.items.length];
     return p.items.map((it, k) => {
@@ -597,7 +697,8 @@ const R = {
   },
   video: p => p.full
     ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap"><h3 class="rv" style="--d:.7s">${p.title}</h3>${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
-    : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div><div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>`,
+    : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div><div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${p.slides ? `<div class="pip" aria-hidden="true">${p.slides.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}`,
+  slides: p => `<div class="kicker rv" style="--d:.2s">${CH[p.ch].name}</div><h3 class="sl-t rv" style="--d:.35s">Au même moment…</h3><p class="sl-s rv" style="--d:.5s">${p.title}</p><div class="sl-frame rv" style="--d:.7s">${p.ids.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div><div class="sl-dots">${p.ids.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>`,
   opener: p => { const c = CH[p.ch], m = MUSIC[p.music || c.music];
     if (p.quote) return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2>${ORN}<blockquote class="lyric rv" style="--d:.9s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote><div class="song rv" style="--d:1.4s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div>`;
     return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2><div class="vinyl rv" style="--d:.7s" title="Musique : lecture / pause"><div class="disc"><div class="lbl"><img data-src="${ph(c.label)}" alt=""></div></div><div class="arm"></div></div><div class="song rv" style="--d:1s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div><div class="hint rv" style="--d:1.3s">touchez le disque pour la musique</div>`; },
@@ -675,6 +776,7 @@ function next() {
   if (single) {
     if (fp >= 2 * N - 1) return;
     if (fp % 2 === 1) fp++; else { flipTo(cur + 1); fp++; }
+    if (P[fp].t === "slides" && fp < 2 * N - 1) return next();   // téléphone : le diaporama est déjà sur la page vidéo
   } else {
     if (cur >= N) return;
     flipTo(cur + 1); fp = cur === N ? 2 * N - 1 : 2 * cur;
@@ -685,6 +787,7 @@ function prev() {
   if (single) {
     if (fp <= 0) return;
     if (fp % 2 === 0) fp--; else { flipTo(cur - 1); fp--; }
+    if (P[fp].t === "slides" && fp > 0) return prev();
   } else {
     if (cur <= 0) return;
     flipTo(cur - 1); fp = 2 * cur;
@@ -695,6 +798,7 @@ function goPage(idx) {
   const n = idx % 2 ? (idx + 1) / 2 : idx / 2;
   flipTo(n, true);
   fp = single ? idx : (cur === N ? 2 * N - 1 : 2 * cur);
+  if (single && P[fp].t === "slides") return next();
   after();
 }
 
@@ -715,7 +819,7 @@ function layout() {
     offY = (top - bottom) / 2;
   } else {
     H = 760;
-    const padb = started ? 62 : 150;             // avant l'ouverture : place pour les boutons sous le livre
+    const padb = started ? 62 : 200;             // avant l'ouverture : place pour les boutons sous le livre
     const avail = vh - padb - 24;
     s = single ? Math.min((vw - 12) / W, avail / H) : Math.min((vw - 32) / (2 * W), avail / H);
     offY = -padb / 2 + 6;
@@ -797,7 +901,7 @@ function after() { layout(); refresh(); }
 
 /* ---------- lecture automatique ---------- */
 // temps passé sur chaque type de page (ms) ; les vidéos, elles, sont lues jusqu'au bout
-const DWELL = { cover: 3500, endpaper: 8000, title: 9000, toc: 8000, thanks: 11000, photo: 10000, collage: 13000, opener: 11000, end: 13000, back: 5000, video: 8000 };
+const DWELL = { slides: 9000, cover: 3500, endpaper: 13000, title: 9000, toc: 8000, thanks: 11000, photo: 10000, collage: 13000, opener: 11000, end: 13000, back: 5000, video: 8000 };
 let auto = false, autoT = null;
 const aprog = $("#aprog");
 function progress(ms) {
@@ -899,11 +1003,13 @@ function aud(k) {
   return audios[k];
 }
 // musique d'une page (réglable page par page) — pages 17 à 26 : silence, on n'entend que la mairie
-const SILENCE = [17, 26];
+// pas de musique pendant la mairie : de la page qui suit l'arrivée (v02) jusqu'à la vidéo de la sortie (v14) incluse
+const SILENCE = [P.findIndex(p => p.v === "v02") + 1, P.findIndex(p => p.v === "v14")];
 const trackOf = i => (i >= SILENCE[0] && i <= SILENCE[1]) ? "silence" : (P[i].music || CH[P[i].ch].music);
 function currentTrack() { const vis = visible(); return trackOf(Math.max(...vis)); }
 function updateMusic() {
   let want = (!started || muted || musicOff || feature || paused) ? null : currentTrack();
+  if (typeof moOpen !== "undefined" && moOpen) want = muted ? null : "snowman";   // musique douce pendant le making of
   if (want === "silence") want = null;
   if (want) { const a = aud(want); a._t = 1; if (a.paused) a.play().catch(() => {}); }
   Object.entries(audios).forEach(([k, a]) => { if (k !== want) a._t = 0; });
@@ -953,6 +1059,7 @@ $("#bar").addEventListener("click", e => e.stopPropagation());
 
 /* ---------- ouverture ---------- */
 $("#gate").addEventListener("click", e => {
+  if (e.target.closest("[data-making]")) { openMaking(); return; }   // l'album « making of » ne lance pas le livre
   if (started) return;
   started = true; document.body.classList.add("started");
   if (e.target.closest("[data-auto]")) setAuto(true);
@@ -984,6 +1091,48 @@ function closeLB() {
 lb.addEventListener("click", e => { e.stopPropagation(); closeLB(); });
 lb.addEventListener("pointerdown", e => e.stopPropagation());
 
+/* ---------- diaporamas : une photo toutes les 5 secondes sur les pages visibles ---------- */
+setInterval(() => {
+  if (!started || paused) return;
+  visible().forEach(i => {
+    const el = pageEls[i]; if (!el) return;
+    el.querySelectorAll(".sl-frame, .pip").forEach(box => {
+      if (box.classList.contains("pip") && !single) return;
+      const imgs = [...box.querySelectorAll("img")]; if (imgs.length < 2) return;
+      const k = imgs.findIndex(im => im.classList.contains("on")), n = (k + 1) % imgs.length;
+      imgs[k].classList.remove("on"); imgs[n].classList.add("on");
+      const dots = box.parentElement.querySelectorAll(".sl-dots i");
+      if (dots.length) { dots[k].classList.remove("on"); dots[n].classList.add("on"); }
+    });
+  });
+}, 5000);
+
+/* ---------- MAKING OF : album des photos drôles (bouton sur l'accueil) ---------- */
+const MAKING = [
+  ["m088", "joues gonflées"], ["m131", "la grimace"], ["m118", "bouche bée"], ["m002", "fou rire"],
+  ["m189", "le foulard parfait"], ["m024", "le photographe en action"], ["m027", "trépied en position"],
+  ["m178", "clic-clac"], ["m037", "le vidéaste"], ["m012", "pause bien méritée"], ["m013", "génération tablette"],
+  ["m243", "on ne nous voit pas"], ["m034", "concours de grimaces"], ["m036", "bravo !"], ["m041", "les fous rires"],
+  ["m061", "oh non…"], ["m017", "elle est trop bonne"], ["m106", "l’émotion"], ["m134", "concentration maximale"],
+  ["m144", "le grand verre"], ["m149", "cette moue"], ["m196", "la pose"], ["m222", "youpi !"],
+  ["m223", "et encore youpi !"], ["m275", "fous rires"], ["m310", "la petite pause"],
+];
+var moOpen = false, moBuilt = false;   // var : lisible avant sa déclaration (updateMusic au démarrage)
+function openMaking() {
+  if (!moBuilt) {
+    $("#mo .mo-grid").innerHTML = MAKING.map(([id, cap], k) => `<figure class="pol ${PORTRAIT.has(id) ? "por" : "lan"}" style="--r:${((k * 37) % 9) - 4}deg;--d:${(k % 12) * .06}s">${k % 3 ? "" : '<span class="tape"></span>'}<div class="m"><img src="${ph(id)}" loading="lazy" alt=""></div><figcaption>${cap}</figcaption></figure>`).join("");
+    moBuilt = true;
+  }
+  moOpen = true; $("#mo").classList.add("on"); $("#mo").scrollTop = 0;
+  updateMusic();
+}
+function closeMaking() { moOpen = false; $("#mo").classList.remove("on"); updateMusic(); }
+$("#mo").addEventListener("click", e => {
+  e.stopPropagation();
+  if (e.target.closest(".mo-x")) return closeMaking();
+  const f = e.target.closest(".pol"); if (f) openLB(f);
+});
+$("#mo").addEventListener("pointerdown", e => e.stopPropagation());
 /* ---------- retour au début : on referme le livre ---------- */
 function resetToStart() {
   setAuto(false);
@@ -1020,6 +1169,7 @@ stage.addEventListener("click", e => {
   e.clientX > innerWidth / 2 ? next() : prev();
 });
 addEventListener("keydown", e => {
+  if (moOpen && !lb.classList.contains("on")) { if (e.key === "Escape") closeMaking(); return; }
   if (lb.classList.contains("on")) { if (e.key === "Escape" || e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === " ") { e.preventDefault(); closeLB(); } return; }
   if (!started && (e.key === "Enter" || e.key === " " || e.key === "ArrowRight")) { $("#gate").click(); return; }
   if (e.key === "ArrowRight" || e.key === "PageDown") next();
