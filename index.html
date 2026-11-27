@@ -266,6 +266,14 @@ body.mobile .t-pano .cap{left:0;text-align:center}
 body.mobile .t-pano .mcap{display:block}
 .t-pano .cap h3{font:400 70px/1.05 var(--script);text-shadow:0 2px 18px rgba(0,0,0,.6);white-space:nowrap}
 .t-pano.page.left::before,.t-pano.page.right::before{width:26px;opacity:.6}
+/* ---------- texte karaoké (page 35) ---------- */
+.t-text:has(.kara){justify-content:center;gap:26px}
+.kara{position:relative;width:100%;height:420px}
+.kara .kl,.kara .kwait{position:absolute;left:0;right:0;top:50%;transform:translateY(-38%);opacity:0;transition:opacity 1s ease,transform 1s ease;font:400 36px/1.35 var(--script);color:var(--ink);text-wrap:balance;padding:0 8px}
+.kara .kl.on,.kara .kwait.on{opacity:1;transform:translateY(-50%)}
+.kara .kwait{font:400 64px/1 var(--serif);color:var(--gold)}
+.subs{display:none}
+body.mobile .subs{display:block;position:absolute;left:24px;right:24px;bottom:120px;z-index:7;text-align:center;font:400 44px/1.3 var(--script);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px #000;pointer-events:none;text-wrap:balance}
 /* ---------- page texte (ex. page 35) ---------- */
 .t-text{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;gap:8px}
 .t-text .orn+.lyric{margin-top:14px}
@@ -510,16 +518,76 @@ Même si ensemble finalement, on ne devait pas aller au bout
 Mais ça fait 10 ans que t'es passée devant mes yeux
 10 ans que j'me dis que, c'est ce qui m'est arrivé de mieux`;
 
-// ✎ TEXTE DE LA PAGE 35 (en face de la vidéo « Le chant du marié ») — entre les deux accents graves ` … `
+// ✎ TEXTE DE LA PAGE 33 (en face de la vidéo « Le chant du marié ») — entre les deux accents graves ` … `
 //   Va à la ligne normalement : chaque retour à la ligne = une nouvelle ligne dans le livre. N'utilise pas d'accent grave ` dans le texte.
-const QUOTE_35 = `Sur le projet du jour ou des dix ans à venir
+const QUOTE_35 = `Je ne sais pas toujours ce qu′il faut dire aux enfants
+Faire de beaux discours, ne pas être trop étouffant
+Comment parvenir à bien les préparer?
+Rassurer, punir, prévoir ou réparer
+
+Je ne sais pas toujours comment me rendre utile
+Dans notre monde si lourd, quelques textes suffisent-ils?
+Face à toutes ces urgences, ces bonnes causes à embrasser
+Il faut fuir l'indifférence, oui, mais par où commencer?
+
+Je ne sais pas toujours quelle direction choisir
+Sur le projet du jour ou des dix ans à venir
 Si le décor nous paraît trop familier, faut-il en changer?
 Est-ce que les évidences nous éloignent trop du danger?
 
 On ne pourra pas toujours faire les bons choix
 Mais je veux vivre mes doutes avec toi
 Quitte à ne pas toujours faire les bons choix
-Moi, je veux vivre mes doutes avec toi`;
+Moi, je veux vivre mes doutes avec toi
+
+Mes doutes avec toi
+Mes doutes avec toi
+Mes doutes avec toi
+
+Je ne sais pas à quel point je serai un jour empêché
+Quand l′âge en rajoutera sur ce corps déjà bien amoché
+Quelle dose supplémentaire de courage ou d'autodérision
+Il me faudra pour continuer de faire illusion
+
+Heureusement, je me dis souvent qu'avoir des doutes
+C′est se sentir vivant et rester à l′écoute
+À l'écoute des gens, de ce qu′on peut, de ce qu'on doit
+À l′écoute de l'urgent, de ce qu′on veut, de ce qu'on voit
+
+Je me demande parfois s'il n′y a pas trop de tranquillité
+Si la vie ne gagnerait pas à avoir moins de stabilité
+Est-ce qu′il se pourrait que la fragilité nous élève?
+Est-ce qu'il se pourrait que le confort endorme les rêves?
+
+On ne pourra pas toujours faire les bons choix
+Mais je veux vivre mes doutes avec toi
+Quitte à ne pas toujours faire les bons choix
+Moi, je veux vivre mes doutes avec toi
+
+Et puis la plupart du temps, la vie avec toi
+C′est justement ne pas avoir de doutes
+Je me dis qu'on pourra pas se tromper complètement
+Tant qu′on prend tous les deux la même route
+
+Quand c'est compliqué, je cherche ton regard
+Il apaise les inquiétudes et les imprévus
+Et il nous confirme au moins une chose
+C′est que des doutes sur nous deux
+Ça, j'en ai jamais eu
+
+On ne pourra pas toujours faire les bons choix
+Mais je veux vivre mes doutes avec toi
+Quitte à ne pas toujours faire les bons choix
+Moi, je veux vivre mes doutes avec toi
+
+Mes doutes avec toi
+Mes doutes avec toi
+Mes doutes avec toi`;
+
+// ✎ DÉFILEMENT DU TEXTE DE LA PAGE 33, calé sur la vidéo « Le chant du marié » (v05)
+//   start : seconde de la vidéo où le chant commence (92 = 1:32) ; end : seconde où il se termine (null = fin de la vidéo)
+//   Le texte s'affiche 2 lignes par 2 lignes ; chaque paire reste à l'écran selon sa longueur, avec une petite pause entre les strophes.
+const SYNC_35 = { video: "v05", start: 92, end: null };
 
 const MUSIC = {
   intro:    { src: "10-ans-de-nous.mp3",       title: "10 ans de nous",                    artist: "Ben Mazué" },
@@ -579,10 +647,10 @@ sec("mairie", [
   { t: "collage", items: ["m077", "m292", "m318", "m215"], caps: ["", "", "", "Clara"] },
   { t: "collage", items: ["p045", "p048", "p050"], caps: ["les mots", "l’émotion", ""] },
   { t: "collage", items: ["m342", "m335", "m334", "m344"], caps: ["", "", "", "les éclats de rire"] },
+  { t: "text", quote: () => QUOTE_35, sync: SYNC_35 },   // texte qui défile avec la vidéo d'en face (réglages : QUOTE_35 et SYNC_35)
+  { t: "video", v: "v05", title: "Le chant du marié" },
   { t: "photo", src: "p047", cap: "Oui.", sub: "pour la vie", pos: "50% 50%" },
   { t: "video", v: "v01", title: "Les alliances" },
-  { t: "text", quote: () => QUOTE_35 },   // texte seul (réglable en haut du fichier, QUOTE_35)
-  { t: "video", v: "v05", title: "Le chant du marié" },
   { t: "collage", items: ["m173", "m171", "m188", "m208"], caps: ["les signatures", "", "", "c’est officiel"] },
   { t: "collage", items: ["w003", "w004", "w005", { v: "v15" }], caps: ["", "", "", "les témoins"] },
   { t: "collage", items: ["m164", "m079", "m299", "m333"] },
@@ -674,6 +742,17 @@ const SLIDES = {
   // le livre doit avoir un nombre pair de pages : au besoin, une page de garde avant la 4e de couverture
   if (P.length % 2) P.splice(P.length - 1, 0, { t: "endpaper", ch: "fin", src: "w022", cap: "la famille", src2: "", cap2: "" });
 })();
+// texte qui défile avec une vidéo : la vidéo concernée affiche aussi des sous-titres (vus sur téléphone)
+P.forEach(p => { if (p.t === "text" && p.sync) { const v = P.find(q => q.v === p.sync.video); if (v) v.subs = true; } });
+// découpe d'un texte en paires de lignes (strophes séparées par une ligne vide)
+function karaPairs(text) {
+  const pairs = [];
+  text.trim().split(/\r?\n\s*\r?\n/).forEach((st, si) => {
+    const L = st.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    for (let i = 0; i < L.length; i += 2) pairs.push({ lines: L.slice(i, i + 2), gap: i === 0 && si > 0 });
+  });
+  return pairs;
+}
 // sortie de la mairie (de la vidéo « La sortie » jusqu'au coucher de soleil) : Christophe Maé – Il est où le bonheur
 (function () {
   const a = P.findIndex(p => p.v === "v14"), b = P.findIndex(p => p.src === "p023");
@@ -749,9 +828,9 @@ const R = {
   },
   video: p => p.full
     ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap"><h3 class="rv" style="--d:.7s">${p.title}</h3>${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
-    : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${p.slides ? `<div class="pip" aria-hidden="true">${p.slides.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}`,
+    : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${p.slides ? `<div class="pip" aria-hidden="true">${p.slides.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}${p.subs ? `<div class="subs" aria-hidden="true"></div>` : ""}`,
   pano: p => `<div class="pano ${p.side}" data-bg="${ph(p.src)}"></div><div class="pano-m"><div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div><img data-src="${ph(p.src)}" alt=""></div><div class="veil"></div>${p.cap ? `<div class="cap"><h3 class="rv" style="--d:.8s">${p.cap}</h3></div>` : ""}${p.mcap ? `<div class="cap mcap"><h3 class="rv" style="--d:.8s">${p.mcap}</h3></div>` : ""}`,
-  text: p => `${p.img ? `<figure class="pol lan txtpol"><span class="tape"></span><div class="m"><img data-src="${ph(p.img)}" alt=""></div></figure>` : ""}${ORN}<blockquote class="lyric rv" data-maxh="${p.img ? 330 : 560}" style="--d:.6s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote>`,
+  text: p => p.sync ? `${ORN}<div class="kara" data-sync="${p.sync.video}" data-start="${p.sync.start}" data-end="${p.sync.end || ""}"><div class="kwait on">♪</div>${karaPairs(p.quote()).map(pr => `<div class="kl" data-w="${pr.lines.join(" ").length + (pr.gap ? 30 : 0)}">${pr.lines.join("<br>")}</div>`).join("")}</div>${ORN}` : `${p.img ? `<figure class="pol lan txtpol"><span class="tape"></span><div class="m"><img data-src="${ph(p.img)}" alt=""></div></figure>` : ""}${ORN}<blockquote class="lyric rv" data-maxh="${p.img ? 330 : 560}" style="--d:.6s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote>`,
   slides: p => `<div class="kicker rv" style="--d:.2s">${CH[p.ch].name}</div><h3 class="sl-t rv" style="--d:.35s">Au même moment…</h3><p class="sl-s rv" style="--d:.5s">${p.title}</p><div class="sl-frame rv" style="--d:.7s">${p.ids.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div><div class="sl-dots">${p.ids.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>`,
   opener: p => { const c = CH[p.ch], m = MUSIC[p.music || c.music];
     if (p.quote) return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2>${ORN}<blockquote class="lyric rv" style="--d:.9s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote><div class="song rv" style="--d:1.4s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div>`;
@@ -827,7 +906,7 @@ function flipTo(n, fast) {
 }
 
 // téléphone : pages sautées (le diaporama est déjà sur la vidéo ; la 2e moitié du panoramique est déjà montrée en entier)
-const mskip = i => P[i] && (P[i].t === "slides" || (P[i].t === "pano" && P[i].side === "R"));
+const mskip = i => P[i] && (P[i].t === "slides" || (P[i].t === "pano" && P[i].side === "R") || (P[i].t === "text" && P[i].sync));
 function next() {
   if (single) {
     if (fp >= 2 * N - 1) return;
@@ -1182,6 +1261,32 @@ document.addEventListener("mouseover", e => {
   f.style.setProperty("--hx", (nx - cx).toFixed(1) + "px");
   f.style.setProperty("--hy", (ny - cy).toFixed(1) + "px");
 });
+
+/* ---------- texte qui défile au rythme d'une vidéo (karaoké 2 lignes par 2 lignes) ---------- */
+function karaUpdate() {
+  document.querySelectorAll(".kara").forEach(k => {
+    const vp = P.findIndex(p => p.v === k.dataset.sync); if (vp < 0) return;
+    const v = pageEls[vp].querySelector("video.feat"); if (!v) return;
+    const lines = [...k.querySelectorAll(".kl")];
+    const dur = v.duration || 0, start = +k.dataset.start || 0, end = +k.dataset.end || (dur ? dur - 2 : 0);
+    let idx = -1;
+    if (dur && v.currentTime >= start && end > start) {
+      if (!k._times || k._dur !== dur) {                 // instants de début de chaque paire, au prorata de sa longueur
+        const w = lines.map(l => +l.dataset.w || 1), tot = w.reduce((a, b) => a + b, 0);
+        let acc = start; k._times = w.map(x => { const t0 = acc; acc += (end - start) * x / tot; return t0; }); k._dur = dur;
+      }
+      k._times.forEach((t0, i) => { if (v.currentTime >= t0) idx = i; });
+    }
+    if (k._idx === idx) return; k._idx = idx;
+    lines.forEach((l, i) => l.classList.toggle("on", i === idx));
+    k.querySelector(".kwait").classList.toggle("on", idx < 0);
+    const subs = pageEls[vp].querySelector(".subs");
+    if (subs) subs.innerHTML = idx >= 0 ? lines[idx].innerHTML : "";
+  });
+}
+document.addEventListener("timeupdate", e => { if (e.target.matches && e.target.matches("video.feat")) karaUpdate(); }, true);
+document.addEventListener("seeked", e => { if (e.target.matches && e.target.matches("video.feat")) karaUpdate(); }, true);
+document.addEventListener("loadedmetadata", e => { if (e.target.matches && e.target.matches("video.feat")) karaUpdate(); }, true);
 
 /* ---------- MAKING OF : album des photos drôles (bouton sur l'accueil) ---------- */
 const MAKING = [
