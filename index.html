@@ -506,8 +506,8 @@ const MUSIC = {
 const CH = {
   intro:  { name: "Prologue",                 music: "intro" },
   prep:   { name: "Les préparatifs",          num: "I",   music: "intro",    label: "p025", desc: "les photos en famille et entre amis" },
-  mairie: { name: "La mairie",                num: "II",  music: "jirai",    label: "p044", desc: "l’arrivée, le « oui », les alliances" },
-  fete:   { name: "La fête",                  num: "III", music: "nousdeux", label: "p065", desc: "les discours, les chants, le gâteau" },
+  mairie: { name: "La mairie",                num: "II",  music: "nousdeux", label: "p044", desc: "l’arrivée, le « oui », les alliances" },
+  fete:   { name: "La fête",                  num: "III", music: "jirai",    label: "p065", desc: "les discours, les chants, le gâteau" },
   danse:  { name: "Et on a dansé",            num: "IV",  music: "jirai",    label: "p073", desc: "jusqu’au bout de la nuit" },
   fin:    { name: "Épilogue",                 music: "doutes" },
 };
@@ -575,7 +575,7 @@ sec("mairie", [
   { t: "collage", items: ["m170", "m247", "m253", "m288"], caps: ["", "", "", "au soleil couchant"] },
   { t: "collage", items: ["m175", "m300", "m301", "m304"] },
   { t: "collage", items: ["m009", "m172", "m180", "m051"] },
-  { t: "photo", src: "p023", cap: "Puis le soleil s’est couché…", sub: "et la fête a commencé", music: "nousdeux" },   // Ben Mazué dès cette page
+  { t: "photo", src: "p023", cap: "Puis le soleil s’est couché…", sub: "et la fête a commencé", music: "jirai" },   // Céline Dion dès cette page
 ]);
 sec("fete", [
   { t: "opener" },
@@ -1027,7 +1027,7 @@ function aud(k) {
 }
 // musique d'une page (réglable page par page) — pages 17 à 26 : silence, on n'entend que la mairie
 // pas de musique pendant la mairie : de la page qui suit l'arrivée (v02) jusqu'à la vidéo de la sortie (v14) incluse
-const SILENCE = [P.findIndex(p => p.v === "v02") + 1, P.findIndex(p => p.v === "v14") - 1];   // Céline Dion reprend dès la sortie
+const SILENCE = [P.findIndex(p => p.v === "v02") + 1, P.findIndex(p => p.v === "v14") - 1];   // Ben Mazué (Nous deux) reprend dès la sortie
 const trackOf = i => (i >= SILENCE[0] && i <= SILENCE[1]) ? "silence" : (P[i].music || CH[P[i].ch].music);
 function currentTrack() { const vis = visible(); return trackOf(Math.max(...vis)); }
 function updateMusic() {
