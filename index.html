@@ -575,7 +575,7 @@ sec("mairie", [
   { t: "collage", items: ["m170", "m247", "m253", "m288"], caps: ["", "", "", "au soleil couchant"] },
   { t: "collage", items: ["m175", "m300", "m301", "m304"] },
   { t: "collage", items: ["m009", "m172", "m180", "m051"] },
-  { t: "photo", src: "p023", cap: "Puis le soleil s’est couché…", sub: "et la fête a commencé" },
+  { t: "photo", src: "p023", cap: "Puis le soleil s’est couché…", sub: "et la fête a commencé", music: "nousdeux" },   // Ben Mazué dès cette page
 ]);
 sec("fete", [
   { t: "opener" },
@@ -1027,7 +1027,7 @@ function aud(k) {
 }
 // musique d'une page (réglable page par page) — pages 17 à 26 : silence, on n'entend que la mairie
 // pas de musique pendant la mairie : de la page qui suit l'arrivée (v02) jusqu'à la vidéo de la sortie (v14) incluse
-const SILENCE = [P.findIndex(p => p.v === "v02") + 1, P.findIndex(p => p.v === "v14")];
+const SILENCE = [P.findIndex(p => p.v === "v02") + 1, P.findIndex(p => p.v === "v14") - 1];   // Céline Dion reprend dès la sortie
 const trackOf = i => (i >= SILENCE[0] && i <= SILENCE[1]) ? "silence" : (P[i].music || CH[P[i].ch].music);
 function currentTrack() { const vis = visible(); return trackOf(Math.max(...vis)); }
 function updateMusic() {
