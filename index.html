@@ -242,7 +242,7 @@ body.started #leaves{opacity:.6}
 .t-photo .zoomb{top:20px;right:22px;width:42px;height:42px}
 @media (hover:none){.zoomb{opacity:.75;transform:none}}
 @media (hover:hover){
-  .page.on .pol:hover{z-index:30;transform:translate(-50%,-50%) rotate(0deg) scale(1.45);box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 60px rgba(40,25,10,.45)}
+  .page.on .pol:hover{z-index:30;transform:translate(-50%,-50%) translate(var(--hx,0px),var(--hy,0px)) rotate(0deg) scale(var(--hs,1.45));box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 60px rgba(40,25,10,.45)}
   .page.on.t-thanks .pol.big:hover,.page.on.t-end .pol:hover,.page.on.t-endpaper .pol:hover{transform:rotate(0deg) scale(1.12);z-index:30}
 }
 .t-endpaper .pol,.t-end .pol{transition:transform .45s cubic-bezier(.2,.8,.25,1)}
@@ -1106,6 +1106,19 @@ setInterval(() => {
     });
   });
 }, 5000);
+
+/* ---------- survol d'une photo : elle grossit sans jamais sortir de la page ---------- */
+document.addEventListener("mouseover", e => {
+  const f = e.target.closest(".page .pol"); if (!f || f.closest(".t-endpaper,.t-thanks,.t-end")) return;
+  const page = f.closest(".page"), PW = page.offsetWidth, PH = page.offsetHeight, m = 14;
+  const w = f.offsetWidth, h = f.offsetHeight, cx = f.offsetLeft, cy = f.offsetTop;   // centre (la carte est centrée sur left/top)
+  const s = Math.max(1, Math.min(1.45, (PW - 2 * m) / w, (PH - 2 * m) / h));
+  const hw = w * s / 2, hh = h * s / 2;
+  const nx = Math.min(Math.max(cx, m + hw), PW - m - hw), ny = Math.min(Math.max(cy, m + hh), PH - m - hh);
+  f.style.setProperty("--hs", s.toFixed(3));
+  f.style.setProperty("--hx", (nx - cx).toFixed(1) + "px");
+  f.style.setProperty("--hy", (ny - cy).toFixed(1) + "px");
+});
 
 /* ---------- MAKING OF : album des photos drôles (bouton sur l'accueil) ---------- */
 const MAKING = [
