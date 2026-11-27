@@ -246,6 +246,24 @@ body.started #leaves{opacity:.6}
   .page.on.t-thanks .pol.big:hover,.page.on.t-end .pol:hover,.page.on.t-endpaper .pol:hover{transform:rotate(0deg) scale(1.12);z-index:30}
 }
 .t-endpaper .pol,.t-end .pol{transition:transform .45s cubic-bezier(.2,.8,.25,1)}
+/* ---------- photo panoramique sur la double page ---------- */
+.t-pano{background:#111}
+.pano{position:absolute;inset:0;background-repeat:no-repeat;background-size:auto 100%}
+.pano.L{background-position:calc(var(--W) - var(--H) * .75) center}
+.pano.R{background-position:calc(var(--H) * -.75) center}
+.pano-m{display:none;position:absolute;inset:0}
+.pano-m .blurbg{position:absolute;inset:0;background:center/cover no-repeat}
+.pano-m img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55))}
+body.mobile .pano{display:none}
+body.mobile .pano-m{display:block}
+.t-pano .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,8,5,.6),transparent 35%)}
+.t-pano .cap{position:absolute;left:0;right:0;bottom:54px;text-align:center;color:#fff;z-index:3;pointer-events:none}
+.t-pano.right .cap{text-align:left;left:46px}
+body.mobile .t-pano .cap{left:0;text-align:center}
+.t-pano .mcap{display:none}
+body.mobile .t-pano .mcap{display:block}
+.t-pano .cap h3{font:400 70px/1.05 var(--script);text-shadow:0 2px 18px rgba(0,0,0,.6);white-space:nowrap}
+.t-pano.page.left::before,.t-pano.page.right::before{width:26px;opacity:.6}
 /* ---------- diaporama « au même moment » ---------- */
 .t-slides{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 34px}
 .sl-t{font:400 52px/1.05 var(--script);color:var(--ink);margin-top:4px}
@@ -498,8 +516,8 @@ const sec = (ch, arr) => arr.forEach(p => { p.ch = ch; P.push(p); });
 
 sec("intro", [
   { t: "cover" },
-  { t: "endpaper", src: "w012", cap: "avec tout notre amour", src2: "w078", cap2: "", dwell: 24000 },   // temps de lecture du petit mot   // carte recto / verso côte à côte
-  { t: "photo", src: "p026", dwell: 24000, cap: "Benjamin &amp; Clara", small: true, sub: "Il était une fois… un samedi d’automne, sous un grand soleil", pos: "50% 35%" },
+  { t: "endpaper", src: "w012", cap: "avec tout notre amour", src2: "w078", cap2: "", dwell: 21000 },   // temps de lecture du petit mot   // carte recto / verso côte à côte
+  { t: "photo", src: "p026", dwell: 21000, cap: "Benjamin &amp; Clara", small: true, sub: "Il était une fois… un samedi d’automne, sous un grand soleil", pos: "50% 35%" },
   { t: "toc" },
   { t: "thanks", src: "p027", msg: "Merci de nous avoir accompagnés<br>dans cette belle journée" },
 ]);
@@ -514,8 +532,9 @@ sec("prep", [
   { t: "collage", items: ["p024", "w008"] },
   { t: "collage", items: ["w010", "w007"] },
   { t: "collage", items: ["m094", "m021", "m138", "m151"] },
-  { t: "collage", items: ["p034", "p035", "p036"], caps: ["toute la famille", "", ""] },
-  { t: "collage", items: ["p037", "p038"] },
+  { t: "pano", src: "p034", side: "L", mcap: "Toute la famille" },                   // photo de famille sur toute la double page
+  { t: "pano", src: "p034", side: "R", cap: "Toute la famille" },
+  { t: "collage", items: ["p035", "p036", "p037", "p038"] },
   { t: "collage", items: ["m072", "m083", "m002"] },
   { t: "collage", items: ["w009", "w014", "w011"], caps: ["", "", "le photographe"] },
   { t: "photo", src: "w013", cap: "Juste avant le grand moment", small: true, pos: "50% 60%" },
@@ -698,6 +717,7 @@ const R = {
   video: p => p.full
     ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap"><h3 class="rv" style="--d:.7s">${p.title}</h3>${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
     : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div><div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${p.slides ? `<div class="pip" aria-hidden="true">${p.slides.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}`,
+  pano: p => `<div class="pano ${p.side}" data-bg="${ph(p.src)}"></div><div class="pano-m"><div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div><img data-src="${ph(p.src)}" alt=""></div><div class="veil"></div>${p.cap ? `<div class="cap"><h3 class="rv" style="--d:.8s">${p.cap}</h3></div>` : ""}${p.mcap ? `<div class="cap mcap"><h3 class="rv" style="--d:.8s">${p.mcap}</h3></div>` : ""}`,
   slides: p => `<div class="kicker rv" style="--d:.2s">${CH[p.ch].name}</div><h3 class="sl-t rv" style="--d:.35s">Au même moment…</h3><p class="sl-s rv" style="--d:.5s">${p.title}</p><div class="sl-frame rv" style="--d:.7s">${p.ids.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div><div class="sl-dots">${p.ids.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>`,
   opener: p => { const c = CH[p.ch], m = MUSIC[p.music || c.music];
     if (p.quote) return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2>${ORN}<blockquote class="lyric rv" style="--d:.9s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote><div class="song rv" style="--d:1.4s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div>`;
@@ -714,7 +734,7 @@ function buildFace(idx, side) {
   el.innerHTML = R[p.t](p) + `<div class="cast"></div>`;
   // petite loupe sur chaque photo (et sur les photos pleine page) pour l'ouvrir en grand
   el.querySelectorAll(".pol").forEach(f => f.insertAdjacentHTML("beforeend", `<button class="zoomb" aria-label="Agrandir la photo"></button>`));
-  if (p.t === "photo") el.insertAdjacentHTML("beforeend", `<button class="zoomb" aria-label="Agrandir la photo"></button>`);
+  if (p.t === "photo" || (p.t === "pano" && p.side === "R")) el.insertAdjacentHTML("beforeend", `<button class="zoomb" aria-label="Agrandir la photo"></button>`);
   el.insertAdjacentHTML("beforeend", (p.t === "cover" || p.t === "back" ? "" : `<div class="corner"></div>`) + (plain && p.t !== "photo" ? "" : `<div class="folio">${idx}</div>`));
   pageEls[idx] = el;
   return el;
@@ -772,11 +792,13 @@ function flipTo(n, fast) {
   cur = n;
 }
 
+// téléphone : pages sautées (le diaporama est déjà sur la vidéo ; la 2e moitié du panoramique est déjà montrée en entier)
+const mskip = i => P[i] && (P[i].t === "slides" || (P[i].t === "pano" && P[i].side === "R"));
 function next() {
   if (single) {
     if (fp >= 2 * N - 1) return;
     if (fp % 2 === 1) fp++; else { flipTo(cur + 1); fp++; }
-    if (P[fp].t === "slides" && fp < 2 * N - 1) return next();   // téléphone : le diaporama est déjà sur la page vidéo
+    if (mskip(fp) && fp < 2 * N - 1) return next();   // téléphone : le diaporama est déjà sur la page vidéo
   } else {
     if (cur >= N) return;
     flipTo(cur + 1); fp = cur === N ? 2 * N - 1 : 2 * cur;
@@ -787,7 +809,7 @@ function prev() {
   if (single) {
     if (fp <= 0) return;
     if (fp % 2 === 0) fp--; else { flipTo(cur - 1); fp--; }
-    if (P[fp].t === "slides" && fp > 0) return prev();
+    if (mskip(fp) && fp > 0) return prev();
   } else {
     if (cur <= 0) return;
     flipTo(cur - 1); fp = 2 * cur;
@@ -798,7 +820,7 @@ function goPage(idx) {
   const n = idx % 2 ? (idx + 1) / 2 : idx / 2;
   flipTo(n, true);
   fp = single ? idx : (cur === N ? 2 * N - 1 : 2 * cur);
-  if (single && P[fp].t === "slides") return next();
+  if (single && mskip(fp)) return next();
   after();
 }
 
@@ -901,7 +923,7 @@ function after() { layout(); refresh(); }
 
 /* ---------- lecture automatique ---------- */
 // temps passé sur chaque type de page (ms) ; les vidéos, elles, sont lues jusqu'au bout
-const DWELL = { slides: 9000, cover: 3500, endpaper: 13000, title: 9000, toc: 8000, thanks: 11000, photo: 10000, collage: 13000, opener: 11000, end: 13000, back: 5000, video: 8000 };
+const DWELL = { pano: 8000, slides: 9000, cover: 3500, endpaper: 13000, title: 9000, toc: 8000, thanks: 11000, photo: 10000, collage: 13000, opener: 11000, end: 13000, back: 5000, video: 8000 };
 let auto = false, autoT = null;
 const aprog = $("#aprog");
 function progress(ms) {
@@ -1175,7 +1197,7 @@ stage.addEventListener("pointerup", e => {
 stage.addEventListener("click", e => {
   if (!started) { $("#gate").click(); return; }
   if (swiped) { swiped = false; return; }
-  if (e.target.closest(".zoomb")) return openLB(e.target.closest(".pol,.t-photo"));   // la loupe ouvre la photo en grand
+  if (e.target.closest(".zoomb")) return openLB(e.target.closest(".pol,.t-photo,.t-pano"));   // la loupe ouvre la photo en grand
   if (e.target.closest("button,.vframe,.vinyl,.vprog,[data-go]")) return;
   if (!single && cur === 0) return next();
   if (!single && cur === N) return prev();
