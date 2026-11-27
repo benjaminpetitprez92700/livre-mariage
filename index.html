@@ -439,6 +439,7 @@ body.mobile .leaf .face.min{visibility:visible;z-index:3;animation:mIn .85s cubi
 body.mobile .leaf .face::after{display:none}
 /* pages plein écran sur téléphone : contenus centrés, vidéos plus grandes, textes un peu plus gros */
 body.mobile .t-video{justify-content:center;padding:30px 24px}
+.t-video{justify-content:center}
 body.mobile .vframe:not(.full):not(.land){height:calc(var(--H) * .7)}
 body.mobile .vframe.land{width:500px;margin-top:0}
 body.mobile .vbar{width:420px}
@@ -547,7 +548,7 @@ sec("mairie", [
   { t: "collage", items: ["m174", "m261", "m330", "m332"], caps: ["monsieur le maire", "", "", ""] },
   { t: "video", v: "v12", title: "La cérémonie" },
   { t: "collage", items: ["m321", "m112", "m129", "m140"], caps: ["dans la salle", "", "", ""] },
-  { t: "video", v: "v08", title: "Le discours du marié" },
+  { t: "video", v: "v08", title: "Le discours du marié", notitle: true },   // titre déjà sur le diaporama en face
   { t: "collage", items: ["m077", "m292", "m318", "m215"], caps: ["", "", "", "Clara"] },
   { t: "collage", items: ["p045", "p048", "p050"], caps: ["les mots", "l’émotion", ""] },
   { t: "collage", items: ["m342", "m335", "m334", "m344"], caps: ["", "", "", "les éclats de rire"] },
@@ -716,7 +717,7 @@ const R = {
   },
   video: p => p.full
     ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap"><h3 class="rv" style="--d:.7s">${p.title}</h3>${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
-    : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div><div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${p.slides ? `<div class="pip" aria-hidden="true">${p.slides.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}`,
+    : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${p.slides ? `<div class="pip" aria-hidden="true">${p.slides.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}`,
   pano: p => `<div class="pano ${p.side}" data-bg="${ph(p.src)}"></div><div class="pano-m"><div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div><img data-src="${ph(p.src)}" alt=""></div><div class="veil"></div>${p.cap ? `<div class="cap"><h3 class="rv" style="--d:.8s">${p.cap}</h3></div>` : ""}${p.mcap ? `<div class="cap mcap"><h3 class="rv" style="--d:.8s">${p.mcap}</h3></div>` : ""}`,
   slides: p => `<div class="kicker rv" style="--d:.2s">${CH[p.ch].name}</div><h3 class="sl-t rv" style="--d:.35s">Au même moment…</h3><p class="sl-s rv" style="--d:.5s">${p.title}</p><div class="sl-frame rv" style="--d:.7s">${p.ids.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div><div class="sl-dots">${p.ids.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>`,
   opener: p => { const c = CH[p.ch], m = MUSIC[p.music || c.music];
