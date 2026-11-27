@@ -379,6 +379,18 @@ body.mobile .leaf .face.mshow{visibility:visible;z-index:2}
 body.mobile .leaf .face.mout{visibility:visible;z-index:3;animation:mOut 1.1s cubic-bezier(.45,.05,.55,.95) forwards}
 body.mobile .leaf .face.min{visibility:visible;z-index:3;animation:mIn 1.1s cubic-bezier(.45,.05,.55,.95) forwards}
 body.mobile .leaf .face::after{display:none}
+/* pages plein écran sur téléphone : contenus centrés, vidéos plus grandes, textes un peu plus gros */
+body.mobile .t-video{justify-content:center;padding:30px 24px}
+body.mobile .vframe:not(.full):not(.land){height:calc(var(--H) * .7)}
+body.mobile .vframe.land{width:500px;margin-top:0}
+body.mobile .vbar{width:420px}
+body.mobile .vhead h3{font-size:58px}
+body.mobile .cframe.cov2{justify-content:center}
+body.mobile .page.left::before,body.mobile .page.right::before{display:none}
+body.mobile .t-photo .cap h3{font-size:80px}
+body.mobile .t-photo .cap p{font-size:26px}
+body.mobile .pol figcaption{font-size:26px}
+body.mobile .folio{display:none}
 @keyframes mOut{0%{transform:perspective(1800px) rotateY(0);filter:brightness(1)}70%{opacity:1}100%{transform:perspective(1800px) rotateY(-105deg);filter:brightness(.6);opacity:0}}
 @keyframes mIn{0%{transform:perspective(1800px) rotateY(-105deg);filter:brightness(.6);opacity:0}30%{opacity:1}100%{transform:perspective(1800px) rotateY(0);filter:brightness(1)}}
 .vsound{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;display:none;padding:10px 18px;border-radius:30px;background:rgba(255,253,248,.95);color:var(--rust);font:600 15px var(--serif);box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap}
@@ -519,7 +531,8 @@ const LANDV = new Set(["v18", "v21"]);
 /* =====================================================================
    MOTEUR DU LIVRE
    ===================================================================== */
-const W = 560, H = 760, N = P.length / 2;
+const W = 560, N = P.length / 2;
+let H = 760;   // hauteur de page : 760 sur ordinateur, adaptée à l'écran sur téléphone
 const $ = s => document.querySelector(s);
 const book = $("#book"), shadow = $(".bshadow");
 const ORN = `<svg class="orn" viewBox="0 0 240 24" aria-hidden="true"><path d="M8 12h86M146 12h86" stroke="currentColor"/><path d="M120 3l9 9-9 9-9-9z" fill="none" stroke="currentColor"/><circle cx="120" cy="12" r="2.2" fill="currentColor"/><path d="M104 12c-6-7-14-7-18-4 5 1 10 3 18 4zm32 0c6-7 14-7 18-4-5 1-10 3-18 4zM104 12c-6 7-14 7-18 4 5-1 10-3 18-4zm32 0c6 7 14 7 18 4-5-1-10-3-18-4z" fill="currentColor"/></svg>`;
@@ -689,11 +702,22 @@ function layout() {
   single = (vw < 760 && vh > vw) || touchSmall;
   if (wasSingle && !single) fp = cur === N ? 2 * N - 1 : 2 * cur;
   if (!wasSingle && single) fp = cur === N ? 2 * N - 1 : 2 * cur;
-  const padb = started ? 62 : 150;              // avant l'ouverture : place pour les boutons sous le livre
-  $("#stage").style.setProperty("--padb", padb + "px");
-  const avail = vh - padb - 24;
-  const s = single ? Math.min((vw - 12) / W, avail / H) : Math.min((vw - 32) / (2 * W), avail / H);
-  $("#scaler").style.transform = `translateY(${-padb / 2 + 6}px) scale(${s})`;   // centré dans l'espace au-dessus des boutons
+  let s, offY;
+  if (single && started && vh > vw) {
+    // TÉLÉPHONE (tenu droit) : la page prend toute la largeur et toute la hauteur libre de l'écran
+    const top = 58, bottom = 64;                 // place des boutons du haut et de la barre du bas
+    s = (vw - 8) / W;
+    H = Math.max(760, Math.min(1500, (vh - top - bottom) / s));
+    offY = (top - bottom) / 2;
+  } else {
+    H = 760;
+    const padb = started ? 62 : 150;             // avant l'ouverture : place pour les boutons sous le livre
+    const avail = vh - padb - 24;
+    s = single ? Math.min((vw - 12) / W, avail / H) : Math.min((vw - 32) / (2 * W), avail / H);
+    offY = -padb / 2 + 6;
+  }
+  document.documentElement.style.setProperty("--H", H + "px");
+  $("#scaler").style.transform = `translateY(${offY}px) scale(${s})`;
   document.body.classList.toggle("mobile", single);
   let shift = 0;
   if (single) shift = 0;   // mode téléphone : la page affichée est toujours centrée
@@ -751,7 +775,8 @@ function refresh() {
     if (!vis.includes(idx)) { if (!v.paused) v.pause(); }
   });
   // boucles muettes des collages
-  if (!paused) vis.forEach(i => pageEls[i].querySelectorAll("video.loop").forEach(v => { v.muted = true; v.play().catch(() => {}); }));
+  // petites vidéos en boucle : pas sur téléphone (économie de connexion), on les ouvre avec la loupe
+  if (!paused && !single) vis.forEach(i => pageEls[i].querySelectorAll("video.loop").forEach(v => { v.muted = true; v.play().catch(() => {}); }));
   // vidéo principale : lecture automatique de la première visible
   if (started && !paused) {
     const feats = vis.flatMap(i => [...pageEls[i].querySelectorAll("video.feat")]);
