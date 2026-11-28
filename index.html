@@ -627,8 +627,8 @@ const MUSIC = {
 };
 
 const CH = {
-  intro:  { name: "Prologue",                 music: "intro" },
-  prep:   { name: "Les préparatifs",          num: "I",   music: "intro",    label: "p025", desc: "les photos en famille et entre amis" },
+  intro:  { name: "Prologue",                 music: "notbecause" },
+  prep:   { name: "Les préparatifs",          num: "I",   music: "notbecause",    label: "p025", desc: "les photos en famille et entre amis" },
   mairie: { name: "La mairie",                num: "II",  music: "nousdeux", label: "p044", desc: "l’arrivée, le « oui », les alliances" },
   fete:   { name: "Autour de la table",       num: "III", music: "bonheur",  label: "p065", desc: "les discours, les chants, le gâteau" },
   danse:  { name: "Et on a dansé",            num: "IV",  music: "jirai",    label: "p073", desc: "jusqu’au bout de la nuit" },
@@ -646,42 +646,45 @@ sec("intro", [
   { t: "thanks", src: "p027", msg: "Merci de nous avoir accompagnés<br>dans cette belle journée" },
 ]);
 sec("prep", [
+  // chapitre I — chez Clara : la maison et le jardin (musique : Renaud, It Is Not Because You Are)
   { t: "opener" },
-  { t: "photo", src: "p025", cap: "Eux deux", fit: "contain" },   // photo entière (les deux visages), fond flouté
-  // — chez Clara : la maison le matin (musique : Renaud) —
+  { t: "photo", src: "p025", cap: "Eux deux", fit: "contain" },
   { t: "collage", items: ["f1820", "f1852", "f1855", "f1829"] },
   { t: "collage", items: ["f1831", "f1861", "f1862", "f1857"] },
   { t: "photo", src: "f1868", cap: "Les derniers préparatifs", small: true, fit: "contain" },
   { t: "collage", items: ["f1869", "f1870", "f1871"] },
   { t: "collage", items: ["f1859", "f1878", "f1886"] },
-  // — chez Clara : le jardin au soleil (musique : Renaud) —
   { t: "collage", items: ["p024", "w008"] },
   { t: "collage", items: ["w010", "w007"] },
   { t: "collage", items: ["f1887", "f1889", "f1891", "f1893", "f1894"] },
   { t: "collage", items: ["p028", "p029", "p030"] },
   { t: "collage", items: ["f1897", "f1898", "f1899", "f1900"] },
   { t: "collage", items: ["f1901", "f1903", "f1905", "f1906"] },
-  { t: "collage", items: ["f1909", "f1913", "f1910", "f1911"] },
+  { t: "collage", items: ["f1909", "f1910", "f1911"] },
+  { t: "photo", src: "f1913", cap: "Les fous rires", fit: "contain" },
   { t: "collage", items: ["f1914", "f1915", "f1916"] },
   { t: "collage", items: ["p031", "p032", "p033"] },
-  { t: "collage", items: ["f1920", "f1921", "f1922", "f1927", "f1928"], endClara: true },   // dernière page « chez Clara » (Renaud jusqu'ici)
-  // — devant la mairie (musique : Ben Mazué, 10 ans de nous) —
+  { t: "collage", items: ["f1920", "f1921", "f1922", "f1927", "f1928"] },
+]);
+sec("mairie", [
+  // chapitre II — dès les photos de groupe : disque Ben Mazué (10 ans de nous) jusqu'à l'arrivée, puis la cérémonie
+  { t: "opener", music: "intro" },
   { t: "collage", items: ["m101", "m084", "m107", "m122"] },
-  { t: "collage", items: ["m020", "m069", "m060", "m073"] },
+  { t: "pano", src: "m020", side: "L" },                                    // double page
+  { t: "pano", src: "m020", side: "R" },
+  { t: "collage", items: ["m069", "m060", "m073"] },
   { t: "collage", items: ["m128", "m032", "m007", "m008"] },
   { t: "collage", items: ["m094", "m021", "m138", "m151"] },
   { t: "collage", items: ["f1931", "f1940", "f1941", "f1955"] },
+  { t: "pano", src: "p034", side: "L", mcap: "Toute la famille" },
+  { t: "pano", src: "p034", side: "R", cap: "Toute la famille" },
   { t: "photo", src: "f1975", cap: "Tous ensemble !", fit: "contain" },
   { t: "collage", items: ["f1991", "f2000", "f2003", "f2006"] },
-  { t: "pano", src: "p034", side: "L", mcap: "Toute la famille" },                   // photo de famille sur toute la double page
-  { t: "pano", src: "p034", side: "R", cap: "Toute la famille" },
   { t: "collage", items: ["p035", "p036", "p037", "p038"] },
   { t: "collage", items: ["m072", "m083"] },
   { t: "collage", items: ["w009", "w014"] },
   { t: "photo", src: "w013", cap: "Juste avant le grand moment", small: true, pos: "50% 60%" },
-]);
-sec("mairie", [
-  { t: "opener", music: "intro", quote: () => QUOTE_15 },                                              // Ben Mazué continue… (texte au lieu du disque)
+  { t: "text", quote: () => QUOTE_15, music: "intro" },                     // le texte, en face de la vidéo de l'arrivée
   { t: "video", v: "v02", title: "L’arrivée", sub: "à la mairie", full: true, mute: true, music: "intro" },   // …jusqu'à la fin de l'arrivée ; vidéo muette, la musique continue
   { t: "collage", items: ["m260", "m194", "m209", "m213"], caps: ["les voilà !", "", "", ""] },
   { t: "collage", items: ["f2019", "f2025", "f2040", "f2046"] },
@@ -855,7 +858,9 @@ function karaPairs(text) {
   return pairs;
 }
 // du début du livre jusqu'à la dernière page « chez Clara » : Renaud – It Is Not Because You Are ; ensuite Ben Mazué – 10 ans de nous
-const CLARA_END = P.findIndex(p => p.endClara);
+// Renaud jusqu'à la fin des préparatifs ; « 10 ans de nous » de l'ouverture de « La mairie » jusqu'à la vidéo de l'arrivée
+const CLARA_END = P.findIndex(p => p.t === "opener" && p.ch === "mairie") - 1;
+(function () { const v = P.findIndex(p => p.v === "v02"); for (let i = CLARA_END + 1; i <= v; i++) if (!P[i].music) P[i].music = "intro"; })();
 for (let i = 0; i <= CLARA_END; i++) if (!P[i].music) P[i].music = "notbecause";
 // sortie de la mairie (de la vidéo « La sortie » jusqu'au coucher de soleil) : Christophe Maé – Il est où le bonheur
 (function () {
