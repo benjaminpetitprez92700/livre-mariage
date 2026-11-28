@@ -629,7 +629,7 @@ const CH = {
   mairie: { name: "La mairie",                num: "II",  music: "nousdeux", label: "p044", desc: "l’arrivée, le « oui », les alliances" },
   fete:   { name: "Autour de la table",       num: "III", music: "bonheur",  label: "p065", desc: "les discours, les chants, le gâteau" },
   danse:  { name: "Et on a dansé",            num: "IV",  music: "jirai",    label: "p073", desc: "jusqu’au bout de la nuit" },
-  fin:    { name: "Épilogue",                 music: "doutes" },
+  fin:    { name: "Les mots de la fin",                 music: "doutes" },
 };
 
 const P = [];
@@ -693,7 +693,7 @@ sec("mairie", [
   { t: "collage", items: ["m173", "m171", "m188", "m208"], caps: ["les signatures", "", "", "c’est officiel"] },
   { t: "collage", items: ["f2110", "f2111", "f2115", "f2106"] },
   { t: "collage", items: ["f2117", "f2120", "f2126", "f2068"] },
-  { t: "collage", items: ["w003", "w004", "w005", { v: "v15" }], caps: ["", "", "", "les témoins"] },
+  { t: "collage", items: ["w003", "w004", "w005"], caps: ["", "", "", "les témoins"] },
   { t: "collage", items: ["m164", "m079", "m299", "m333"] },
   { t: "collage", items: ["p051", "p052", "p053", "p049"] },
   { t: "collage", items: ["m182", "m329", "m327"] },
@@ -726,7 +726,7 @@ sec("fete", [
   { t: "collage", items: ["m143", "m016", "m076", "m130"], caps: ["santé !", "", "", ""] },
   { t: "collage", items: ["f2204", "f2211", "f2212", "f2213"] },
   { t: "collage", items: ["f2219", "f2221", "f2226", "f2227"] },
-  { t: "collage", items: ["p059", "p060", "p061", { v: "v16" }] },
+  { t: "collage", items: ["p059", "p060", "p061"] },
   { t: "collage", items: ["m127", "m205", "m214", "m086"], caps: ["", "", "", "eux deux"] },
   { t: "video", v: "v07", title: "Les mots de Marie-Claude" },
   { t: "collage", items: ["m074", "m315", "m198", "m207"], caps: ["les discours", "", "", ""] },
@@ -757,9 +757,9 @@ sec("fete", [
   { t: "collage", items: ["m019", "m029", "m244", "m316"] },
   { t: "collage", items: ["m235", "m150", "m177", "m058"] },
   { t: "collage", items: ["m044", "m121", "m109", "m116"], caps: ["le gâteau", "", "", ""] },
-  { t: "collage", items: ["p075", "f2442", { v: "v19" }] },
+  { t: "collage", items: ["p075", "f2442"] },
   { t: "collage", items: ["m225", "m064", "m068", "m026"] },
-  { t: "collage", items: ["p069", "w001", { v: "v21" }] },
+  { t: "collage", items: ["p069", "w001"] },
 ]);
 sec("danse", [
   { t: "opener" },
@@ -776,7 +776,7 @@ sec("danse", [
   { t: "collage", items: ["p073", "w019"] },
   { t: "collage", items: ["f2413", "f2416", "f2420"] },
   { t: "video", v: "v17", title: "Sous les étoiles" },
-  { t: "collage", items: [{ v: "v29" }, { v: "v20" }, "w020"] },
+  { t: "collage", items: ["w020"] },
 ]);
 sec("fin", [
   { t: "collage", items: ["f2445", "f2449", "f2454", "f2457"] },   // le lendemain
@@ -788,6 +788,27 @@ sec("fin", [
   { t: "back" },
 ]);
 
+const PORTRAIT = new Set("w002 w009 w011 w012 w013 w015 w016 w017 w018 w019 w020 w021 w022 p026 p039 p040 p041 p043 p045 p050 p051 p052 p053 p055 p064 m128 m094 m194 m330 m341 m317 m078 m238 m342 m233 m173 m171 m188 m267 m271 m282 m279 m272 m274 m276 m015 m043 m063 m031 m108 m051 m258 m130 m205 m201 m105 m319 m303 m068 m181 m039 m040 m093 m159 m316 m150 m121 m131 m189 m024 m036 m017 m106 m196 m318 m215 m315 m198 m070 m313 f1913 f2046 f2056 f2066 f2067 f2053 f2062 f2088 f2108 f2115 f2117 f2120 f2140 f2156 f2148 f2168 f2198 f2219 f2259 f2297 f2404 f2385 f2420 f2407 f2239 f2263 x_verso x_lumiere".split(" "));
+/* ---------- rythme des pages : une paire de collages sur trois devient « beaucoup de petites photos » + « une seule grande » ---------- */
+(function varyDensity() {
+  const photoOnly = p => p && p.t === "collage" && p.items.every(x => typeof x === "string");
+  let pairs = 0;
+  for (let i = 0; i < P.length - 1; i++) {
+    const A = P[i], B = P[i + 1];
+    if (!photoOnly(A) || !photoOnly(B)) continue;
+    pairs++;
+    if (pairs % 3 === 1) {
+      const all = [...A.items, ...B.items];
+      if (all.length >= 5 && all.length <= 9) {
+        let k = B.items.findIndex(id => !PORTRAIT.has(id)); if (k < 0) k = 0;   // la grande photo : de préférence en paysage
+        const solo = B.items[k];
+        A.items = all.filter(id => id !== solo); A.caps = null;
+        B.items = [solo]; B.caps = null;
+      }
+    }
+    i++;   // on ne réutilise pas B dans la paire suivante
+  }
+})();
 /* ---------- DIAPORAMAS « au même moment » : photos prises pendant un discours, en face de la vidéo ----------
    clé = vidéo du discours, valeur = photos (dans l'ordre). Sur ordinateur : une page diaporama en face de la vidéo ;
    sur téléphone : un petit médaillon qui défile sur la page de la vidéo. */
@@ -829,7 +850,6 @@ function karaPairs(text) {
 })();
 
 /* photos verticales & vidéos horizontales (pour la mise en page des collages) */
-const PORTRAIT = new Set("w002 w009 w011 w012 w013 w015 w016 w017 w018 w019 w020 w021 w022 p026 p039 p040 p041 p043 p045 p050 p051 p052 p053 p055 p064 m128 m094 m194 m330 m341 m317 m078 m238 m342 m233 m173 m171 m188 m267 m271 m282 m279 m272 m274 m276 m015 m043 m063 m031 m108 m051 m258 m130 m205 m201 m105 m319 m303 m068 m181 m039 m040 m093 m159 m316 m150 m121 m131 m189 m024 m036 m017 m106 m196 m318 m215 m315 m198 m070 m313 f1913 f2046 f2056 f2066 f2067 f2053 f2062 f2088 f2108 f2115 f2117 f2120 f2140 f2156 f2148 f2168 f2198 f2219 f2259 f2297 f2404 f2385 f2420 f2407 f2239 f2263 x_verso x_lumiere".split(" "));
 const LANDV = new Set(["v18", "v21"]);
 
 /* =====================================================================
@@ -869,6 +889,9 @@ const TPL = {
   3: [[35, 24, 58, -5], [65, 49, 56, 4], [38, 76, 58, -2]],
   4: [[29, 26, 50, -4], [71, 29, 48, 3], [30, 72, 48, 2], [70, 74, 50, -3]],
   5: [[28, 21, 46, -4], [72, 23, 44, 3], [50, 50, 44, -1], [28, 79, 46, 3], [72, 79, 44, -3]],
+  6: [[28, 17, 42, -3], [72, 19, 40, 3], [29, 50, 40, 2], [71, 51, 42, -2], [28, 83, 42, 3], [72, 82, 40, -3]],
+  7: [[27, 15, 40, -4], [73, 16, 38, 3], [26, 50, 38, 3], [74, 50, 38, -2], [27, 85, 40, -3], [73, 84, 38, 4], [50, 33, 30, 6]],
+  8: [[27, 12, 38, -3], [73, 14, 36, 3], [28, 38, 36, 2], [72, 39, 38, -2], [27, 63, 38, 3], [73, 64, 36, -3], [28, 88, 36, -2], [72, 88, 38, 3]],
 };
 
 const R = {
