@@ -648,8 +648,8 @@ const sec = (ch, arr) => arr.forEach(p => { p.ch = ch; P.push(p); });
 
 sec("intro", [
   { t: "cover" },
-  { t: "endpaper", src: "w012", cap: "avec tout notre amour", src2: "x_verso", cap2: "", dwell: 18000 },   // temps de lecture du petit mot   // carte recto / verso côte à côte
-  { t: "photo", src: "p1883v", dwell: 18000, cap: "Benjamin &amp; Clara", small: true, sub: "Il était une fois… un samedi d’automne, sous un grand soleil", pos: "50% 28%" },
+  { t: "endpaper", src: "w012", cap: "avec tout notre amour", dwell: 9000 },   // la carte (recto, le dessin) ; le verso est en grand page 28   // carte recto / verso côte à côte
+  { t: "photo", src: "p1883v", dwell: 9000, cap: "Benjamin &amp; Clara", small: true, sub: "Il était une fois… un samedi d’automne, sous un grand soleil", pos: "50% 28%" },
   { t: "toc" },
   { t: "thanks", src: "p027", msg: "Merci de nous avoir accompagnés<br>dans cette belle journée" },
 ]);
