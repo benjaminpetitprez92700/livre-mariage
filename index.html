@@ -669,20 +669,29 @@ sec("prep", [
 sec("mairie", [
   // chapitre II — dès les photos de groupe : disque Ben Mazué (10 ans de nous) jusqu'à l'arrivée, puis la cérémonie
   { t: "opener", music: "intro" },
-  { t: "collage", items: ["m101", "m084", "m107", "m122"] },
+  // photos de groupe en grand (1 ou 2 par page) : big = pas de regroupement automatique
+  { t: "collage", items: ["m101", "m084"], big: true },
+  { t: "collage", items: ["m107"], big: true },
+  { t: "collage", items: ["m122"], big: true },
   { t: "pano", src: "m020", side: "L" },                                    // double page
   { t: "pano", src: "m020", side: "R" },
-  { t: "collage", items: ["m069", "m060", "m073"] },
-  { t: "collage", items: ["m128", "m032", "m007", "m008"] },
-  { t: "collage", items: ["m094", "m021", "m138", "m151"] },
-  { t: "collage", items: ["f1931", "f1940", "f1941", "f1955"] },
+  { t: "collage", items: ["m069", "m060"], big: true },
+  { t: "collage", items: ["m073"], big: true },
+  { t: "collage", items: ["m128", "m032"], big: true },
+  { t: "collage", items: ["m007", "m008"], big: true },
+  { t: "collage", items: ["m094", "m021"], big: true },
+  { t: "collage", items: ["m138", "m151"], big: true },
+  { t: "collage", items: ["f1931", "f1940"], big: true },
+  { t: "collage", items: ["f1941", "f1955"], big: true },
   { t: "pano", src: "p034", side: "L", mcap: "Toute la famille" },
   { t: "pano", src: "p034", side: "R", cap: "Toute la famille" },
   { t: "photo", src: "f1975", cap: "Tous ensemble !", fit: "contain" },
-  { t: "collage", items: ["f1991", "f2000", "f2003", "f2006"] },
-  { t: "collage", items: ["p035", "p036", "p037", "p038"] },
-  { t: "collage", items: ["m072", "m083"] },
-  { t: "collage", items: ["w009", "w014"] },
+  { t: "collage", items: ["f1991", "f2000"], big: true },
+  { t: "collage", items: ["f2003", "f2006"], big: true },
+  { t: "collage", items: ["p035", "p036"], big: true },
+  { t: "collage", items: ["p037", "p038"], big: true },
+  { t: "collage", items: ["m072", "m083"], big: true },
+  { t: "collage", items: ["w009", "w014"], big: true },
   { t: "photo", src: "w013", cap: "Juste avant le grand moment", small: true, pos: "50% 60%" },
   { t: "text", quote: () => QUOTE_15, music: "intro" },                     // le texte, en face de la vidéo de l'arrivée
   { t: "video", v: "v02", title: "L’arrivée", sub: "à la mairie", full: true, mute: true, music: "intro" },   // …jusqu'à la fin de l'arrivée ; vidéo muette, la musique continue
@@ -804,7 +813,7 @@ sec("fin", [
 const PORTRAIT = new Set("w002 w009 w011 w012 w013 w015 w016 w017 w018 w019 w020 w021 w022 p026 p039 p040 p041 p043 p045 p050 p051 p052 p053 p055 p064 m128 m094 m194 m330 m341 m317 m078 m238 m342 m233 m173 m171 m188 m267 m271 m282 m279 m272 m274 m276 m015 m043 m063 m031 m108 m051 m258 m130 m205 m201 m105 m319 m303 m068 m181 m039 m040 m093 m159 m316 m150 m121 m131 m189 m024 m036 m017 m106 m196 m318 m215 m315 m198 m070 m313 f1913 f2046 f2056 f2066 f2067 f2053 f2062 f2088 f2108 f2115 f2117 f2120 f2140 f2156 f2148 f2168 f2198 f2219 f2259 f2297 f2404 f2385 f2420 f2407 f2239 f2263 x_verso x_lumiere".split(" "));
 /* ---------- rythme des pages : une paire de collages sur trois devient « beaucoup de petites photos » + « une seule grande » ---------- */
 (function varyDensity() {
-  const photoOnly = p => p && p.t === "collage" && !p.endClara && p.items.every(x => typeof x === "string");   // la page de transition musicale reste telle quelle
+  const photoOnly = p => p && p.t === "collage" && !p.endClara && !p.big && p.items.every(x => typeof x === "string");   // la page de transition musicale reste telle quelle
   let pairs = 0;
   for (let i = 0; i < P.length - 1; i++) {
     const A = P[i], B = P[i + 1];
