@@ -285,6 +285,12 @@ body.mobile .subs:empty::before{content:"♪";font:400 56px/1 var(--serif);color
 .t-words .w-poem i{display:block;height:14px}
 .t-words .w-sign{font:34px var(--hand);color:var(--rust)}
 .t-words .w-sub{font:italic 30px/1.35 var(--serif);color:var(--ink2);max-width:420px}
+/* ---------- photo encadrée sur le papier (ex. le petit mot de la carte) ---------- */
+.t-framed{display:grid;place-items:center}
+.t-framed .fr-wrap{height:calc(var(--H) * .78);max-width:88%;transform:rotate(-1.2deg)}
+.t-framed .fr-wrap img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;box-sizing:border-box;border:14px solid #fffdf8;border-bottom-width:30px;box-shadow:0 2px 4px rgba(0,0,0,.2),0 22px 48px rgba(60,40,20,.38)}
+body.mobile .t-framed .fr-wrap{height:auto;width:86%}
+body.mobile .t-framed .fr-wrap img{width:100%;height:auto}
 /* ---------- page texte (ex. page 35) ---------- */
 .t-text{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;gap:8px}
 .t-text .orn+.lyric{margin-top:14px}
@@ -682,7 +688,7 @@ sec("mairie", [
   // chapitre II — dès les photos de groupe : disque Ben Mazué (10 ans de nous) jusqu'à l'arrivée, puis la cérémonie
   { t: "opener", music: "intro" },
   // photos de groupe en grand (1 ou 2 par page) : big = pas de regroupement automatique
-  { t: "photo", src: "x_verso", fit: "contain" },   // le petit mot de la carte (photo), en grand en face du disque
+  { t: "framed", src: "x_verso" },   // le petit mot de la carte (photo encadrée), en face du disque
   { t: "collage", items: ["m101", "m084", "m107"], big: true },
   { t: "collage", items: ["m122"], big: true },
   { t: "pano", src: "m020", side: "L" },                                    // double page
@@ -964,6 +970,7 @@ const R = {
   pano: p => `<div class="pano ${p.side}" data-bg="${ph(p.src)}"></div><div class="pano-m"><div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div><img data-src="${ph(p.src)}" alt=""></div><div class="veil"></div>${p.cap ? `<div class="cap"><h3 class="rv" style="--d:.8s">${p.cap}</h3></div>` : ""}${p.mcap ? `<div class="cap mcap"><h3 class="rv" style="--d:.8s">${p.mcap}</h3></div>` : ""}`,
   text: p => p.sync ? `${ORN}<div class="kara" data-sync="${p.sync.video}" data-start="${p.sync.start}" data-end="${p.sync.end || ""}" data-lead="${p.sync.lead || 0}" data-lines="${p.sync.lines ? JSON.stringify(p.sync.lines) : ""}"><div class="kwait on">♪</div>${karaPairs(p.quote()).map(pr => `<div class="kl" data-first="${pr.first}" data-w="${pr.lines.join(" ").length + (pr.gap ? 30 : 0)}">${pr.lines.join("<br>")}</div>`).join("")}</div>${ORN}` : `${p.img ? `<figure class="pol lan txtpol"><span class="tape"></span><div class="m"><img data-src="${ph(p.img)}" alt=""></div></figure>` : ""}${ORN}<blockquote class="lyric rv" data-maxh="${p.img ? 330 : 560}" style="--d:.6s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote>`,
   words: p => p.poem ? `${ORN}<div class="w-poem rv" style="--d:.5s">${p.poem.map(l => l ? `<span>${l}</span>` : "<i></i>").join("")}</div><div class="w-sign rv" style="--d:1.4s">${p.sign || ""}</div>${ORN}` : `${ORN}<div class="w-top rv" style="--d:.3s">${p.top || ""}</div><div class="w-big rv" style="--d:.6s">${p.big}</div><div class="w-sub rv" style="--d:1s">${p.sub || ""}</div>${ORN}`,
+  framed: p => `<div class="fr-wrap rv" style="--d:.4s"><img data-src="${ph(p.src)}" alt=""></div>`,
   slides: p => `<div class="kicker rv" style="--d:.2s">${CH[p.ch].name}</div><h3 class="sl-t rv" style="--d:.35s">Au même moment…</h3><p class="sl-s rv" style="--d:.5s">${p.title}</p><div class="sl-frame rv" style="--d:.7s">${p.ids.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div><div class="sl-dots">${p.ids.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>`,
   opener: p => { const c = CH[p.ch], m = MUSIC[p.music || c.music];
     if (p.quote) return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2>${ORN}<blockquote class="lyric rv" style="--d:.9s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote><div class="song rv" style="--d:1.4s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div>`;
@@ -1171,7 +1178,7 @@ function after() { layout(); refresh(); }
 
 /* ---------- lecture automatique ---------- */
 // temps passé sur chaque type de page (ms) ; les vidéos, elles, sont lues jusqu'au bout
-const DWELL = { words: 8000, text: 9000, pano: 6000, slides: 7000, cover: 1500, endpaper: 11000, title: 7000, toc: 6000, thanks: 9000, photo: 8000, collage: 11000, opener: 9000, end: 11000, back: 3000, video: 6000 };   // pages 1-2 : réglage à part (dwell)
+const DWELL = { framed: 10000, words: 8000, text: 9000, pano: 6000, slides: 7000, cover: 1500, endpaper: 11000, title: 7000, toc: 6000, thanks: 9000, photo: 8000, collage: 11000, opener: 9000, end: 11000, back: 3000, video: 6000 };   // pages 1-2 : réglage à part (dwell)
 let auto = false, autoT = null;
 const aprog = $("#aprog");
 function progress(ms) {
