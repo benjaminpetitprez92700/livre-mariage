@@ -306,10 +306,11 @@ body.mobile .pip img{object-fit:cover}
 .mo-head h2{font:400 60px/1 var(--script);color:var(--gold2)}
 .mo-head p{font:italic 18px var(--serif);color:var(--gold2);opacity:.8}
 .mo-head h2{font-size:48px;line-height:1.1;max-width:900px}
-.mo-feat{position:relative;margin:6px auto 30px;width:min(420px,86vw);aspect-ratio:9/16;max-height:78vh;background:#000;border:10px solid #fffdf8;border-bottom-width:40px;box-shadow:0 20px 50px rgba(0,0,0,.55);transform:rotate(-1.5deg);cursor:pointer}
-.mo-feat video{width:100%;height:100%;object-fit:cover;display:block}
-.mo-snd{position:absolute;left:0;right:0;bottom:-33px;text-align:center;font:22px var(--hand);color:#5a4a3a;pointer-events:none}
-.mo-feat.sound .mo-snd::before{content:"🔇 touchez pour couper — "}
+.mo-grid .pol.mo-vid{cursor:pointer}
+.mo-grid .pol.mo-vid .m{aspect-ratio:9/16;background:#000}
+.mo-grid .pol.mo-vid video{width:100%;height:100%;object-fit:cover;display:block}
+.mo-vid .mo-badge{position:absolute;top:8px;left:8px;font:600 11px var(--serif);letter-spacing:.12em;color:#fff;background:rgba(164,83,47,.9);padding:4px 9px;border-radius:20px;text-transform:uppercase}
+.mo-vid.sound .mo-badge{background:rgba(29,43,35,.9)}
 @media (max-width:700px){.mo-head h2{font-size:34px}}
 .mo-x{width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,163,91,.5);color:var(--gold2);font-size:20px;background:rgba(14,22,18,.7);cursor:pointer}
 .mo-grid{columns:4 230px;column-gap:22px;padding:10px 30px 60px}
@@ -497,7 +498,7 @@ body.mobile .folio{display:none}
 <canvas id="leaves"></canvas>
 <div id="stage"><div id="scaler"><div id="float"><div id="persp"><div id="book"><div class="bshadow"></div><div class="edge l"></div><div class="edge r"></div></div></div></div></div></div>
 <div id="gate" role="button" aria-label="Ouvrir le livre"><div class="gbtns"><span>Feuilleter<small>à votre rythme</small></span><span data-auto>Lecture automatique<small>il se tourne tout seul</small></span></div><button class="mkbtn" data-making>Making of<small>les coulisses et les fous rires</small></button><p>avec le son, c'est encore mieux</p></div>
-<div id="mo" aria-hidden="true"><div class="mo-head"><div><div class="kicker">Making of</div><h2>Pour que chaque instant dessine un sourire</h2><p>grimaces, fous rires et moments volés</p></div><button class="mo-x" aria-label="Fermer">✕</button></div><div class="mo-feat"><video data-src="media/videos/v22.mp4" data-poster="media/videos/v22.jpg" muted loop playsinline></video><span class="mo-snd">🔊 touchez pour le son</span></div><div class="mo-grid"></div></div>
+<div id="mo" aria-hidden="true"><div class="mo-head"><div><div class="kicker">Making of</div><h2>Pour que chaque instant dessine un sourire</h2><p>grimaces, fous rires et moments volés</p></div><button class="mo-x" aria-label="Fermer">✕</button></div><div class="mo-grid"></div></div>
 <div id="lb" role="dialog" aria-label="Photo en grand"><span class="x">✕ fermer</span></div>
 <div id="top"><button id="restart" class="tbtn" aria-label="Revenir au début"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 5v14M18 5l-8 7 8 7"/></svg><span>Revenir au début</span></button>
 <button id="mute" class="tbtn" aria-label="Couper le son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/><path class="x" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg><span>Couper le son</span></button></div>
@@ -1417,23 +1418,28 @@ const MAKING = [
   ["f2063", "le paparazzi"], ["f1925", "mamie photographe"], ["f2146", "et hop !"], ["f2164", "on cherche quoi ?"],
   ["f2378", "miam !"], ["f2403", "génération connectée"], ["f2407", "le roi du lave-vaisselle"], ["f2425", "le danseur fou"],
   ["f2486", "coucou !"], ["f2496", "la sieste"],
+  ["m003", "sceptique ?"], ["m155", "et là, je lui dis…"], ["f2349", "le fou rire"], ["f2488", "à vos ordres !"],
+  ["m187", "l’rtiste"], ["m145", "rien que nous deux"], ["m089", "entre hommes"],
 ];
 var moOpen = false, moBuilt = false, moVidSound = false;   // var : lisible avant sa déclaration (updateMusic au démarrage)
 function openMaking() {
   if (!moBuilt) {
-    $("#mo .mo-grid").innerHTML = MAKING.map(([id, cap], k) => `<figure class="pol ${PORTRAIT.has(id) ? "por" : "lan"}" style="--r:${((k * 37) % 9) - 4}deg;--d:${(k % 12) * .06}s">${k % 3 ? "" : '<span class="tape"></span>'}<div class="m"><img src="${ph(id)}" loading="lazy" alt=""></div><figcaption>${cap}</figcaption></figure>`).join("");
+    const cards = MAKING.map(([id, cap], k) => `<figure class="pol ${PORTRAIT.has(id) ? "por" : "lan"}" style="--r:${((k * 37) % 9) - 4}deg;--d:${(k % 12) * .06}s">${k % 3 ? "" : '<span class="tape"></span>'}<div class="m"><img src="${ph(id)}" loading="lazy" alt=""></div><figcaption>${cap}</figcaption></figure>`);
+    // la vidéo du cadeau, au milieu des photos (clic : le son)
+    cards.splice(Math.floor(cards.length / 2), 0, `<figure class="pol por mo-vid" style="--r:-2deg;--d:.3s"><span class="tape"></span><div class="m"><video src="media/videos/v22.mp4" poster="media/videos/v22.jpg" muted loop playsinline preload="metadata"></video><span class="mo-badge">🔊 touchez pour le son</span></div><figcaption>le cadeau</figcaption></figure>`);
+    $("#mo .mo-grid").innerHTML = cards.join("");
     moBuilt = true;
   }
   moOpen = true; $("#mo").classList.add("on"); $("#mo").scrollTop = 0;
-  const fv = $("#mo .mo-feat video"); if (!fv.src) { fv.src = fv.dataset.src; fv.poster = fv.dataset.poster; } fv.muted = true; moVidSound = false; $("#mo .mo-feat").classList.remove("sound"); fv.play().catch(() => {});
+  const fv = $("#mo .mo-vid video"); if (fv) { fv.muted = true; moVidSound = false; $("#mo .mo-vid").classList.remove("sound"); fv.play().catch(() => {}); }
   updateMusic();
 }
-function closeMaking() { moOpen = false; moVidSound = false; const fv = $("#mo .mo-feat video"); fv.pause(); fv.muted = true; $("#mo").classList.remove("on"); updateMusic(); }
+function closeMaking() { moOpen = false; moVidSound = false; const fv = $("#mo .mo-vid video"); if (fv) { fv.pause(); fv.muted = true; } $("#mo").classList.remove("on"); updateMusic(); }
 $("#mo").addEventListener("click", e => {
   e.stopPropagation();
   if (e.target.closest(".mo-x")) return closeMaking();
-  const fb = e.target.closest(".mo-feat");
-  if (fb) { const fv = fb.querySelector("video"); moVidSound = fv.muted; fv.muted = !moVidSound ? true : false; if (moVidSound) { fv.muted = false; fv.currentTime = fv.currentTime; fv.play().catch(() => {}); } fb.classList.toggle("sound", moVidSound); updateMusic(); return; }   // clic : le son de la vidéo (la musique s'efface)
+  const fb = e.target.closest(".mo-vid");
+  if (fb) { const fv = fb.querySelector("video"); moVidSound = fv.muted; fv.muted = !moVidSound; if (moVidSound) fv.play().catch(() => {}); fb.classList.toggle("sound", moVidSound); fb.querySelector(".mo-badge").textContent = moVidSound ? "🔇 couper le son" : "🔊 touchez pour le son"; updateMusic(); return; }   // clic : le son de la vidéo (la musique s'efface)
   const f = e.target.closest(".pol"); if (f) openLB(f);
 });
 $("#mo").addEventListener("pointerdown", e => e.stopPropagation());
