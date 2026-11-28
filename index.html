@@ -649,7 +649,7 @@ sec("prep", [
   { t: "collage", items: ["f1831", "f1861", "f1862", "f1857"] },
   { t: "photo", src: "f1868", cap: "Les derniers préparatifs", small: true, fit: "contain" },
   { t: "collage", items: ["f1869", "f1870", "f1871"] },
-  { t: "collage", items: ["f1859", "f1878", "f1886"] },
+  { t: "collage", items: ["f1859", "f1878", "f1886"], endClara: true },   // dernière page « chez Clara » (musique Renaud jusqu'ici)
   { t: "collage", items: ["m101", "m084", "m107", "m122"], caps: ["en famille", "", "", ""] },
   { t: "collage", items: ["p031", "p032", "p033"], caps: ["", "", "les sourires"] },
   { t: "collage", items: ["m020", "m069", "m060", "m073"], caps: ["", "les fous rires", "", ""] },
@@ -843,6 +843,9 @@ function karaPairs(text) {
   });
   return pairs;
 }
+// du début du livre jusqu'à la dernière page « chez Clara » : Renaud – It Is Not Because You Are ; ensuite Ben Mazué – 10 ans de nous
+const CLARA_END = P.findIndex(p => p.endClara);
+for (let i = 0; i <= CLARA_END; i++) if (!P[i].music) P[i].music = "notbecause";
 // sortie de la mairie (de la vidéo « La sortie » jusqu'au coucher de soleil) : Christophe Maé – Il est où le bonheur
 (function () {
   const a = P.findIndex(p => p.v === "v14"), b = P.findIndex(p => p.src === "p023");
@@ -1142,17 +1145,18 @@ function progress(ms) {
 function visFeats() { return visible().flatMap(i => [...pageEls[i].querySelectorAll("video.feat:not([data-loop])")]); }   // les vidéos en boucle ne bloquent pas la lecture auto
 /* ---------- lecture automatique depuis le début : « 10 ans de nous » se termine pile à la fin de l'arrivée (page 22) ----------
    On répartit le temps restant de la chanson sur les pages 1 à 21, au prorata de leur durée habituelle. */
-let autoIntro = false, introFactor = 1, introLastStep = -1;
+let autoIntro = false, introFactor = 1, introFirstStep = 1, introLastStep = -1;
 function planIntro() {
   const vi = P.findIndex(p => p.v === "v02"); if (vi < 0) return;
   const mus = (audios.intro && audios.intro.duration) || 205.3;                       // durée de la chanson
   const vd = (pageEls[vi].querySelector("video") || {}).duration || 53.1;            // durée de la vidéo de l'arrivée
   const dw = i => P[i].dwell || DWELL[P[i].t] || 7000;
   const steps = [];
-  if (single) { for (let i = 1; i < vi; i++) if (!mskip(i)) steps.push(dw(i) * .55); introLastStep = vi - 1; }
-  else { introLastStep = Math.ceil(vi / 2) - 1; for (let c = 1; c <= introLastStep; c++) steps.push(Math.max(dw(2 * c - 1), dw(2 * c))); }
+  const first = (typeof CLARA_END === "number" && CLARA_END >= 0) ? CLARA_END + 1 : 1;   // la chanson démarre après les photos chez Clara
+  if (single) { for (let i = first; i < vi; i++) if (!mskip(i)) steps.push(dw(i) * .55); introFirstStep = first; introLastStep = vi - 1; }
+  else { introFirstStep = Math.floor(first / 2) + (first % 2 ? 1 : 0) || 1; introLastStep = Math.ceil(vi / 2) - 1; for (let c = introFirstStep; c <= introLastStep; c++) steps.push(Math.max(dw(2 * c - 1), dw(2 * c))); }
   const base = steps.reduce((a, b) => a + b, 0) / 1000;
-  const budget = mus + 1.3 - 0.5 - (1.6 + vd + 1.8);   // 0,5 s couverture ; vidéo lancée 1,6 s après la page ; page suivante 1,8 s après la fin ; +1,3 s : démarrage de la musique (mesuré)
+  const budget = mus + 1.3 - (first > 1 ? 3.2 : 0.5) - (1.6 + vd + 1.8);   // 3,2 s : la chanson attend que la précédente s'éteigne   // 0,5 s couverture ; vidéo lancée 1,6 s après la page ; page suivante 1,8 s après la fin ; +1,3 s : démarrage de la musique (mesuré)
   introFactor = budget > 10 && base > 0 ? budget / base : 1;
 }
 function schedule() {
@@ -1165,7 +1169,7 @@ function schedule() {
   // téléphone : une seule page par écran → chaque page reste moins longtemps (≈ 55 % du temps ordinateur)
   let ms = Math.round(Math.max(...visible().map(i => P[i].dwell || DWELL[P[i].t] || 7000)) * (single ? .55 : 1));
   const pos = single ? fp : cur;
-  if (autoIntro) { planIntro(); if (pos >= 1 && pos <= introLastStep) ms = Math.round(ms * introFactor); }
+  if (autoIntro) { planIntro(); if (pos >= introFirstStep && pos <= introLastStep) ms = Math.round(ms * introFactor); }
   progress(ms);
   autoT = setTimeout(() => { if (atEnd) setAuto(false); else next(); }, ms);
 }
@@ -1316,7 +1320,7 @@ $("#gate").addEventListener("click", e => {
   if (e.target.closest("[data-making]")) { openMaking(); return; }   // l'album « making of » ne lance pas le livre
   if (started) return;
   started = true; document.body.classList.add("started");
-  if (e.target.closest("[data-auto]")) { autoIntro = true; aud("intro").loop = false; aud("intro").currentTime = 0; setAuto(true); }   // pages calées sur la chanson
+  if (e.target.closest("[data-auto]")) { autoIntro = true; aud("intro").loop = false; aud("intro").currentTime = 0; aud("notbecause").currentTime = 0; setAuto(true); }   // pages calées sur la chanson
   updateMusic();
   setTimeout(next, 500);
 });
