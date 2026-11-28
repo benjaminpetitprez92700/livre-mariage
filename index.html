@@ -305,6 +305,12 @@ body.mobile .pip img{object-fit:cover}
 .mo-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 26px 16px;background:linear-gradient(#18241d,rgba(24,36,29,.85) 70%,transparent)}
 .mo-head h2{font:400 60px/1 var(--script);color:var(--gold2)}
 .mo-head p{font:italic 18px var(--serif);color:var(--gold2);opacity:.8}
+.mo-head h2{font-size:48px;line-height:1.1;max-width:900px}
+.mo-feat{position:relative;margin:6px auto 30px;width:min(420px,86vw);aspect-ratio:9/16;max-height:78vh;background:#000;border:10px solid #fffdf8;border-bottom-width:40px;box-shadow:0 20px 50px rgba(0,0,0,.55);transform:rotate(-1.5deg);cursor:pointer}
+.mo-feat video{width:100%;height:100%;object-fit:cover;display:block}
+.mo-snd{position:absolute;left:0;right:0;bottom:-33px;text-align:center;font:22px var(--hand);color:#5a4a3a;pointer-events:none}
+.mo-feat.sound .mo-snd::before{content:"🔇 touchez pour couper — "}
+@media (max-width:700px){.mo-head h2{font-size:34px}}
 .mo-x{width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,163,91,.5);color:var(--gold2);font-size:20px;background:rgba(14,22,18,.7);cursor:pointer}
 .mo-grid{columns:4 230px;column-gap:22px;padding:10px 30px 60px}
 .mo-grid .pol{position:relative;left:auto;top:auto;opacity:1;break-inside:avoid;margin:0 0 26px;width:100%;transform:rotate(var(--r));transition:transform .35s;cursor:zoom-in;display:inline-block}
@@ -491,7 +497,7 @@ body.mobile .folio{display:none}
 <canvas id="leaves"></canvas>
 <div id="stage"><div id="scaler"><div id="float"><div id="persp"><div id="book"><div class="bshadow"></div><div class="edge l"></div><div class="edge r"></div></div></div></div></div></div>
 <div id="gate" role="button" aria-label="Ouvrir le livre"><div class="gbtns"><span>Feuilleter<small>à votre rythme</small></span><span data-auto>Lecture automatique<small>il se tourne tout seul</small></span></div><button class="mkbtn" data-making>Making of<small>les coulisses et les fous rires</small></button><p>avec le son, c'est encore mieux</p></div>
-<div id="mo" aria-hidden="true"><div class="mo-head"><div><div class="kicker">les coulisses</div><h2>Making of</h2><p>grimaces, fous rires et moments volés</p></div><button class="mo-x" aria-label="Fermer">✕</button></div><div class="mo-grid"></div></div>
+<div id="mo" aria-hidden="true"><div class="mo-head"><div><div class="kicker">Making of</div><h2>Pour que chaque instant dessine un sourire</h2><p>grimaces, fous rires et moments volés</p></div><button class="mo-x" aria-label="Fermer">✕</button></div><div class="mo-feat"><video data-src="media/videos/v22.mp4" data-poster="media/videos/v22.jpg" muted loop playsinline></video><span class="mo-snd">🔊 touchez pour le son</span></div><div class="mo-grid"></div></div>
 <div id="lb" role="dialog" aria-label="Photo en grand"><span class="x">✕ fermer</span></div>
 <div id="top"><button id="restart" class="tbtn" aria-label="Revenir au début"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 5v14M18 5l-8 7 8 7"/></svg><span>Revenir au début</span></button>
 <button id="mute" class="tbtn" aria-label="Couper le son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="w" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/><path class="x" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg><span>Couper le son</span></button></div>
@@ -593,6 +599,19 @@ Mes doutes avec toi`;
 //   lead : avance (en secondes) des lignes suivantes, pour lire juste avant que ce soit chanté
 const SYNC_35 = { video: "v05", start: 92, end: 288, lead: 1.2 };
 
+// ✎ PAROLES QUI DÉFILENT EN FACE DE LA VIDÉO « EN MUSIQUE » (v04) — colle le texte entre les deux accents graves ` … `
+//   (une ligne vide entre deux strophes ; pas d'accent grave ` dans le texte). start = seconde où le chant commence dans la vidéo.
+const QUOTE_MUSIQUE = `Colle ici les paroles de la chanson,
+une ligne par ligne du texte,
+avec une ligne vide entre les strophes.`;
+const SYNC_MUSIQUE = { video: "v04", start: 0, end: null, lead: 1.2 };
+
+// ✎ PAROLES QUI DÉFILENT EN FACE DE LA VIDÉO « TOUS EN CHŒUR » (v18) — même principe
+const QUOTE_CHOEUR = `Colle ici les paroles de la chanson,
+une ligne par ligne du texte,
+avec une ligne vide entre les strophes.`;
+const SYNC_CHOEUR = { video: "v18", start: 0, end: null, lead: 1.2 };
+
 const MUSIC = {
   intro:    { src: "10-ans-de-nous.mp3",       title: "10 ans de nous",                    artist: "Ben Mazué" },
   jirai:    { src: "jirai-ou-tu-iras.mp3",     title: "J’irai où tu iras",                 artist: "Céline Dion" },
@@ -606,7 +625,7 @@ const CH = {
   intro:  { name: "Prologue",                 music: "intro" },
   prep:   { name: "Les préparatifs",          num: "I",   music: "intro",    label: "p025", desc: "les photos en famille et entre amis" },
   mairie: { name: "La mairie",                num: "II",  music: "nousdeux", label: "p044", desc: "l’arrivée, le « oui », les alliances" },
-  fete:   { name: "La fête",                  num: "III", music: "jirai",    label: "p065", desc: "les discours, les chants, le gâteau" },
+  fete:   { name: "La fête",                  num: "III", music: "bonheur",  label: "p065", desc: "les discours, les chants, le gâteau" },
   danse:  { name: "Et on a dansé",            num: "IV",  music: "jirai",    label: "p073", desc: "jusqu’au bout de la nuit" },
   fin:    { name: "Épilogue",                 music: "doutes" },
 };
@@ -674,7 +693,7 @@ sec("mairie", [
   { t: "collage", items: ["m170", "m247", "m253", "m288"], caps: ["", "", "", "au soleil couchant"] },
   { t: "collage", items: ["m175", "m300", "m301", "m304"] },
   { t: "collage", items: ["m009", "m172", "m180", "m051"] },
-  { t: "photo", src: "p023", cap: "Puis le soleil s’est couché…", sub: "et la fête a commencé", music: "bonheur" },   // Christophe Maé jusqu'ici ; Céline Dion commence page 57 (la fête)
+  { t: "photo", src: "p023", cap: "Puis le soleil s’est couché…", sub: "et la fête a commencé", music: "bonheur" },   // Christophe Maé jusqu'à la fin de la fête ; Céline Dion commence avec « Et on a dansé »
 ]);
 sec("fete", [
   { t: "opener" },
@@ -695,12 +714,12 @@ sec("fete", [
   { t: "video", v: "v11", title: "Le discours de Gérard et Catherine" },
   { t: "collage", items: ["m104", "m148", "m082", "m218"], caps: ["", "", "", "rayonnante"] },
   { t: "video", v: "v04", title: "En musique" },
-  { t: "collage", items: ["p069", "w001", { v: "v21" }], caps: ["", "", "un petit mot"] },
+  { t: "text", quote: () => QUOTE_MUSIQUE, sync: SYNC_MUSIQUE },   // paroles qui défilent en face de « En musique » (réglages en haut du fichier)
   { t: "collage", items: ["m102", "m117", "m067", "m022"], caps: ["en chœur", "", "", ""] },
   { t: "video", v: "v06", title: "Le chant de la famille Petitprez" },
   { t: "video", v: "v18", title: "Tous en chœur", land: true },
-  { t: "collage", items: ["m225", "m064", "m068", "m026"], caps: ["les petits", "", "", ""] },
-  { t: "collage", items: ["p071", "p072", { v: "v22" }], caps: ["", "", "le cadeau"] },
+  { t: "text", quote: () => QUOTE_CHOEUR, sync: SYNC_CHOEUR },     // paroles qui défilent en face de « Tous en chœur »
+  { t: "collage", items: ["p071", "p072"] },   // la vidéo du cadeau est dans le Making of
   { t: "collage", items: ["m181", "m039", "m040", "m093"] },
   { t: "video", v: "v13", title: "Un mot sur le tilleul" },
   { t: "collage", items: ["m159", "m152", "m158", "m224"], caps: ["main dans la main", "", "", ""] },
@@ -708,13 +727,21 @@ sec("fete", [
   { t: "collage", items: ["m235", "m150", "m177", "m058"] },
   { t: "collage", items: ["m044", "m121", "m109", "m116"], caps: ["le gâteau", "", "", ""] },
   { t: "collage", items: ["p075", "p076", { v: "v19" }] },
+  { t: "collage", items: ["m225", "m064", "m068", "m026"] },
+  { t: "collage", items: ["p069", "w001", { v: "v21" }] },
 ]);
 sec("danse", [
   { t: "opener" },
   { t: "video", v: "v03", title: "Le rythme dans la peau", sub: "Alexandrie Alexandra" },
-  { t: "collage", items: [{ v: "v23" }, { v: "v25" }, { v: "v28" }, "p073"] },
+  // vidéos de danse en grand, une par page, muettes (la musique continue) ; en lecture auto on reste ~16 s sans attendre la fin
+  { t: "video", v: "v23", title: "", full: true, mute: true, loop: true, dwell: 16000 },
+  { t: "video", v: "v25", title: "", full: true, mute: true, loop: true, dwell: 16000 },
+  { t: "video", v: "v28", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "collage", items: ["p074", "w015", "w016", "w017", "w018"] },
-  { t: "collage", items: [{ v: "v24" }, { v: "v26" }, { v: "v27" }, "w019"] },
+  { t: "video", v: "v24", title: "", full: true, mute: true, loop: true, dwell: 16000 },
+  { t: "video", v: "v26", title: "", full: true, mute: true, loop: true, dwell: 16000 },
+  { t: "video", v: "v27", title: "", full: true, mute: true, loop: true, dwell: 16000 },
+  { t: "collage", items: ["p073", "w019"] },
   { t: "video", v: "v17", title: "Sous les étoiles" },
   { t: "collage", items: [{ v: "v29" }, { v: "v20" }, "w020"] },
 ]);
@@ -831,7 +858,7 @@ const R = {
     }).join("");
   },
   video: p => p.full
-    ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap"><h3 class="rv" style="--d:.7s">${p.title}</h3>${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
+    ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} ${p.loop ? "loop data-loop" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap">${p.title ? `<h3 class="rv" style="--d:.7s">${p.title}</h3>` : ""}${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
     : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${p.slides ? `<div class="pip" aria-hidden="true">${p.slides.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}${p.subs ? `<div class="subs" aria-hidden="true"></div>` : ""}`,
   pano: p => `<div class="pano ${p.side}" data-bg="${ph(p.src)}"></div><div class="pano-m"><div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div><img data-src="${ph(p.src)}" alt=""></div><div class="veil"></div>${p.cap ? `<div class="cap"><h3 class="rv" style="--d:.8s">${p.cap}</h3></div>` : ""}${p.mcap ? `<div class="cap mcap"><h3 class="rv" style="--d:.8s">${p.mcap}</h3></div>` : ""}`,
   text: p => p.sync ? `${ORN}<div class="kara" data-sync="${p.sync.video}" data-start="${p.sync.start}" data-end="${p.sync.end || ""}" data-lead="${p.sync.lead || 0}"><div class="kwait on">♪</div>${karaPairs(p.quote()).map(pr => `<div class="kl" data-w="${pr.lines.join(" ").length + (pr.gap ? 30 : 0)}">${pr.lines.join("<br>")}</div>`).join("")}</div>${ORN}` : `${p.img ? `<figure class="pol lan txtpol"><span class="tape"></span><div class="m"><img data-src="${ph(p.img)}" alt=""></div></figure>` : ""}${ORN}<blockquote class="lyric rv" data-maxh="${p.img ? 330 : 560}" style="--d:.6s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote>`,
@@ -1017,13 +1044,15 @@ function refresh() {
   onSet = new Set(vis);
 
   // vidéos : on met en pause tout ce qui n'est plus visible
-  document.querySelectorAll("video").forEach(v => {
+  document.querySelectorAll(".page video").forEach(v => {   // (pas le Making of ni la photo en grand)
     const idx = +v.closest(".page").dataset.p;
     if (!vis.includes(idx)) { if (!v.paused) v.pause(); }
   });
   // boucles muettes des collages
   // petites vidéos en boucle : pas sur téléphone (économie de connexion), on les ouvre avec la loupe
   if (!paused && !single) vis.forEach(i => pageEls[i].querySelectorAll("video.loop").forEach(v => { v.muted = true; v.play().catch(() => {}); }));
+  // grandes vidéos de danse en boucle (muettes) : elles tournent dès que la page est visible, téléphone compris
+  if (!paused && started) vis.forEach(i => pageEls[i].querySelectorAll("video[data-loop]").forEach(v => { v.muted = true; v.play().catch(() => {}); }));
   // vidéo principale : lecture automatique de la première visible
   if (started && !paused) {
     const feats = vis.flatMap(i => [...pageEls[i].querySelectorAll("video.feat")]);
@@ -1049,7 +1078,7 @@ function progress(ms) {
   void aprog.offsetWidth;
   aprog.style.transition = `width ${ms}ms linear,opacity .4s`; aprog.style.width = "100%";
 }
-function visFeats() { return visible().flatMap(i => [...pageEls[i].querySelectorAll("video.feat")]); }
+function visFeats() { return visible().flatMap(i => [...pageEls[i].querySelectorAll("video.feat:not([data-loop])")]); }   // les vidéos en boucle ne bloquent pas la lecture auto
 /* ---------- lecture automatique depuis le début : « 10 ans de nous » se termine pile à la fin de l'arrivée (page 22) ----------
    On répartit le temps restant de la chanson sur les pages 1 à 21, au prorata de leur durée habituelle. */
 let autoIntro = false, introFactor = 1, introLastStep = -1;
@@ -1111,7 +1140,7 @@ function setPaused(p) {
   } else {
     const vis = visible();
     document.querySelectorAll("video").forEach(v => {
-      if (v._was && vis.includes(+v.closest(".page").dataset.p)) v.classList.contains("feat") ? playFeature(v) : v.play().catch(() => {});
+      if (v._was && v.closest(".page") && vis.includes(+v.closest(".page").dataset.p)) v.classList.contains("feat") ? playFeature(v) : v.play().catch(() => {});
       v._was = false;
     });
     if (wasAuto) { wasAuto = false; setAuto(true); }
@@ -1167,7 +1196,7 @@ const trackOf = i => (i >= SILENCE[0] && i <= SILENCE[1]) ? "silence" : (P[i].mu
 function currentTrack() { const vis = visible(); return trackOf(Math.max(...vis)); }
 function updateMusic() {
   let want = (!started || muted || musicOff || feature || paused) ? null : currentTrack();
-  if (typeof moOpen !== "undefined" && moOpen) want = muted ? null : "snowman";   // musique douce pendant le making of
+  if (typeof moOpen !== "undefined" && moOpen) want = (muted || moVidSound) ? null : "snowman";   // musique douce pendant le making of (coupée si on écoute la vidéo)
   if (want === "silence") want = null;
   if (want) { const a = aud(want); a._t = 1; if (a.paused) a.play().catch(() => {}); }
   // changement de chanson en tournant les pages : fondu de sortie lent (~4 s) ; pause, son coupé ou vidéo : fondu rapide
@@ -1212,7 +1241,7 @@ function toggleMute(e) {
   ["#snd", "#mute"].forEach(s => { $(s + " .w").style.display = muted ? "none" : ""; $(s + " .x").style.display = muted ? "" : "none"; });
   $("#mute").classList.toggle("off", muted);
   $("#mute span").textContent = muted ? "Remettre le son" : "Couper le son";
-  document.querySelectorAll("video").forEach(v => v.muted = muted || v.classList.contains("loop") || v.hasAttribute("data-mute"));
+  document.querySelectorAll(".page video").forEach(v => v.muted = muted || v.classList.contains("loop") || v.hasAttribute("data-mute"));
   updateMusic();
 }
 $("#snd").onclick = toggleMute;
@@ -1321,19 +1350,22 @@ const MAKING = [
   ["m144", "ça fait du bien"], ["m149", "cette moue"], ["m196", "la pose"], ["m222", "youpi !"],
   ["m223", "et encore youpi !"], ["m275", "émotions…"], ["m310", "la petite pause"],
 ];
-var moOpen = false, moBuilt = false;   // var : lisible avant sa déclaration (updateMusic au démarrage)
+var moOpen = false, moBuilt = false, moVidSound = false;   // var : lisible avant sa déclaration (updateMusic au démarrage)
 function openMaking() {
   if (!moBuilt) {
     $("#mo .mo-grid").innerHTML = MAKING.map(([id, cap], k) => `<figure class="pol ${PORTRAIT.has(id) ? "por" : "lan"}" style="--r:${((k * 37) % 9) - 4}deg;--d:${(k % 12) * .06}s">${k % 3 ? "" : '<span class="tape"></span>'}<div class="m"><img src="${ph(id)}" loading="lazy" alt=""></div><figcaption>${cap}</figcaption></figure>`).join("");
     moBuilt = true;
   }
   moOpen = true; $("#mo").classList.add("on"); $("#mo").scrollTop = 0;
+  const fv = $("#mo .mo-feat video"); if (!fv.src) { fv.src = fv.dataset.src; fv.poster = fv.dataset.poster; } fv.muted = true; moVidSound = false; $("#mo .mo-feat").classList.remove("sound"); fv.play().catch(() => {});
   updateMusic();
 }
-function closeMaking() { moOpen = false; $("#mo").classList.remove("on"); updateMusic(); }
+function closeMaking() { moOpen = false; moVidSound = false; const fv = $("#mo .mo-feat video"); fv.pause(); fv.muted = true; $("#mo").classList.remove("on"); updateMusic(); }
 $("#mo").addEventListener("click", e => {
   e.stopPropagation();
   if (e.target.closest(".mo-x")) return closeMaking();
+  const fb = e.target.closest(".mo-feat");
+  if (fb) { const fv = fb.querySelector("video"); moVidSound = fv.muted; fv.muted = !moVidSound ? true : false; if (moVidSound) { fv.muted = false; fv.currentTime = fv.currentTime; fv.play().catch(() => {}); } fb.classList.toggle("sound", moVidSound); updateMusic(); return; }   // clic : le son de la vidéo (la musique s'efface)
   const f = e.target.closest(".pol"); if (f) openLB(f);
 });
 $("#mo").addEventListener("pointerdown", e => e.stopPropagation());
