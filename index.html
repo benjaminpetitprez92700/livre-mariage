@@ -390,8 +390,8 @@ body.mobile .pip img{object-fit:cover}
 .disc .lbl-logo .mono em{font-size:12px;margin-top:6px;animation:none}
 .disc .lbl-logo::after{display:none}
 .aqua{position:absolute;left:50%;top:47%;width:52%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #c9a35b,0 3px 10px rgba(0,0,0,.5)}
-.aqua.cov{width:84%;top:50%;background:radial-gradient(circle,#e2e3e6 0%,#cfd1d5 60%,#babcc1 100%);box-shadow:0 0 0 3px #c9a35b,0 0 0 5px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.45)}
-.aqua.cov img{transform:scale(.76);object-position:50% 32%;-webkit-mask-image:radial-gradient(closest-side,#000 86%,transparent 100%);mask-image:radial-gradient(closest-side,#000 86%,transparent 100%)}
+.aqua.cov{background:#bcbabe}
+.aqua.cov img{transform:scale(.93);object-position:50% 32%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 3.5%,#000 96.5%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 3.5%,#000 96.5%,transparent 100%)}
 .aqua img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.02);display:block}
 .disc .lbl::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--paper)}
 .arm{position:absolute;right:-26px;top:-10px;width:26px;height:190px;transform-origin:13px 13px;transform:rotate(-28deg);transition:transform 1.2s cubic-bezier(.3,.7,.3,1)}
@@ -1051,6 +1051,8 @@ const WREATH = (() => {
   s += `<circle cx="160" cy="160" r="86" fill="none" stroke="url(#gold)" stroke-width=".8" stroke-dasharray="2 5"/></svg>`;
   return s;
 })();
+// couverture : sans la couronne de laurier (seulement le nœud et le cercle de petits points)
+const WREATH_LIGHT = WREATH.replace(/<path d="M\d[^"]*A[^"]*"[^>]*\/>/g, "").replace(/<path d="M0 0C6-7 19-7 26 0 19 7 6 7 0 0z"[^>]*\/>/g, "").replace(/<circle cx="[\d.]+" cy="[\d.]+" r="3"[^>]*\/>/g, "");
 const firstPage = {};
 P.forEach((p, i) => { if (!(p.ch in firstPage)) firstPage[p.ch] = i; });
 
@@ -1067,7 +1069,7 @@ const TPL = {
 
 const R = {
   cover: () => `<div class="weave"></div>${["tl", "tr", "bl", "br"].map(c => `<svg class="corner-orn ${c}" viewBox="0 0 90 90" aria-hidden="true"><path d="M6 84V22Q6 6 22 6h62M14 84V28q0-14 14-14h56" fill="none" stroke="url(#gold)" stroke-width="1.6"/><path d="M28 28c10-2 16 4 14 12-2 7-12 7-12 0 0-4 5-5 6-2" fill="none" stroke="url(#gold)" stroke-width="1.4"/><path d="M48 14c4 6 10 7 16 4-5-5-11-6-16-4zM14 48c6 4 7 10 4 16-5-5-6-11-4-16z" fill="url(#gold)"/><circle cx="22" cy="22" r="2.5" fill="url(#gold)"/></svg>`).join("")}
-    <div class="cframe cov2"><div class="kicker rv0">Le mariage de</div><div class="medal"><div class="aqua cov"><img src="${ph("w012")}" alt=""></div></div><div class="foil one">${COUPLE.names[0]} <span>&amp;</span> ${COUPLE.names[1]}</div>${ORN}<div class="cdate">${COUPLE.date}</div><div class="cplace">${COUPLE.place}</div></div>${'<i class="spark"></i>'.repeat(9)}`,
+    <div class="cframe cov2"><div class="kicker rv0">Le mariage de</div><div class="medal">${WREATH_LIGHT}<div class="aqua cov"><img src="${ph("w012")}" alt=""></div></div><div class="foil one">${COUPLE.names[0]} <span>&amp;</span> ${COUPLE.names[1]}</div>${ORN}<div class="cdate">${COUPLE.date}</div><div class="cplace">${COUPLE.place}</div></div>${'<i class="spark"></i>'.repeat(9)}`,
   back: () => `<div class="cframe"><div class="cmono">${COUPLE.mono}</div><div class="cdate" style="font-size:17px">${COUPLE.date}</div></div>`,
   endpaper: p => `<div class="pattern"></div><div class="duo">${[[p.src, p.cap, -4], [p.src2, p.cap2, 3]].filter(c => c[0]).map(([s, c, r], k) => `<figure class="pol por" style="opacity:1;--r:${r}deg">${k ? "" : "<span class=\"tape\"></span>"}<div class="m"><img data-src="${ph(s)}" alt=""></div>${c ? `<figcaption>${c}</figcaption>` : ""}</figure>`).join("")}</div>`,
   title: () => `<div class="kicker rv" style="--d:.3s">${COUPLE.sub}</div>${ORN}<div class="name">${[...COUPLE.names[0]].map((c, i) => `<span style="animation-delay:${.5 + i * .1}s">${c}</span>`).join("")}<em class="amp rv" style="--d:1.3s">&amp;</em>${[...COUPLE.names[1]].map((c, i) => `<span style="animation-delay:${1.5 + i * .12}s">${c}</span>`).join("")}</div><div class="sub rv" style="--d:1.4s">Un jour d’automne, entourés de ceux qu’ils aiment</div><div class="date rv" style="--d:1.7s">${COUPLE.date}</div>`,
