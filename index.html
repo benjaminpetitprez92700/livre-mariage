@@ -316,7 +316,12 @@ body.mobile .t-framed .fr-wrap.box img{width:auto;height:auto;max-width:100%;max
 .sl-dots i.on{background:var(--rust)}
 .pip{display:none}
 body.mobile .pip{display:block;position:absolute;right:26px;bottom:110px;width:190px;height:190px;border-radius:50%;overflow:hidden;border:5px solid #fffdf8;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:6;background:#1d1a16}
-body.mobile .pip img{object-fit:cover}
+body.mobile .pip img{object-fit:cover;object-position:50% 30%}
+/* médaillon des sœurs (« En musique ») : aussi sur ordinateur, en bas à droite de la vidéo */
+.pip.all{display:block;position:absolute;right:18px;bottom:70px;width:150px;height:150px;border-radius:50%;overflow:hidden;border:4px solid #fffdf8;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:6;background:#1d1a16}
+.pip.all img{object-fit:cover;object-position:50% 30%}
+body.mobile .pip.all{right:14px;top:120px;bottom:auto;width:150px;height:150px}
+body.mobile .subs{font-size:30px;line-height:1.22;min-height:0}
 /* ---------- making of ---------- */
 .mkbtn{margin-top:4px;padding:8px 22px;border-radius:30px;border:1px dashed rgba(201,163,91,.6);background:rgba(14,22,18,.55);color:var(--gold2);font:500 14px var(--serif);letter-spacing:.12em;cursor:pointer;text-transform:uppercase}
 .mkbtn small{display:block;font:italic 13px var(--serif);letter-spacing:.02em;text-transform:none;opacity:.75}
@@ -663,7 +668,7 @@ L’histoire est riche, elle est belle, il faut que tu la chérisses
 Elle t’offre de l’ivresse, du vertige, de l’émotion
 Et aujourd’hui tu as droit à une standing ovation
 
-Alors de Marquise à Val-de-Reuil, maintenant tu fais les cent pas
+Alors de Marquillies à Val-de-Reuil, maintenant tu fais les cent pas
 Tu côtoies de nouveaux comédiens, et c’est là qu’intervient Clara
 Elle donne un nouveau sens à ta pièce avec tact
 Le tempo s’accélère, c’est la puissance du deuxième acte
@@ -748,7 +753,7 @@ const CH = {
   prep:   { name: "Les préparatifs",          num: "I",   music: "notbecause",    label: "p025", desc: "les photos en famille et entre amis" },
   mairie: { name: "La mairie",                num: "II",  music: "nousdeux", label: "p044", desc: "l’arrivée, le « oui », les alliances" },
   fete:   { name: "À table",       num: "III", music: "silence",  label: "p065", desc: "les discours, les chants, le gâteau" },
-  danse:  { name: "Et on a dansé jusqu’au bout de la nuit", num: "IV", music: "silence", label: "p073", desc: "" },
+  danse:  { name: "Après les chants… la danse…", num: "IV", music: "silence", label: "p073", desc: "" },
   balade: { name: "Le lendemain, balade dans les bois", num: "V",   music: "tendresse", label: "f2463", desc: "le lendemain, en forêt" },
   fin:    { name: "Encore merci",             num: "VI",  music: "tendresse", label: "w022", desc: "" },
 };
@@ -759,7 +764,7 @@ const sec = (ch, arr) => arr.forEach(p => { p.ch = ch; P.push(p); });
 sec("intro", [
   { t: "cover" },
   { t: "endpaper", src: "w012", cap: "avec tout notre amour", dwell: 9000 },   // la carte (recto, le dessin) ; le verso est en grand page 28   // carte recto / verso côte à côte
-  { t: "photo", src: "p1883v", dwell: 9000, cap: "Benjamin &amp; Clara", small: true, sub: "Il était une fois… un samedi d’automne, sous un grand soleil", pos: "50% 28%" },
+  { t: "photo", src: "p1883v", dwell: 9000, cap: "Benjamin &amp; Clara", small: true, sub: "Un samedi d’automne, sous un grand soleil", pos: "50% 28%" },
   { t: "toc" },
   { t: "thanks", src: "p027", msg: "Merci de nous avoir accompagnés<br>dans cette belle journée" },
   { t: "pano", src: "p025", side: "L", mcap: "Eux deux", ccap: "Eux" },   // eux deux, en double page avant les préparatifs (légende centrée sur les 2 pages)
@@ -886,17 +891,17 @@ sec("fete", [
   { t: "video", v: "v07", title: "Les mots de Marie-Claude" },
   { t: "collage", items: ["m074", "m315", "m198", "m207", "m054", "m280"], caps: ["les discours", "", "", ""] },
   { t: "collage", items: ["p062", "f2252", "p064", "f2254"] },
-  { t: "video", v: "v09", title: "Le discours de Jean" },
+  { t: "video", v: "v09", title: "Le discours de Jean", pipList: ["m201", "m200", "m227", "m219", "m236", "m095", "m148", "f2262", "m305"] },   // rond sur téléphone : Jean en gros plan
   { t: "collage", items: ["m290", "m319", "m326", "m313"], caps: ["la bougie", "", "", ""] },
   { t: "photo", src: "p065", cap: "Une bougie, une union", pos: "40% 50%" },   // pas en face du discours de Maxime
   { t: "collage", items: ["f2259", "f2271", "f2274"] },
-  { t: "video", v: "v10", title: "Le discours de Maxime" },
+  { t: "video", v: "v10", title: "Le discours de Maxime", pipAll: ["m018", "f2277", "m070", "m130", "f2279", "m191", "f2280", "m141", "f2276", "f2281"] },   // rond avec Maxime
   { t: "collage", items: ["m010", "m011", "m018", "m070", "f2285"] },
   { t: "collage", items: ["p066", "p067", "p068", "p070"] },
   { t: "video", v: "v11", title: "Le discours de Gérard et Catherine" },
   { t: "collage", items: ["m104", "m148", "m082", "m218", "f2336", "f2338", "f2342"], big: true },
   { t: "photo", src: "f2339", fit: "contain" },                              // en pleine page
-  { t: "video", v: "v04", title: "En musique" },
+  { t: "video", v: "v04", title: "En musique", pipAll: ["f2295", "f2293", "f2292", "f2294", "f2298", "f2300", "f2307", "f2308", "m035"] },   // les sœurs de Benjamin, dans un rond qui défile
   { t: "text", quote: () => QUOTE_MUSIQUE, sync: SYNC_MUSIQUE },   // paroles qui défilent en face de « En musique » (réglages en haut du fichier)
   { t: "collage", items: ["m102", "m117", "m067", "m022"], caps: ["en chœur", "", "", ""] },
   { t: "collage", items: ["f2288", "f2296", "f2297", "f2304", "f2299"] },
@@ -918,7 +923,6 @@ sec("fete", [
 ]);
 sec("danse", [
   { t: "opener" },
-  { t: "video", v: "v03", title: "Le rythme dans la peau", sub: "Alexandrie Alexandra" },
   // pas de musique dans ce chapitre : on entend le son des vidéos ; une vidéo par double page, en face d'une page de photos
   { t: "video", v: "v23", title: "", full: true },
   { t: "collage", items: ["p074", "w015", "w016"], big: true },
@@ -932,6 +936,7 @@ sec("danse", [
   { t: "collage", items: ["p073", "f2413"], big: true },
   { t: "video", v: "v27", title: "", full: true },
   { t: "collage", items: ["f2416", "f2420"], big: true },
+  { t: "video", v: "v03", title: "Le rythme dans la peau", sub: "Alexandrie Alexandra" },
   { t: "video", v: "v17", title: "Sous les étoiles" },
   { t: "collage", items: ["w019"] },
 ]);
@@ -999,7 +1004,7 @@ const SLIDES = {
   v08: ["m341", "m317", "m343", "p041", "m078", "m238", "p043"],                                   // le discours du marié
   v07: ["m165", "m038", "m120", "m004", "f2263"],                                                           // Marie-Claude
   v09: ["m201", "m287", "m200", "m210", "m325", "m303", "m227", "m204", "m219", "m284"],          // Jean
-  v11: ["m023", "m066", "m105", "m090", "m166", "f2329"],
+  v11: ["m023", "f2327", "m066", "f2328", "m177", "f2332", "m090", "f2333", "f2321", "f2334", "m105", "f2324", "f2347", "m166", "f2357", "f2325"],   // Gérard et Catherine
   v13: ["f2233", "f2232", "f2239", "f2245", "f2247", "f2244"],                                             // un mot sur le tilleul (Gérard, feuille verte)                                                   // Gérard et Catherine
 };
 (function addSlides() {
@@ -1112,7 +1117,7 @@ const R = {
   },
   video: p => p.full
     ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} ${p.loop ? "loop data-loop" : ""} ${p.sound ? "data-snd" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap">${p.title ? `<h3 class="rv" style="--d:.7s">${p.title}</h3>` : ""}${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
-    : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${p.slides ? `<div class="pip" aria-hidden="true">${p.slides.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}${p.subs ? `<div class="subs" aria-hidden="true"></div>` : ""}`,
+    : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${(p.slides || p.pipAll) ? `<div class="pip${p.pipAll ? " all" : ""}" aria-hidden="true">${(p.pipList || p.slides || p.pipAll).map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}${p.subs ? `<div class="subs" aria-hidden="true"></div>` : ""}`,
   pano: p => `<div class="pano ${p.side}" data-bg="${phHD(p.src)}"></div><div class="pano-m"><div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div><img data-src="${ph(p.src)}" alt=""></div><div class="veil"></div>${p.cap ? `<div class="cap"><h3 class="rv" style="--d:.8s">${p.cap}</h3></div>` : ""}${p.mcap ? `<div class="cap mcap"><h3 class="rv" style="--d:.8s">${p.mcap}</h3></div>` : ""}${p.ccap ? `<div class="cap ccap"><span class="cc"><h3 class="rv" style="--d:.8s">${p.ccap}</h3></span></div>` : ""}`,
   text: p => p.sync ? `${ORN}<div class="kara" data-sync="${p.sync.video}" data-start="${p.sync.start}" data-end="${p.sync.end || ""}" data-lead="${p.sync.lead || 0}" data-lines="${p.sync.lines ? JSON.stringify(p.sync.lines) : ""}"><div class="kwait on">♪</div>${karaPairs(p.quote()).map(pr => `<div class="kl" data-first="${pr.first}" data-w="${pr.lines.join(" ").length + (pr.gap ? 30 : 0)}">${pr.lines.join("<br>")}</div>`).join("")}</div>${ORN}` : `${p.img ? `<figure class="pol lan txtpol"><span class="tape"></span><div class="m"><img data-src="${ph(p.img)}" alt=""></div></figure>` : ""}${ORN}<blockquote class="lyric rv" data-maxh="${p.img ? 330 : 560}" style="--d:.6s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote>`,
   words: p => p.poem ? `${ORN}<div class="w-poem rv" style="--d:.5s">${p.poem.map(l => l ? `<span>${l}</span>` : "<i></i>").join("")}</div><div class="w-sign rv" style="--d:1.4s">${p.sign || ""}</div>${ORN}` : `${ORN}<div class="w-top rv" style="--d:.3s">${p.top || ""}</div><div class="w-big rv" style="--d:.6s">${p.big}</div><div class="w-sub rv" style="--d:1s">${p.sub || ""}</div>${ORN}`,
@@ -1574,7 +1579,7 @@ setInterval(() => {
   visible().forEach(i => {
     const el = pageEls[i]; if (!el) return;
     el.querySelectorAll(".sl-frame, .pip").forEach(box => {
-      if (box.classList.contains("pip") && !single) return;
+      if (box.classList.contains("pip") && !single && !box.classList.contains("all")) return;
       const imgs = [...box.querySelectorAll("img")]; if (imgs.length < 2) return;
       const k = imgs.findIndex(im => im.classList.contains("on")), n = (k + 1) % imgs.length;
       imgs[k].classList.remove("on"); imgs[n].classList.add("on");
