@@ -847,7 +847,14 @@ sec("fin", [
   { t: "photo", src: "p077", cap: "Et l’histoire continue…" },
   { t: "collage", items: ["f2466", "f2472", "f2481", "f2487"] },
   { t: "collage", items: ["f2489", "f2491", "f2492", "f2494"] },
-  { t: "collage", items: ["x_lumiere", "w020", "w023", "f2421", "f2361", "f2363"] },   // la lumière et les cadeaux
+  // les cadeaux : une photo par page
+  { t: "photo", src: "f2361", fit: "contain", cap: "Les cadeaux" },
+  { t: "photo", src: "f2363", fit: "contain" },
+  { t: "photo", src: "w022", fit: "contain", cap: "Le cadre" },
+  { t: "photo", src: "x_lumiere", fit: "contain", cap: "La lumière" },
+  { t: "photo", src: "w023", fit: "contain" },
+  { t: "photo", src: "f2421", fit: "contain" },
+  { t: "photo", src: "w020", fit: "contain", cap: "La plantation de l’arbre" },
   { t: "end", src: "w021" },
   { t: "back" },
 ]);
@@ -1339,6 +1346,7 @@ function updateMusic() {
   let want = (!started || muted || musicOff || feature || paused) ? null : currentTrack();
   if (typeof moOpen !== "undefined" && moOpen) want = (muted || moVidSound) ? null : "snowman";   // musique douce pendant le making of (coupée si on écoute la vidéo)
   if (want === "silence") want = null;
+  if (started && Math.max(...visible()) >= P.length - 1) want = null;   // livre refermé : la musique s'arrête
   // en changeant de chanson, l'ancienne pourra être réentendue depuis le début si on revient en arrière
   const pt = started ? currentTrack() : null;
   if (pt !== lastPageTrack) { if (lastPageTrack && audios[lastPageTrack]) { audios[lastPageTrack]._fin = false; } lastPageTrack = pt; }
