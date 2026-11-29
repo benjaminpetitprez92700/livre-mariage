@@ -269,6 +269,7 @@ body.mobile .t-pano .mcap{display:block}
 .t-text:has(.kara){justify-content:center;gap:26px}
 .kara{position:relative;width:100%;height:420px}
 .t-text .kara-sl{width:400px;height:300px;flex:none;margin-bottom:-6px}
+.t-text .kdots{margin-top:12px;flex:none}
 .t-text:has(.kara-sl){gap:6px;justify-content:flex-start;padding-top:46px}
 .kara.small{height:250px}
 .kara.small .kl{font-size:30px}
@@ -375,6 +376,16 @@ body.mobile .subs{font-size:30px;line-height:1.22;min-height:0}
 .t-video .cap h3{font:400 70px/1.05 var(--script);text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .t-video .cap p{font:italic 21px var(--serif);opacity:.9;margin-top:6px}
 .t-video:has(.vframe.full) .folio{color:rgba(255,255,255,.7)}
+/* vidéo en plein écran au format paysage (Tous en chœur) */
+.vframe.full.land{top:50%;bottom:auto;left:0;right:0;width:100%;height:auto;aspect-ratio:16/9;margin:0;transform:translateY(-50%)}
+/* centrée sur la double page (vidéo « Sous les étoiles », dernière photo) : moitié à gauche, moitié à droite */
+.vframe.full.span{left:100%}
+.t-vspan,.t-span{padding:0;background:#0d0d0d;overflow:hidden}
+.t-vspan .vframe.full.span{left:0;cursor:default}
+.t-vspan .folio,.t-span .folio{color:rgba(255,255,255,.7)}
+.spanm{position:absolute;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);box-shadow:0 0 50px rgba(0,0,0,.6)}
+.spanm.L{left:100%}.spanm.R{left:0}
+body.mobile .vframe.full.span,body.mobile .spanm.L{left:50%}
 .vframe.land{height:auto;width:470px;aspect-ratio:16/9;margin-top:70px}
 .vframe video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .vframe::before,.vframe::after{content:"";position:absolute;width:40px;height:40px;z-index:3;border:2px solid var(--gold);pointer-events:none}
@@ -753,7 +764,7 @@ const MUSIC = {
 };
 
 const CH = {
-  intro:  { name: "Prologue",                 music: "notbecause" },
+  intro:  { name: "Prologue",                 music: "silence" },   // Renaud ne démarre qu'avec le disque des préparatifs (page 7)
   prep:   { name: "Les préparatifs",          num: "I",   music: "notbecause",    label: "p025", desc: "les photos en famille et entre amis" },
   mairie: { name: "La mairie",                num: "II",  music: "nousdeux", label: "p044", desc: "l’arrivée, le « oui », les alliances" },
   fete:   { name: "À table",       num: "III", music: "silence",  label: "p065", desc: "les discours, les chants, le gâteau" },
@@ -831,7 +842,7 @@ sec("mairie", [
   { t: "collage", items: ["w009", "w014"], big: true },
   { t: "photo", src: "w013", cap: "Juste avant le grand moment", small: true, pos: "50% 60%" },
   { t: "video", v: "v02", title: "L’arrivée", sub: "à la mairie", full: true, mute: true, music: "intro" },   // …jusqu'à la fin de l'arrivée ; vidéo muette, la musique continue
-  { t: "collage", items: ["m260", "m194", "m209", "m213"], caps: ["les voilà !", "", "", ""], big: true },   // big : pas de regroupement automatique (pages équilibrées)
+  { t: "collage", items: ["m260", "m194", "m209", "f2020"], caps: ["les voilà !", "", "", ""], big: true },   // big : pas de regroupement automatique (pages équilibrées)
   { t: "collage", items: ["f2019", "f2025", "f2040", "f2046", "f2022"], big: true },
   { t: "collage", items: ["p039", "p040"], big: true },
   { t: "collage", items: ["p044", "p042"], big: true },
@@ -873,13 +884,14 @@ sec("mairie", [
   { t: "collage", items: ["m228", "m031", "m099", "m108"] },
   { t: "collage", items: ["m146", "m184", "m110"] },
   { t: "collage", items: ["m247", "m281", "m302", "m270", "m298", "m244", "m075"], big: true },   // Pauline et Axelle, toutes sur une seule page
-  { t: "collage", items: ["m170", "m291", "m253", "m295", "m288"] },
+  { t: "collage", items: ["m170", "m291", "m253"], big: true },
+  { t: "collage", items: ["m295", "m288"], big: true },               // (une page de plus : le titre « À table » tombe à gauche, en face des tables)
   { t: "collage", items: ["m175", "m300", "m301", "m304"] },
   { t: "collage", items: ["m009", "m172", "m180", "m051"], big: true },
 ]);
 sec("fete", [
   // pas de disque ni de musique pour ce chapitre : page de titre seule
-  { t: "opener" },
+  { t: "opener", nodisc: true },
   { t: "collage", items: ["p055", "p056"], big: true },
   { t: "collage", items: ["p057", "p058"], big: true },
   { t: "collage", items: ["m232", "m258", "m052", "m115"], caps: ["les petits bonheurs", "", "", ""] },
@@ -888,8 +900,7 @@ sec("fete", [
   { t: "collage", items: ["f2181", "f2169"], caps: ["la grande tablée", ""], big: true },   // les tables entières
   { t: "collage", items: ["f2177", "f2180", "f2193", "f2194"] },
   { t: "collage", items: ["m143", "m016", "m076", "m130", "m297", "m092"], caps: ["santé !", "", "", ""] },
-  { t: "collage", items: ["f2204", "f2211", "f2212", "f2213"] },
-  { t: "collage", items: ["f2219", "f2221", "f2226", "f2227"] },
+  { t: "collage", items: ["f2204", "f2211", "f2212", "f2213", "f2219", "f2221", "f2226", "f2227"], big: true },   // 8 photos sur une page (garde les vidéos en face de leurs pages)
   { t: "collage", items: ["p059", "p060", "p061"], big: true },   // sur la double page avec la suivante
   { t: "collage", items: ["m127", "m205", "m214", "m086", "m047"], caps: ["", "", "", "eux deux"], big: true },
   { t: "video", v: "v07", title: "Les mots de Marie-Claude" },
@@ -910,8 +921,7 @@ sec("fete", [
   { t: "collage", items: ["f2288", "f2296", "f2297", "f2304", "f2299"] },
   { t: "collage", items: ["f2310", "f2319", "f2302", "f2369", "f2309", "f2311"] },
   { t: "video", v: "v06", title: "Le chant de la famille Petitprez" },
-  { t: "video", v: "v18", title: "Tous en chœur", land: true },
-  { t: "collage", items: ["p071"], big: true },   // (plus de paroles pour « Tous en chœur ») ; la vidéo du cadeau est dans le Making of
+  { t: "video", v: "v18", title: "Tous en chœur", land: true, full: true },   // en plein écran, titre centré
   { t: "collage", items: ["p072"], big: true },
   { t: "collage", items: ["f2380", "f2404"] },
   { t: "collage", items: ["m181", "m039", "m040", "m093"] },
@@ -919,7 +929,8 @@ sec("fete", [
   { t: "collage", items: ["m159", "m152", "m158", "m224"], caps: ["main dans la main", "", "", ""] },
   { t: "collage", items: ["m019", "m029", "m316"] },
   { t: "collage", items: ["m235", "m150", "m177", "m058"] },
-  { t: "collage", items: ["m044", "m121", "m109", "m116"], caps: ["le gâteau", "", "", ""] },
+  { t: "collage", items: ["m044", "m121"], caps: ["le gâteau", ""], big: true },
+  { t: "collage", items: ["m109", "m116"], big: true },
   { t: "collage", items: ["p075", "f2442"] },
   { t: "collage", items: ["m225", "m064", "m068", "m026"] },
   { t: "collage", items: ["p069", "w001"] },
@@ -940,8 +951,8 @@ sec("danse", [
   { t: "video", v: "v27", title: "", full: true },
   { t: "collage", items: ["f2416", "f2420"], big: true },
   { t: "video", v: "v03", title: "Le rythme dans la peau", sub: "Alexandrie Alexandra" },
-  { t: "video", v: "v17", title: "Sous les étoiles" },
-  { t: "collage", items: ["w019"] },
+  { t: "video", v: "v17", title: "Sous les étoiles", full: true, span: true },   // centrée sur la double page
+  { t: "vspan", v: "v17" },
 ]);
 sec("balade", [
   // chapitre V — le lendemain, la balade dans les bois (Bourvil, La tendresse)
@@ -964,7 +975,8 @@ sec("balade", [
 ]);
 sec("fin", [
   // chapitre VI — Encore merci : La tendresse continue (pas de nouveau disque), puis les cadeaux
-  { t: "opener", nodisc: true },
+  { t: "pano", src: "p077", side: "L", mcap: "Encore merci", ccap: "Encore" },   // « Encore merci » en grand, sur la double page
+  { t: "pano", src: "p077", side: "R", ccap: "merci" },
   // les cadeaux : une photo par page
   { t: "photo", src: "w022", fit: "contain" },
   { t: "photo", src: "x_lumiere", fit: "contain" },
@@ -972,8 +984,8 @@ sec("fin", [
   { t: "photo", src: "f2273", fit: "contain" },
   { t: "photo", src: "f2364", fit: "contain" },
   { t: "photo", src: "w023", fit: "contain" },
-  { t: "photo", src: "w020", fit: "contain" },
-  { t: "end" },
+  { t: "span", src: "w020", side: "L" },   // pour terminer : en grand, centrée sur la double page
+  { t: "span", src: "w020", side: "R" },
   { t: "back" },
 ]);
 
@@ -1007,8 +1019,8 @@ const SLIDES = {
   v08: ["m341", "m317", "m343", "p041", "m078", "m238", "p043"],                                   // le discours du marié
   v07: ["m165", "m038", "m120", "m004", "f2263"],                                                           // Marie-Claude
   v09: ["m201", "m287", "m200", "m210", "m325", "m303", "m227", "m204", "m219", "m284"],          // Jean
-  v10: ["m018", "f2277", "m070", "m130", "f2279", "m191", "f2280", "m141", "f2276", "f2281"],   // Maxime
-  v11: ["m023", "f2327", "m066", "f2328", "m177", "f2332", "m090", "f2333", "f2321", "f2334", "m105", "f2324", "f2347", "m166", "f2357", "f2325"],   // Gérard et Catherine
+  v10: ["m018", "f2277", "m070", "m130", "f2279", "f2283", "f2280", "f2287", "m141", "f2276", "f2281"],   // Maxime
+  v11: ["m023", "f2327", "m066", "f2328", "m177", "f2332", "f2351", "f2333", "f2321", "f2334", "m105", "f2330", "f2324", "f2347", "f2357", "f2325"],   // Gérard et Catherine
   v13: ["f2233", "f2232", "f2239", "f2245", "f2247", "f2244"],                                             // un mot sur le tilleul (Gérard, feuille verte)                                                   // Gérard et Catherine
 };
 (function addSlides() {
@@ -1040,7 +1052,7 @@ function karaPairs(text) {
 // Renaud jusqu'à la fin des préparatifs ; « 10 ans de nous » de l'ouverture de « La mairie » jusqu'à la vidéo de l'arrivée
 const CLARA_END = P.findIndex(p => p.t === "opener" && p.ch === "mairie") - 1;
 (function () { const v = P.findIndex(p => p.v === "v02"); for (let i = CLARA_END + 1; i <= v; i++) if (!P[i].music) P[i].music = "intro"; })();
-for (let i = 0; i <= CLARA_END; i++) if (!P[i].music) P[i].music = "notbecause";
+for (let i = P.findIndex(p => p.ch === "prep"); i <= CLARA_END; i++) if (!P[i].music) P[i].music = "notbecause";   // Renaud : à partir du disque (page 7), pas avant
 // Bourvil – La tendresse : chapitre V « Balade dans les bois » (musique du chapitre)
 // Sia – Snowman (clé « bonheur ») : de la page qui suit la sortie des mariés (vidéo v14) jusqu'au coucher de soleil
 (function () {
@@ -1120,17 +1132,21 @@ const R = {
     }).join("");
   },
   video: p => p.full
-    ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} ${p.loop ? "loop data-loop" : ""} ${p.sound ? "data-snd" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap">${p.title ? `<h3 class="rv" style="--d:.7s">${p.title}</h3>` : ""}${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
+    ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full${p.land ? " land" : ""}${p.span ? " span" : ""}"><video class="feat" ${p.mute ? "data-mute muted" : ""} ${p.loop ? "loop data-loop" : ""} ${p.sound ? "data-snd" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap">${p.title ? `<h3 class="rv" style="--d:.7s">${p.title}</h3>` : ""}${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
     : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${(p.slides || p.pipAll || p.pipList) ? `<div class="pip${p.pipAll ? " all" : ""}" aria-hidden="true">${(p.pipList || p.slides || p.pipAll).map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}${p.subs ? `<div class="subs" aria-hidden="true"></div>` : ""}`,
+  // moitié droite d'une vidéo centrée sur la double page : copie muette, calée sur la vidéo de gauche
+  vspan: p => `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full span"><video class="slave" muted data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video></div>`,
+  // photo centrée sur la double page (fond flou de chaque côté)
+  span: p => `<div class="vfull-bg" data-bg="media/photos/${p.src}_flou.jpg"></div><img class="spanm ${p.side}" data-src="${phHD(p.src)}" alt="">`,
   pano: p => `<div class="pano ${p.side}" data-bg="${phHD(p.src)}"></div><div class="pano-m"><div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div><img data-src="${ph(p.src)}" alt=""></div><div class="veil"></div>${p.cap ? `<div class="cap"><h3 class="rv" style="--d:.8s">${p.cap}</h3></div>` : ""}${p.mcap ? `<div class="cap mcap"><h3 class="rv" style="--d:.8s">${p.mcap}</h3></div>` : ""}${p.ccap ? `<div class="cap ccap"><span class="cc"><h3 class="rv" style="--d:.8s">${p.ccap}</h3></span></div>` : ""}`,
-  text: p => p.sync ? `${p.photos ? `<div class="sl-frame kara-sl">${p.photos.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ORN}<div class="kara${p.photos ? " small" : ""}" data-sync="${p.sync.video}" data-start="${p.sync.start}" data-end="${p.sync.end || ""}" data-lead="${p.sync.lead || 0}" data-lines="${p.sync.lines ? JSON.stringify(p.sync.lines) : ""}"><div class="kwait on">♪</div>${karaPairs(p.quote()).map(pr => `<div class="kl" data-first="${pr.first}" data-w="${pr.lines.join(" ").length + (pr.gap ? 30 : 0)}">${pr.lines.join("<br>")}</div>`).join("")}</div>${ORN}` : `${p.img ? `<figure class="pol lan txtpol"><span class="tape"></span><div class="m"><img data-src="${ph(p.img)}" alt=""></div></figure>` : ""}${ORN}<blockquote class="lyric rv" data-maxh="${p.img ? 330 : 560}" style="--d:.6s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote>`,
+  text: p => p.sync ? `${p.photos ? `<div class="sl-frame kara-sl">${p.photos.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div><div class="sl-dots kdots">${p.photos.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>` : ORN}<div class="kara${p.photos ? " small" : ""}" data-sync="${p.sync.video}" data-start="${p.sync.start}" data-end="${p.sync.end || ""}" data-lead="${p.sync.lead || 0}" data-lines="${p.sync.lines ? JSON.stringify(p.sync.lines) : ""}"><div class="kwait on">♪</div>${karaPairs(p.quote()).map(pr => `<div class="kl" data-first="${pr.first}" data-w="${pr.lines.join(" ").length + (pr.gap ? 30 : 0)}">${pr.lines.join("<br>")}</div>`).join("")}</div>${ORN}` : `${p.img ? `<figure class="pol lan txtpol"><span class="tape"></span><div class="m"><img data-src="${ph(p.img)}" alt=""></div></figure>` : ""}${ORN}<blockquote class="lyric rv" data-maxh="${p.img ? 330 : 560}" style="--d:.6s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote>`,
   words: p => p.poem ? `${ORN}<div class="w-poem rv" style="--d:.5s">${p.poem.map(l => l ? `<span>${l}</span>` : "<i></i>").join("")}</div><div class="w-sign rv" style="--d:1.4s">${p.sign || ""}</div>${ORN}` : `${ORN}<div class="w-top rv" style="--d:.3s">${p.top || ""}</div><div class="w-big rv" style="--d:.6s">${p.big}</div><div class="w-sub rv" style="--d:1s">${p.sub || ""}</div>${ORN}`,
   framed: p => `<div class="fr-wrap rv${p.zoom ? " zoom" : ""}${p.box ? " box" : ""}" style="--d:.4s"><img data-src="${ph(p.src)}" alt=""></div>`,
   slides: p => `<div class="kicker rv" style="--d:.2s">${CH[p.ch].name}</div><p class="sl-s rv" style="--d:.5s">${p.title}</p><div class="sl-frame rv" style="--d:.7s">${p.ids.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div><div class="sl-dots">${p.ids.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>`,
   opener: p => { const c = CH[p.ch], m = MUSIC[p.music || c.music];
     if (!m || p.nodisc) return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2>${ORN}<p class="rv" style="--d:.9s;font:italic 24px/1.4 var(--serif);color:var(--ink);opacity:.8;text-align:center;margin-top:18px">${c.desc || ""}</p>`;
     if (p.quote) return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2>${ORN}<blockquote class="lyric rv" style="--d:.9s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote><div class="song rv" style="--d:1.4s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div>`;
-    return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2><div class="vinyl rv" style="--d:.7s" title="Musique : lecture / pause"><div class="disc"><div class="lbl lbl-logo">${WREATH}<div class="aqua"><img src="${ph("w012")}" alt=""></div></div></div><div class="arm"></div></div><div class="song rv" style="--d:1s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div><div class="hint rv" style="--d:1.3s">touchez le disque pour la musique</div>`; },
+    return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2><div class="vinyl rv" style="--d:.7s" title="Musique : lecture / pause"><div class="disc"><div class="lbl lbl-logo">${WREATH_LIGHT}<div class="aqua"><img src="${ph("w012")}" alt=""></div></div></div><div class="arm"></div></div><div class="song rv" style="--d:1s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div><div class="hint rv" style="--d:1.3s">touchez le disque pour la musique</div>`; },
   end: p => `<div class="kicker rv" style="--d:.2s">${COUPLE.date}</div><h2 class="rv" style="--d:.4s">Merci</h2>${ORN}<p class="rv" style="--d:.8s">À tous ceux qui ont chanté, dansé, parlé, pleuré et ri avec nous ce jour-là. Ce livre est le vôtre aussi.</p>${p.src ? `<figure class="pol por rv" style="--d:1.1s"><span class="tape"></span><div class="m"><img data-src="${ph(p.src)}" alt=""></div><figcaption>à suivre…</figcaption></figure>` : ""}`,
 };
 
@@ -1202,7 +1218,7 @@ function flipTo(n, fast) {
 }
 
 // téléphone : pages sautées (le diaporama est déjà sur la vidéo ; la 2e moitié du panoramique est déjà montrée en entier)
-const mskip = i => P[i] && (P[i].t === "slides" || (P[i].t === "pano" && P[i].side === "R") || (P[i].t === "text" && P[i].sync));
+const mskip = i => P[i] && (P[i].t === "slides" || P[i].t === "vspan" || ((P[i].t === "pano" || P[i].t === "span") && P[i].side === "R") || (P[i].t === "text" && P[i].sync));
 function next() {
   if (single) {
     if (fp >= 2 * N - 1) return;
@@ -1345,7 +1361,7 @@ function after() { layout(); refresh(); }
 
 /* ---------- lecture automatique ---------- */
 // temps passé sur chaque type de page (ms) ; les vidéos, elles, sont lues jusqu'au bout
-const DWELL = { framed: 10000, words: 8000, text: 9000, pano: 6000, slides: 7000, cover: 1500, endpaper: 11000, title: 7000, toc: 6000, thanks: 9000, photo: 8000, collage: 11000, opener: 9000, end: 11000, back: 3000, video: 6000 };   // pages 1-2 : réglage à part (dwell)
+const DWELL = { framed: 10000, words: 8000, text: 9000, pano: 6000, slides: 7000, cover: 1500, endpaper: 11000, title: 7000, toc: 6000, thanks: 9000, photo: 8000, collage: 11000, opener: 9000, end: 11000, span: 12000, vspan: 6000, back: 3000, video: 6000 };   // pages 1-2 : réglage à part (dwell)
 let auto = false, autoT = null;
 const aprog = $("#aprog");
 function progress(ms) {
@@ -1484,7 +1500,7 @@ function updateMusic() {
   let want = (!started || muted || musicOff || feature || paused) ? null : currentTrack();
   if (typeof moOpen !== "undefined" && moOpen) want = (muted || moVidSound) ? null : "mo";   // musique douce pendant le making of (coupée si on écoute la vidéo)
   if (want === "silence") want = null;
-  if (started && Math.max(...visible()) >= P.length - 1) want = null;   // livre refermé : la musique s'arrête
+  if (started && !moOpen && Math.max(...visible()) >= P.length - 1) want = null;   // livre refermé (sauf making of : Céline Dion) : la musique s'arrête
   // en changeant de chanson, l'ancienne pourra être réentendue depuis le début si on revient en arrière
   const pt = started ? currentTrack() : null;
   if (pt !== lastPageTrack) { if (lastPageTrack && audios[lastPageTrack]) { audios[lastPageTrack]._fin = false; } lastPageTrack = pt; }
@@ -1587,6 +1603,16 @@ function closeLB() {
 lb.addEventListener("click", e => { e.stopPropagation(); closeLB(); });
 lb.addEventListener("pointerdown", e => e.stopPropagation());
 
+/* ---------- vidéo centrée sur la double page : la moitié droite (muette) suit la moitié gauche ---------- */
+setInterval(() => {
+  document.querySelectorAll("video.slave").forEach(s => {
+    const pi = +s.closest(".page").dataset.p, m = pageEls[pi - 1] && pageEls[pi - 1].querySelector("video.feat");
+    if (!m || !visible().includes(pi) || m.paused || !s.src) { if (!s.paused) s.pause(); if (m && s.src && s.readyState && Math.abs(s.currentTime - m.currentTime) > .1) s.currentTime = m.currentTime; return; }
+    s.muted = true;
+    if (Math.abs(s.currentTime - m.currentTime) > .15) s.currentTime = m.currentTime;
+    if (s.paused) s.play().catch(() => {});
+  });
+}, 200);
 /* ---------- diaporamas : une photo toutes les 5 secondes sur les pages visibles ---------- */
 setInterval(() => {
   if (!started || paused) return;
