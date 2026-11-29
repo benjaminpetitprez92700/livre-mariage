@@ -1377,7 +1377,7 @@ function schedule() {
   const pos = single ? fp : cur;
   if (autoIntro) { planIntro(); if (pos >= introFirstStep && pos <= introLastStep) ms = Math.round(ms * introFactor); }
   progress(ms);
-  autoT = setTimeout(() => { if (atEnd) setAuto(false); else next(); }, ms);
+  autoT = setTimeout(() => { if (atEnd) { setAuto(false); setTimeout(makingTour, 1500); } else next(); }, ms);   // fin du livre : on enchaîne sur le making of
 }
 function onFeatureEnded(v) {
   v._done = true;
@@ -1677,6 +1677,23 @@ function openMaking() {
   moOpen = true; $("#mo").classList.add("on"); $("#mo").scrollTop = 0;
   const fv = $("#mo .mo-vid video"); if (fv) { fv.muted = true; moVidSound = false; $("#mo .mo-vid").classList.remove("sound"); fv.play().catch(() => {}); }
   updateMusic();
+}
+/* lecture auto : à la fin du livre, le making of s'ouvre et la page descend doucement jusqu'en bas */
+let moTourOn = false;
+function makingTour() {
+  openMaking();
+  const box = $("#mo"); moTourOn = true;
+  const stop = () => { moTourOn = false; ["wheel", "touchstart", "pointerdown", "keydown"].forEach(ev => removeEventListener(ev, stop, true)); };
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(ev => addEventListener(ev, stop, true));   // la main reprend dès qu'on touche
+  let last = performance.now(), pos = 0;
+  setTimeout(function step() {
+    if (!moTourOn || !moOpen) return stop();
+    const now = performance.now(), dt = Math.min(100, now - last); last = now;
+    pos += dt * .035;                                          // ≈ 35 pixels par seconde
+    box.scrollTop = pos;
+    if (box.scrollTop + box.clientHeight >= box.scrollHeight - 2) return stop();   // arrivé en bas
+    setTimeout(step, 30);
+  }, 2500);
 }
 function closeMaking() { moOpen = false; moVidSound = false; const fv = $("#mo .mo-vid video"); if (fv) { fv.pause(); fv.muted = true; } $("#mo").classList.remove("on"); updateMusic(); }
 $("#mo").addEventListener("click", e => {
