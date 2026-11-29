@@ -622,10 +622,94 @@ const SYNC_35 = { video: "v05", start: 92, end: 288, lead: 0.3,
 
 // ✎ PAROLES QUI DÉFILENT EN FACE DE LA VIDÉO « EN MUSIQUE » (v04) — colle le texte entre les deux accents graves ` … `
 //   (une ligne vide entre deux strophes ; pas d'accent grave ` dans le texte). start = seconde où le chant commence dans la vidéo.
-const QUOTE_MUSIQUE = `Colle ici les paroles de la chanson,
-une ligne par ligne du texte,
-avec une ligne vide entre les strophes.`;
-const SYNC_MUSIQUE = { video: "v04", start: 0, end: null, lead: 1.2 };
+const QUOTE_MUSIQUE = `Acte I, scène I, unité de temps, unité de lieu
+La pièce durera toute ta vie, l’histoire se déroule sous tes yeux
+Le rideau vient de s’ouvrir, toi tu soulèves tes paupières
+Tes parents et tes sœurs sont là, ta pièce débute et ils sont fiers
+
+Tu regardes autour de toi les projecteurs, les premiers rôles
+La petite dernière qui arrive, et puis les autres, les figurants
+On la voit démarrer en coulisses, cette même histoire
+Les jeux de l’enfance, les forêts, les grands soirs
+On partage le même théâtre, la même scène, le même décor
+On te voit grandir, faire tes armes et ajuster les accords
+La guitare et la batterie prennent une place particulière
+Très vite, la musique devient une passion à part entière
+Tu grandis, tu évolues, tu fais tes expériences
+Accompagné par tes bagages, tes souvenirs d’enfance
+Ton histoire défile, vient le temps des études
+Tu quittes tes premiers décors, tu changes tes habitudes
+
+Au théâtre on joue ta vie, j’ai vu ton nom sur l’affiche
+Le scénar est en friche, modifie-le, on s’en fiche
+Pour jouer les plus belles scènes et ne rien regretter
+Un pas après l’autre, tu vas tout déchirer
+Au théâtre on joue ta vie, j’ai vu ton nom sur l’affiche
+L’histoire est riche, elle est belle, il faut que tu la chérisses
+Elle t’offre de l’ivresse, du vertige, de l’émotion
+Et aujourd’hui tu as droit à une standing ovation
+
+Alors de Marquise à Val-de-Reuil, maintenant tu fais les cent pas
+Tu côtoies de nouveaux comédiens, et c’est là qu’intervient Clara
+Elle donne un nouveau sens à ta pièce avec tact
+Le tempo s’accélère, c’est la puissance du deuxième acte
+Voilà maintenant 25 ans que vous êtes montés sur les planches
+Un quart de siècle côte à côte, le cœur en avalanche
+Vous avez compris, sur la scène c’est l’heure de la création
+Dans toutes les situations, vous savez faire preuve d’adaptation
+Et puis il y a les fous rires, les imprévus, les dérapages
+Les petites choses de la vie qui vous emmènent en voyage
+Au cœur de votre foyer, vous savez cultiver l’essentiel
+Les intrigues se construisent loin du superficiel
+Vous écrivez votre histoire avec envie et conviction
+Vous faites de chaque chapitre la plus belle des expressions
+Après quelques années à deux, l’amour est toujours intact
+Il était temps d’attaquer sereinement le troisième acte
+Du public, on voit vos joies, on voit vos efforts, on voit la sueur
+On voit vos réussites, vos espoirs et vos peurs
+La pièce est belle, elle est grande, les spectateurs vibrent aussi
+C’est une histoire puissante
+
+Au théâtre on joue vos vies, j’ai vu vos noms sur l’affiche
+Le scénar est en friche, modifiez-le, on s’en fiche
+Pour jouer les plus belles scènes et ne rien regretter
+Un pas après l’autre, vous allez tout déchirer
+Au théâtre on joue vos vies, j’ai vu vos noms sur l’affiche
+L’histoire est riche, elle est belle, il n’y a pas de triche
+Elle vous offre de l’ivresse, du vertige, de l’émotion
+Et aujourd’hui vous avez droit à une standing ovation
+
+L’amour a donné naissance à trois nouveaux acteurs
+Alban, Romane, Enguerrand vous remplissent le cœur
+Ils apportent rires, amour et désordre en régie
+Transformant votre quotidien en une pièce pleine d’énergie
+C’est du haut de cette scène la plus belle partition
+Où chaque instant partagé est une vraie déclaration
+Au fil des années, vous avez construit votre belle histoire
+À deux comme à cinq, vous avez trouvé votre trajectoire
+C’est avec fierté qu’on vous place sous les projecteurs
+Pour célébrer votre amour, votre union, votre bonheur
+Ce mariage, un moment fort sur votre beau chemin
+Est la preuve parfaite de 25 ans main dans la main
+Ensemble, vous êtes plus forts pour atteindre vos objectifs
+Vous avez compris l’essentiel, le théâtre est un art collectif
+N’oubliez pas votre franc-parler, vos secrets, votre sincérité
+Et tout ce qui fait le prix de ces dizaines d’années
+Alors tous ensemble, ce soir, levons nos verres
+Pour nous réjouir de votre amour, des plus sincères
+Et avant de retourner danser et célébrer avec entrain
+Chantons ensemble le dernier refrain
+
+Au théâtre on joue vos vies, j’ai vu vos noms sur l’affiche
+Le scénar est en friche, modifiez-le, on s’en fiche
+Pour jouer les plus belles scènes et ne rien regretter
+Un pas après l’autre, vous allez tout déchirer
+Au théâtre on joue vos vies, j’ai vu vos noms sur l’affiche
+L’histoire est riche, elle est belle, il n’y a pas de triche
+Elle vous offre de l’ivresse, du vertige, de l’émotion
+Et aujourd’hui vous avez droit à une standing ovation`;
+const SYNC_MUSIQUE = { video: "v04", start: 33, end: 275, lead: 0.3,   // texte relevé sur la vidéo (reconnaissance vocale) + horaires exacts de chaque ligne
+  lines: [33.8,37.1,40.9,43.7,47.3,50.3,53.0,56.0,58.4,61.6,64.8,67.5,70.7,73.1,76.2,78.6,81.8,84.8,87.7,90.7,93.5,96.4,99.4,102.3,105.9,108.8,111.5,114.1,116.9,119.7,122.9,125.6,128.8,131.4,134.0,136.9,139.9,142.7,146.0,148.8,152.2,155.3,157.5,160.6,163.1,165.9,168.9,171.8,174.5,177.5,180.3,183.3,188.2,192.5,195.2,198.3,201.1,204.1,207.2,210.0,212.8,215.4,218.9,221.2,224.5,227.1,230.3,233.2,236.4,239.0,242.0,244.8,249.3,252.2,255.1,257.9,260.9,264.3,266.6,269.6] };
 
 // ✎ PAROLES QUI DÉFILENT EN FACE DE LA VIDÉO « TOUS EN CHŒUR » (v18) — même principe
 const QUOTE_CHOEUR = `Colle ici les paroles de la chanson,
