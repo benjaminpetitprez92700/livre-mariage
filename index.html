@@ -268,6 +268,10 @@ body.mobile .t-pano .mcap{display:block}
 /* ---------- texte karaoké (page 35) ---------- */
 .t-text:has(.kara){justify-content:center;gap:26px}
 .kara{position:relative;width:100%;height:420px}
+.t-text .kara-sl{width:400px;height:300px;flex:none;margin-bottom:-6px}
+.t-text:has(.kara-sl){gap:6px;justify-content:flex-start;padding-top:46px}
+.kara.small{height:250px}
+.kara.small .kl{font-size:30px}
 .kara .kl,.kara .kwait{position:absolute;left:0;right:0;top:50%;transform:translateY(-38%);opacity:0;transition:opacity 1s ease,transform 1s ease;font:400 36px/1.35 var(--script);color:var(--ink);text-wrap:balance;padding:0 8px}
 .kara .kl.on,.kara .kwait.on{opacity:1;transform:translateY(-50%)}
 .kara .kwait{font:400 64px/1 var(--serif);color:var(--gold)}
@@ -320,7 +324,7 @@ body.mobile .pip img{object-fit:cover;object-position:50% 30%}
 /* médaillon des sœurs (« En musique ») : aussi sur ordinateur, en bas à droite de la vidéo */
 .pip.all{display:block;position:absolute;right:18px;bottom:70px;width:150px;height:150px;border-radius:50%;overflow:hidden;border:4px solid #fffdf8;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:6;background:#1d1a16}
 .pip.all img{object-fit:cover;object-position:50% 30%}
-body.mobile .pip.all{right:14px;top:120px;bottom:auto;width:150px;height:150px}
+body.mobile .pip,body.mobile .pip.all{right:-16px;bottom:-16px;top:auto;left:auto;width:150px;height:150px;pointer-events:none}
 body.mobile .subs{font-size:30px;line-height:1.22;min-height:0}
 /* ---------- making of ---------- */
 .mkbtn{margin-top:4px;padding:8px 22px;border-radius:30px;border:1px dashed rgba(201,163,91,.6);background:rgba(14,22,18,.55);color:var(--gold2);font:500 14px var(--serif);letter-spacing:.12em;cursor:pointer;text-transform:uppercase}
@@ -898,10 +902,10 @@ sec("fete", [
   { t: "collage", items: ["m010", "m011", "m018", "m070", "f2285"] },
   { t: "collage", items: ["p066", "p067", "p068", "p070"] },
   { t: "video", v: "v11", title: "Le discours de Gérard et Catherine" },
-  { t: "collage", items: ["m104", "m148", "m082", "m218", "f2336", "f2338", "f2342"], big: true },
+  { t: "collage", items: ["m104", "m148", "m082", "m218", "f2336", "f2338", "f2341", "f2342"], big: true },
   { t: "photo", src: "f2339", fit: "contain" },                              // en pleine page
-  { t: "video", v: "v04", title: "En musique", pipAll: ["f2295", "f2293", "f2292", "f2294", "f2298", "f2300", "f2307", "f2308", "m035"] },   // les sœurs de Benjamin, dans un rond qui défile
-  { t: "text", quote: () => QUOTE_MUSIQUE, sync: SYNC_MUSIQUE },   // paroles qui défilent en face de « En musique » (réglages en haut du fichier)
+  { t: "video", v: "v04", title: "En musique", pipList: ["f2295", "f2293", "f2292", "f2294", "f2298", "f2300", "f2307", "f2308", "m035"] },   // les sœurs de Benjamin, dans un rond qui défile
+  { t: "text", quote: () => QUOTE_MUSIQUE, sync: SYNC_MUSIQUE, photos: ["f2295", "f2293", "f2292", "f2294", "f2298", "f2300", "f2307", "f2308", "m035"] },   // paroles qui défilent en face de « En musique » (réglages en haut du fichier)
   { t: "collage", items: ["m102", "m117", "m067", "m022"], caps: ["en chœur", "", "", ""] },
   { t: "collage", items: ["f2288", "f2296", "f2297", "f2304", "f2299"] },
   { t: "collage", items: ["f2310", "f2319", "f2302", "f2369", "f2309", "f2311"] },
@@ -1117,9 +1121,9 @@ const R = {
   },
   video: p => p.full
     ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} ${p.loop ? "loop data-loop" : ""} ${p.sound ? "data-snd" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap">${p.title ? `<h3 class="rv" style="--d:.7s">${p.title}</h3>` : ""}${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
-    : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${(p.slides || p.pipAll) ? `<div class="pip${p.pipAll ? " all" : ""}" aria-hidden="true">${(p.pipList || p.slides || p.pipAll).map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}${p.subs ? `<div class="subs" aria-hidden="true"></div>` : ""}`,
+    : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${(p.slides || p.pipAll || p.pipList) ? `<div class="pip${p.pipAll ? " all" : ""}" aria-hidden="true">${(p.pipList || p.slides || p.pipAll).map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}${p.subs ? `<div class="subs" aria-hidden="true"></div>` : ""}`,
   pano: p => `<div class="pano ${p.side}" data-bg="${phHD(p.src)}"></div><div class="pano-m"><div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div><img data-src="${ph(p.src)}" alt=""></div><div class="veil"></div>${p.cap ? `<div class="cap"><h3 class="rv" style="--d:.8s">${p.cap}</h3></div>` : ""}${p.mcap ? `<div class="cap mcap"><h3 class="rv" style="--d:.8s">${p.mcap}</h3></div>` : ""}${p.ccap ? `<div class="cap ccap"><span class="cc"><h3 class="rv" style="--d:.8s">${p.ccap}</h3></span></div>` : ""}`,
-  text: p => p.sync ? `${ORN}<div class="kara" data-sync="${p.sync.video}" data-start="${p.sync.start}" data-end="${p.sync.end || ""}" data-lead="${p.sync.lead || 0}" data-lines="${p.sync.lines ? JSON.stringify(p.sync.lines) : ""}"><div class="kwait on">♪</div>${karaPairs(p.quote()).map(pr => `<div class="kl" data-first="${pr.first}" data-w="${pr.lines.join(" ").length + (pr.gap ? 30 : 0)}">${pr.lines.join("<br>")}</div>`).join("")}</div>${ORN}` : `${p.img ? `<figure class="pol lan txtpol"><span class="tape"></span><div class="m"><img data-src="${ph(p.img)}" alt=""></div></figure>` : ""}${ORN}<blockquote class="lyric rv" data-maxh="${p.img ? 330 : 560}" style="--d:.6s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote>`,
+  text: p => p.sync ? `${p.photos ? `<div class="sl-frame kara-sl">${p.photos.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ORN}<div class="kara${p.photos ? " small" : ""}" data-sync="${p.sync.video}" data-start="${p.sync.start}" data-end="${p.sync.end || ""}" data-lead="${p.sync.lead || 0}" data-lines="${p.sync.lines ? JSON.stringify(p.sync.lines) : ""}"><div class="kwait on">♪</div>${karaPairs(p.quote()).map(pr => `<div class="kl" data-first="${pr.first}" data-w="${pr.lines.join(" ").length + (pr.gap ? 30 : 0)}">${pr.lines.join("<br>")}</div>`).join("")}</div>${ORN}` : `${p.img ? `<figure class="pol lan txtpol"><span class="tape"></span><div class="m"><img data-src="${ph(p.img)}" alt=""></div></figure>` : ""}${ORN}<blockquote class="lyric rv" data-maxh="${p.img ? 330 : 560}" style="--d:.6s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote>`,
   words: p => p.poem ? `${ORN}<div class="w-poem rv" style="--d:.5s">${p.poem.map(l => l ? `<span>${l}</span>` : "<i></i>").join("")}</div><div class="w-sign rv" style="--d:1.4s">${p.sign || ""}</div>${ORN}` : `${ORN}<div class="w-top rv" style="--d:.3s">${p.top || ""}</div><div class="w-big rv" style="--d:.6s">${p.big}</div><div class="w-sub rv" style="--d:1s">${p.sub || ""}</div>${ORN}`,
   framed: p => `<div class="fr-wrap rv${p.zoom ? " zoom" : ""}${p.box ? " box" : ""}" style="--d:.4s"><img data-src="${ph(p.src)}" alt=""></div>`,
   slides: p => `<div class="kicker rv" style="--d:.2s">${CH[p.ch].name}</div><p class="sl-s rv" style="--d:.5s">${p.title}</p><div class="sl-frame rv" style="--d:.7s">${p.ids.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div><div class="sl-dots">${p.ids.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("")}</div>`,
@@ -1266,6 +1270,9 @@ function layout() {
   $(".edge.r").style.opacity = cur < N ? 1 : 0;
 }
 addEventListener("resize", () => { layout(); refresh(); });
+
+/* téléphone : la bulle de photos se place toujours au même endroit, en bas à droite de la vidéo */
+document.querySelectorAll(".page .pip").forEach(pp => { const vf = pp.parentElement.querySelector(".vframe"); if (vf) vf.append(pp); });
 
 /* ---------- chargement paresseux ---------- */
 function hydrate(idx) {
