@@ -1020,9 +1020,9 @@ for (let i = 0; i <= CLARA_END; i++) if (!P[i].music) P[i].music = "notbecause";
   const a = P.findIndex(p => p.v === "v25"), b = P.findIndex(p => p.ch === "fin");
   for (let i = a; i >= 0 && i < b; i++) if (!P[i].music) P[i].music = "tendresse";
 })();
-// Sia – Snowman (clé « bonheur ») : dès la page qui suit l'entrée dans la mairie (vidéo v02) jusqu'au coucher de soleil
+// Sia – Snowman (clé « bonheur ») : de la page qui suit la sortie des mariés (vidéo v14) jusqu'au coucher de soleil
 (function () {
-  const a = P.findIndex(p => p.v === "v02") + 1, b = P.findIndex(p => p.src === "p023");
+  const a = P.findIndex(p => p.v === "v14") + 1, b = P.findIndex(p => p.src === "p023");
   for (let i = a; i >= 0 && i < b; i++) if (!P[i].music) P[i].music = "bonheur";
 })();
 
@@ -1439,6 +1439,8 @@ function aud(k) {
 // pas de musique pendant la mairie : de la page qui suit l'arrivée (v02) jusqu'à la vidéo de la sortie (v14) incluse
 // plus de silence pendant la mairie : « Nous deux contre le reste du monde » dès la page qui suit l'arrivée (elle s'efface pendant les vidéos qui ont du son)
 const SILENCE = [-1, -1];
+// pas de musique pendant la mairie : de la page qui suit l'entrée (v02) jusqu'à la sortie des mariés (v14) incluse
+SILENCE[0] = P.findIndex(p => p.v === "v02") + 1; SILENCE[1] = P.findIndex(p => p.v === "v14");
 var lastPageTrack = null;
 const trackOf = i => (i >= SILENCE[0] && i <= SILENCE[1]) ? "silence" : (P[i].music || CH[P[i].ch].music);
 function currentTrack() { const vis = visible(); return trackOf(Math.max(...vis)); }
