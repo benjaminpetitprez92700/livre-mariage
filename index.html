@@ -234,6 +234,7 @@ body.started #leaves{opacity:.6}
 .pol:hover .zoomb,.t-photo:hover .zoomb{opacity:1;transform:none}
 .t-photo .zoomb{top:20px;right:22px;width:42px;height:42px}
 @media (hover:none){.zoomb{opacity:.75;transform:none}}
+body.mobile .pol .zoomb{top:auto;right:auto;bottom:6px;left:6px;z-index:6}
 @media (hover:hover){
   .page.on .pol:hover{z-index:30;transform:translate(-50%,-50%) translate(var(--hx,0px),var(--hy,0px)) rotate(0deg) scale(var(--hs,1.45));box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 60px rgba(40,25,10,.45)}
   .page.on.t-thanks .pol.big:hover,.page.on.t-end .pol:hover,.page.on.t-endpaper .pol:hover{transform:rotate(0deg) scale(1.12);z-index:30}
@@ -813,16 +814,18 @@ sec("mairie", [
   { t: "pano", src: "f2006", side: "L" },                                   // double page
   { t: "pano", src: "f2006", side: "R" },
   { t: "collage", items: ["f2003", "f2011"], big: true },
-  { t: "collage", items: ["p035", "p036"], big: true },
+  { t: "collage", items: ["p036"], big: true },
+  { t: "pano", src: "p035", side: "L" },                                    // la famille de Benjamin, en double page
+  { t: "pano", src: "p035", side: "R" },
   { t: "collage", items: ["p037", "p038"], big: true },
   { t: "collage", items: ["m072", "m083"], big: true },
   { t: "collage", items: ["w009", "w014"], big: true },
   { t: "photo", src: "w013", cap: "Juste avant le grand moment", small: true, pos: "50% 60%" },
-  { t: "text", quote: () => QUOTE_15, music: "intro" },                     // le texte, en face de la vidéo de l'arrivée
   { t: "video", v: "v02", title: "L’arrivée", sub: "à la mairie", full: true, mute: true, music: "intro" },   // …jusqu'à la fin de l'arrivée ; vidéo muette, la musique continue
   { t: "collage", items: ["m260", "m194", "m209", "m213"], caps: ["les voilà !", "", "", ""], big: true },   // big : pas de regroupement automatique (pages équilibrées)
   { t: "collage", items: ["f2019", "f2025", "f2040", "f2046", "f2022"], big: true },
-  { t: "collage", items: ["p039", "p040", "p044", "p042"], caps: ["", "", "le grand moment", ""] },
+  { t: "collage", items: ["p039", "p040"], big: true },
+  { t: "collage", items: ["p044", "p042"], big: true },
   { t: "collage", items: ["m174", "m261", "m330", "m332"], caps: ["monsieur le maire", "", "", ""] },
   { t: "collage", items: ["f2050", "f2056", "f2066", "f2067", "f2034", "f2049"] },
   { t: "photo", src: "f2099", fit: "contain" },                              // en pleine page
