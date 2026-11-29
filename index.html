@@ -752,7 +752,7 @@ const CH = {
   intro:  { name: "Prologue",                 music: "notbecause" },
   prep:   { name: "Les préparatifs",          num: "I",   music: "notbecause",    label: "p025", desc: "les photos en famille et entre amis" },
   mairie: { name: "La mairie",                num: "II",  music: "nousdeux", label: "p044", desc: "l’arrivée, le « oui », les alliances" },
-  fete:   { name: "Autour de la table",       num: "III", music: "silence",  label: "p065", desc: "les discours, les chants, le gâteau" },
+  fete:   { name: "À table",       num: "III", music: "silence",  label: "p065", desc: "les discours, les chants, le gâteau" },
   danse:  { name: "Et on a dansé jusqu’au bout de la nuit", num: "IV", music: "silence", label: "p073", desc: "Alexandrie, Alexandra et la piste de danse" },
   balade: { name: "Balade dans les bois",     num: "V",   music: "tendresse", label: "f2463", desc: "le lendemain, en forêt" },
   fin:    { name: "Encore merci",             num: "VI",  music: "doutes", label: "w022", desc: "la suite de l’histoire et les cadeaux" },
@@ -869,11 +869,11 @@ sec("mairie", [
   { t: "collage", items: ["m247", "m281", "m302", "m270", "m298", "m244", "m075"], big: true },   // Pauline et Axelle, toutes sur une seule page
   { t: "collage", items: ["m170", "m291", "m253", "m295", "m288"] },
   { t: "collage", items: ["m175", "m300", "m301", "m304"] },
-  { t: "collage", items: ["m009", "m172"], big: true },
-  { t: "collage", items: ["m180", "m051"], big: true },
+  { t: "collage", items: ["m009", "m172", "m180", "m051"], big: true },
 ]);
 sec("fete", [
-  // pas de disque ni de musique pour ce chapitre (le disque est remplacé par une page de photos pour garder l'alignement)
+  // pas de disque ni de musique pour ce chapitre : page de titre seule
+  { t: "opener" },
   { t: "collage", items: ["p055", "p056"], big: true },
   { t: "collage", items: ["p057", "p058"], big: true },
   { t: "collage", items: ["m232", "m258", "m052", "m115"], caps: ["les petits bonheurs", "", "", ""] },
