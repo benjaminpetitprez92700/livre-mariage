@@ -923,17 +923,17 @@ sec("danse", [
   { t: "opener" },
   { t: "video", v: "v03", title: "Le rythme dans la peau", sub: "Alexandrie Alexandra" },
   // pas de musique dans ce chapitre : on entend le son des vidéos ; une vidéo par double page, en face d'une page de photos
-  { t: "video", v: "v23", title: "", full: true, sound: true, loop: true, dwell: 16000 },
+  { t: "video", v: "v23", title: "", full: true, sound: true, loop: true, dwell: 22000, keep: true },
   { t: "collage", items: ["p074", "w015", "w016"], big: true },
-  { t: "video", v: "v25", title: "", full: true, sound: true, loop: true, dwell: 16000 },
+  { t: "video", v: "v25", title: "", full: true, sound: true, loop: true, dwell: 40000, keep: true },
   { t: "collage", items: ["w017", "w018"], big: true },
-  { t: "video", v: "v28", title: "", full: true, sound: true, loop: true, dwell: 16000 },
+  { t: "video", v: "v28", title: "", full: true, sound: true, loop: true, dwell: 40000, keep: true },
   { t: "collage", items: ["f2385", "f2388", "f2389", "f2401"], big: true },
-  { t: "video", v: "v24", title: "", full: true, sound: true, loop: true, dwell: 16000 },
+  { t: "video", v: "v24", title: "", full: true, sound: true, loop: true, dwell: 40000, keep: true },
   { t: "collage", items: ["f2422"], big: true },                            // Marion sur la piste
-  { t: "video", v: "v26", title: "", full: true, sound: true, loop: true, dwell: 16000 },
+  { t: "video", v: "v26", title: "", full: true, sound: true, loop: true, dwell: 40000, keep: true },
   { t: "collage", items: ["p073", "f2413"], big: true },
-  { t: "video", v: "v27", title: "", full: true, sound: true, loop: true, dwell: 16000 },
+  { t: "video", v: "v27", title: "", full: true, sound: true, loop: true, dwell: 40000, keep: true },
   { t: "collage", items: ["f2416", "f2420"], big: true },
   { t: "video", v: "v17", title: "Sous les étoiles" },
   { t: "collage", items: ["w019"] },
@@ -1357,7 +1357,8 @@ function schedule() {
   feats.forEach(v => v._done = false);
   if (feats.length && !atEnd) return;               // on attend la fin des vidéos (événement "ended")
   // téléphone : une seule page par écran → chaque page reste moins longtemps (≈ 55 % du temps ordinateur)
-  let ms = Math.round(Math.max(...visible().map(i => P[i].dwell || DWELL[P[i].t] || 7000)) * (single ? .55 : 1));
+  const keep = visible().some(i => P[i].keep);   // vidéos de danse : même durée sur téléphone
+  let ms = Math.round(Math.max(...visible().map(i => P[i].dwell || DWELL[P[i].t] || 7000)) * (single && !keep ? .55 : 1));
   const pos = single ? fp : cur;
   if (autoIntro) { planIntro(); if (pos >= introFirstStep && pos <= introLastStep) ms = Math.round(ms * introFactor); }
   progress(ms);
