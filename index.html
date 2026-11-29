@@ -764,11 +764,11 @@ sec("intro", [
 sec("prep", [
   // chapitre I — chez Clara : la maison et le jardin (musique : Renaud, It Is Not Because You Are)
   { t: "opener" },
+  { t: "photo", src: "p023", cap: "Le soleil se lève", sub: "sur cette belle journée" },
   { t: "collage", items: ["f1820", "f1852", "f1855", "f1829", "f1817"] },
   { t: "collage", items: ["f1831", "f1861", "f1862", "f1857"] },
   { t: "photo", src: "f1868", fit: "contain" },
-  { t: "collage", items: ["f1869", "f1870", "f1871"] },
-  { t: "collage", items: ["f1859", "f1878", "f1886"] },
+  { t: "collage", items: ["f1869", "f1870", "f1871", "f1859", "f1878", "f1886"] },
   { t: "collage", items: ["p024", "w008", "w010", "w007"] },
   { t: "collage", items: ["f1887", "f1889", "f1891", "f1893"] },
   { t: "pano", src: "f1894", side: "L" },                                   // double page
@@ -842,7 +842,7 @@ sec("mairie", [
   { t: "collage", items: ["w003", "w004", "w005"], caps: ["", "", "", "les témoins"] },
   { t: "collage", items: ["m164", "m079", "m299", "m333"] },
   { t: "collage", items: ["p051", "p052", "p053", "p049"] },
-  { t: "collage", items: ["m182", "m329", "m327"] },
+  { t: "collage", items: ["m329", "m327"] },
   { t: "collage", items: ["m267", "m336", "m056", "m271"], caps: ["bravo !", "", "", ""] },
   { t: "collage", items: ["m006", "m248", "m264", "m282"], caps: ["les félicitations", "", "", ""] },
   { t: "collage", items: ["m279", "m272", "m274", "m276"] },
@@ -853,15 +853,15 @@ sec("mairie", [
   { t: "video", v: "v14", title: "La sortie", sub: "sur les marches de la mairie" },
   { t: "photo", src: "p054", cap: "Vive les mariés !", pos: "42% 50%" },
   { t: "collage", items: ["f2143", "f2152", "f2156", "f2161"] },
-  { t: "collage", items: ["f2141", "f2148", "m042"] },
+  { t: "collage", items: ["f2141", "f2148"] },
   { t: "collage", items: ["m222", "m229", "m221", "m226"], caps: ["", "", "", "sous les applaudissements"] },
   { t: "collage", items: ["m228", "m031", "m099", "m108"] },
   { t: "collage", items: ["m146", "m184", "m110"] },
   { t: "collage", items: ["m247", "m281", "m302", "m270", "m298", "m244", "m075"], big: true },   // Pauline et Axelle, toutes sur une seule page
   { t: "collage", items: ["m170", "m291", "m253", "m295", "m288"] },
   { t: "collage", items: ["m175", "m300", "m301", "m304"] },
-  { t: "collage", items: ["m009", "m172", "m180", "m051"] },
-  { t: "photo", src: "p023", cap: "Puis le soleil s’est couché…", sub: "et la fête a commencé", music: "bonheur" },   // Christophe Maé jusqu'à la fin de la fête ; Céline Dion commence avec « Et on a dansé »
+  { t: "collage", items: ["m009", "m172"], big: true },
+  { t: "collage", items: ["m180", "m051"], big: true },
 ]);
 sec("fete", [
   { t: "opener" },
@@ -1022,7 +1022,7 @@ for (let i = 0; i <= CLARA_END; i++) if (!P[i].music) P[i].music = "notbecause";
 })();
 // Sia – Snowman (clé « bonheur ») : de la page qui suit la sortie des mariés (vidéo v14) jusqu'au coucher de soleil
 (function () {
-  const a = P.findIndex(p => p.v === "v14") + 1, b = P.findIndex(p => p.src === "p023");
+  const a = P.findIndex(p => p.v === "v14") + 1, b = P.findIndex(p => p.t === "opener" && p.ch === "fete");
   for (let i = a; i >= 0 && i < b; i++) if (!P[i].music) P[i].music = "bonheur";
 })();
 
