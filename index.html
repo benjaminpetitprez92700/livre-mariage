@@ -752,7 +752,7 @@ sec("prep", [
   // chapitre I — chez Clara : la maison et le jardin (musique : Renaud, It Is Not Because You Are)
   { t: "opener" },
   { t: "photo", src: "p025", cap: "Eux deux", fit: "contain" },
-  { t: "collage", items: ["f1820", "f1852", "f1855", "f1829"] },
+  { t: "collage", items: ["f1820", "f1852", "f1855", "f1829", "f1817"] },
   { t: "collage", items: ["f1831", "f1861", "f1862", "f1857"] },
   { t: "photo", src: "f1868", cap: "Les derniers préparatifs", small: true, fit: "contain" },
   { t: "collage", items: ["f1869", "f1870", "f1871"] },
@@ -802,7 +802,7 @@ sec("mairie", [
   { t: "collage", items: ["f1991", "f2000"], big: true },
   { t: "pano", src: "f2006", side: "L" },                                   // double page
   { t: "pano", src: "f2006", side: "R" },
-  { t: "collage", items: ["f2003"], big: true },
+  { t: "collage", items: ["f2003", "f2011"], big: true },
   { t: "collage", items: ["p035", "p036"], big: true },
   { t: "collage", items: ["p037", "p038"], big: true },
   { t: "collage", items: ["m072", "m083"], big: true },
@@ -811,10 +811,10 @@ sec("mairie", [
   { t: "text", quote: () => QUOTE_15, music: "intro" },                     // le texte, en face de la vidéo de l'arrivée
   { t: "video", v: "v02", title: "L’arrivée", sub: "à la mairie", full: true, mute: true, music: "intro" },   // …jusqu'à la fin de l'arrivée ; vidéo muette, la musique continue
   { t: "collage", items: ["m260", "m194", "m209", "m213"], caps: ["les voilà !", "", "", ""] },
-  { t: "collage", items: ["f2019", "f2025", "f2040", "f2046"] },
+  { t: "collage", items: ["f2019", "f2025", "f2040", "f2046", "f2022"] },
   { t: "collage", items: ["p039", "p040", "p044", "p042"], caps: ["", "", "le grand moment", ""] },
   { t: "collage", items: ["m174", "m261", "m330", "m332"], caps: ["monsieur le maire", "", "", ""] },
-  { t: "collage", items: ["f2050", "f2056", "f2066", "f2067"] },
+  { t: "collage", items: ["f2050", "f2056", "f2066", "f2067", "f2034", "f2049"] },
   { t: "photo", src: "f2099", fit: "contain" },                              // en pleine page
   { t: "video", v: "v08", title: "Le discours du marié", notitle: true },   // titre déjà sur le diaporama en face
   { t: "video", v: "v12", title: "La cérémonie" },
@@ -828,7 +828,7 @@ sec("mairie", [
   { t: "video", v: "v01", title: "Les alliances" },
   { t: "photo", src: "x_alliance", fit: "contain" },                         // les alliances, en pleine page
   { t: "photo", src: "f2085", cap: "Le baiser", fit: "contain" },
-  { t: "collage", items: ["f2108", "f2109", "f2098", "f2104"] },
+  { t: "collage", items: ["f2108", "f2109", "f2098", "f2104", "f2079", "f2093"] },
   { t: "collage", items: ["m173", "m171", "m188", "m208"], caps: ["les signatures", "", "", "c’est officiel"] },
   { t: "collage", items: ["f2110", "f2111", "f2115", "f2106"] },
   { t: "collage", items: ["f2117", "f2120", "f2126", "f2068"] },
@@ -842,11 +842,11 @@ sec("mairie", [
   { t: "collage", items: ["m014", "m015", "m043", "m062"] },
   { t: "collage", items: ["m063", "m095", "m160", "m255"] },
   { t: "collage", items: ["f2053", "f2058", "f2062", "f2088"] },
-  { t: "collage", items: ["f2133", "f2136", "f2137", "f2140"] },
+  { t: "collage", items: ["f2133", "f2136", "f2137", "f2140", "f2139"] },
   { t: "video", v: "v14", title: "La sortie", sub: "sur les marches de la mairie" },
   { t: "photo", src: "p054", cap: "Vive les mariés !", pos: "42% 50%" },
   { t: "collage", items: ["f2143", "f2152", "f2156", "f2161"] },
-  { t: "collage", items: ["f2141", "f2148"] },
+  { t: "collage", items: ["f2141", "f2148", "m042"] },
   { t: "collage", items: ["m222", "m229", "m221", "m226"], caps: ["", "", "", "sous les applaudissements"] },
   { t: "collage", items: ["m228", "m031", "m099", "m108"] },
   { t: "collage", items: ["m270", "m146", "m184", "m110"], caps: ["les embrassades", "", "", ""] },
@@ -864,14 +864,14 @@ sec("fete", [
   { t: "collage", items: ["f2186", "f2190", "f2197", "f2198"] },
   { t: "collage", items: ["f2181", "f2169"], caps: ["la grande tablée", ""], big: true },   // les tables entières
   { t: "collage", items: ["f2177", "f2180", "f2193", "f2194"] },
-  { t: "collage", items: ["m143", "m016", "m076", "m130"], caps: ["santé !", "", "", ""] },
+  { t: "collage", items: ["m143", "m016", "m076", "m130", "m297", "m092"], caps: ["santé !", "", "", ""] },
   { t: "collage", items: ["f2204", "f2211", "f2212", "f2213"] },
   { t: "collage", items: ["f2219", "f2221", "f2226", "f2227"] },
   { t: "collage", items: ["p059", "p060", "p061"], big: true },   // sur la double page avec la suivante
-  { t: "collage", items: ["m127", "m205", "m214", "m086"], caps: ["", "", "", "eux deux"], big: true },
+  { t: "collage", items: ["m127", "m205", "m214", "m086", "m047"], caps: ["", "", "", "eux deux"], big: true },
   { t: "video", v: "v07", title: "Les mots de Marie-Claude" },
-  { t: "collage", items: ["m074", "m315", "m198", "m207"], caps: ["les discours", "", "", ""] },
-  { t: "collage", items: ["p062", "f2252", "p064"] },
+  { t: "collage", items: ["m074", "m315", "m198", "m207", "m054", "m280"], caps: ["les discours", "", "", ""] },
+  { t: "collage", items: ["p062", "f2252", "p064", "f2254"] },
   { t: "video", v: "v09", title: "Le discours de Jean" },
   { t: "collage", items: ["m290", "m319", "m326", "m313"], caps: ["la bougie", "", "", ""] },
   { t: "collage", items: ["f2259", "f2271", "f2274"] },
@@ -885,8 +885,8 @@ sec("fete", [
   { t: "video", v: "v04", title: "En musique" },
   { t: "text", quote: () => QUOTE_MUSIQUE, sync: SYNC_MUSIQUE },   // paroles qui défilent en face de « En musique » (réglages en haut du fichier)
   { t: "collage", items: ["m102", "m117", "m067", "m022"], caps: ["en chœur", "", "", ""] },
-  { t: "collage", items: ["f2288", "f2296", "f2297", "f2304"] },
-  { t: "collage", items: ["f2310", "f2319", "f2302", "f2369"] },
+  { t: "collage", items: ["f2288", "f2296", "f2297", "f2304", "f2299"] },
+  { t: "collage", items: ["f2310", "f2319", "f2302", "f2369", "f2309", "f2311"] },
   { t: "video", v: "v06", title: "Le chant de la famille Petitprez" },
   { t: "video", v: "v18", title: "Tous en chœur", land: true },
   { t: "text", quote: () => QUOTE_CHOEUR, sync: SYNC_CHOEUR },     // paroles qui défilent en face de « Tous en chœur »
@@ -928,14 +928,20 @@ sec("fin", [
   { t: "collage", items: ["f2445", "f2449", "f2454", "f2457"] },   // le lendemain
   { t: "collage", items: ["f2463", "f2462"], caps: ["la balade en forêt", ""], big: true },
   { t: "collage", items: ["f2459", "f2460", "f2461", "f2473", "f2474", "f2485"] },
+  { t: "collage", items: ["f2450", "f2451", "f2452", "f2455"] },
+  { t: "collage", items: ["f2456", "f2458", "f2464", "f2467"] },
+  { t: "collage", items: ["f2468", "f2469", "f2470", "f2471", "f2475", "f2484", "f2490"] },
   { t: "photo", src: "p077", cap: "Et l’histoire continue…" },
   { t: "collage", items: ["f2466", "f2472", "f2481", "f2487"] },
   { t: "collage", items: ["f2489", "f2491", "f2492", "f2494"] },
   // les cadeaux : une photo par page
   { t: "photo", src: "f2361", fit: "contain", cap: "Les cadeaux" },
+  { t: "photo", src: "f2364", fit: "contain" },
   { t: "photo", src: "f2363", fit: "contain" },
   { t: "photo", src: "w022", fit: "contain", cap: "Le cadre" },
   { t: "photo", src: "x_lumiere", fit: "contain", cap: "La lumière" },
+  { t: "photo", src: "f2258", fit: "contain" },
+  { t: "photo", src: "f2273", fit: "contain" },
   { t: "photo", src: "w023", fit: "contain" },
   { t: "photo", src: "f2421", fit: "contain" },
   { t: "photo", src: "w020", fit: "contain", cap: "La plantation de l’arbre" },
@@ -971,10 +977,10 @@ const PORTRAIT = new Set("f2181 f2193 f2194 w023 w002 w009 w011 w012 w013 w015 w
    sur téléphone : un petit médaillon qui défile sur la page de la vidéo. */
 const SLIDES = {
   v08: ["m341", "m317", "m343", "p041", "m078", "m238", "p043"],                                   // le discours du marié
-  v07: ["m165", "m038", "m120", "m004", "f2263"],                                                           // Marie-Claude
+  v07: ["m165", "m038", "m120", "m004", "f2263", "f2267"],                                                           // Marie-Claude
   v09: ["m201", "m287", "m200", "m210", "m325", "m303", "m227", "m204", "m219", "m284"],          // Jean
   v11: ["m023", "m066", "m105", "m090", "m166", "f2329"],
-  v13: ["f2233", "f2232", "f2239", "f2245", "f2247"],                                             // un mot sur le tilleul (Gérard, feuille verte)                                                   // Gérard et Catherine
+  v13: ["f2233", "f2232", "f2239", "f2245", "f2247", "f2244"],                                             // un mot sur le tilleul (Gérard, feuille verte)                                                   // Gérard et Catherine
 };
 (function addSlides() {
   for (let i = 0; i < P.length; i++) {
@@ -1608,6 +1614,12 @@ const MAKING = [
   ["m113", "on refait le monde"], ["m176", "plongé dans sa lecture"], ["m211", "match sur le parking"], ["m028", "le biberon"],
   ["m136", "petite curieuse"], ["m199", "le marié fantôme"], ["m306", "les antisèches"], ["f2192", "la cave est prête"],
   ["f2125", "signature décontractée"],
+  ["f1941", "on y va ?"], ["f2064", "la photographe"], ["f2074", "tu es prêt ?"], ["f2392", "le gros câlin"],
+  ["f2372", "la table des enfants"], ["f2317", "allô ?"], ["f2412", "la chenille"], ["f2366", "le déballage"],
+  ["f2398", "on danse !"],
+  ["f2112", "la signature"], ["f2113", "appliqué"], ["f2114", "on s’applique"], ["f2116", "c’est signé"],
+  ["f2118", "au tour des témoins"], ["f2119", "le témoin signe"], ["f2121", "signé, tamponné"], ["f2122", "à toi !"],
+  ["f2123", "le stylo passe"], ["f2124", "dernière signature"],
 ];
 var moOpen = false, moBuilt = false, moVidSound = false;   // var : lisible avant sa déclaration (updateMusic au démarrage)
 function openMaking() {
