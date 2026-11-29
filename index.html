@@ -744,7 +744,7 @@ const CH = {
   intro:  { name: "Prologue",                 music: "notbecause" },
   prep:   { name: "Les préparatifs",          num: "I",   music: "notbecause",    label: "p025", desc: "les photos en famille et entre amis" },
   mairie: { name: "La mairie",                num: "II",  music: "nousdeux", label: "p044", desc: "l’arrivée, le « oui », les alliances" },
-  fete:   { name: "Autour de la table",       num: "III", music: "bonheur",  label: "p065", desc: "les discours, les chants, le gâteau" },
+  fete:   { name: "Autour de la table",       num: "III", music: "silence",  label: "p065", desc: "les discours, les chants, le gâteau" },
   danse:  { name: "Et on a dansé jusqu’au bout de la nuit", num: "IV", music: "jirai", label: "p073", desc: "Alexandrie, Alexandra, la piste et la tendresse" },
   fin:    { name: "Les mots de la fin",                 music: "doutes" },
 };
@@ -864,8 +864,9 @@ sec("mairie", [
   { t: "collage", items: ["m180", "m051"], big: true },
 ]);
 sec("fete", [
-  { t: "opener" },
-  { t: "collage", items: ["p055", "p056", "p057", "p058"], caps: ["", "les petites choses", "", ""] },
+  // pas de disque ni de musique pour ce chapitre (le disque est remplacé par une page de photos pour garder l'alignement)
+  { t: "collage", items: ["p055", "p056"], big: true },
+  { t: "collage", items: ["p057", "p058"], big: true },
   { t: "collage", items: ["m232", "m258", "m052", "m115"], caps: ["les petits bonheurs", "", "", ""] },
   { t: "collage", items: ["f2165", "f2168", "f2172", "f2179"] },
   { t: "collage", items: ["f2186", "f2190", "f2197", "f2198"] },
@@ -1022,7 +1023,7 @@ for (let i = 0; i <= CLARA_END; i++) if (!P[i].music) P[i].music = "notbecause";
 })();
 // Sia – Snowman (clé « bonheur ») : de la page qui suit la sortie des mariés (vidéo v14) jusqu'au coucher de soleil
 (function () {
-  const a = P.findIndex(p => p.v === "v14") + 1, b = P.findIndex(p => p.t === "opener" && p.ch === "fete");
+  const a = P.findIndex(p => p.v === "v14") + 1, b = P.findIndex(p => p.ch === "fete");
   for (let i = a; i >= 0 && i < b; i++) if (!P[i].music) P[i].music = "bonheur";
 })();
 
@@ -1418,7 +1419,7 @@ document.querySelectorAll("video.feat").forEach(v => {
     if (fr.classList.contains("needsound")) { fr.classList.remove("needsound"); v.muted = muted; if (v.paused) v.play().catch(() => {}); return; }
     v.paused ? playFeature(v) : v.pause();
   });
-  page.querySelector(".vprog")?.addEventListener("click", e => {
+  const vp = page.querySelector(".vprog"); if (vp) vp.addEventListener("click", e => {
     e.stopPropagation();
     const r = e.currentTarget.getBoundingClientRect();
     if (v.duration) v.currentTime = v.duration * (e.clientX - r.left) / r.width;
