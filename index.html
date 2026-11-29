@@ -265,6 +265,13 @@ body.mobile .pano-m{display:block}
 .t-pano.right .cap{text-align:left;left:46px}
 body.mobile .t-pano .cap{left:0;text-align:center}
 .t-pano .mcap{display:none}
+/* légende centrée sur la double page : chaque moitié de page en affiche la moitié */
+.t-pano .ccap{left:0;right:0;height:80px;text-align:left}
+.t-pano .ccap .cc{position:absolute;bottom:0;white-space:nowrap}
+.t-pano.left .ccap .cc{right:.14em;font-size:70px}
+.t-pano.right .ccap{left:0}
+.t-pano.right .ccap .cc{left:.14em;font-size:70px}
+body.mobile .t-pano .ccap{display:none}
 body.mobile .t-pano .mcap{display:block}
 .t-pano .cap h3{font:400 70px/1.05 var(--script);text-shadow:0 2px 18px rgba(0,0,0,.6);white-space:nowrap}
 .t-pano.page.left::before,.t-pano.page.right::before{width:26px;opacity:.6}
@@ -748,15 +755,15 @@ sec("intro", [
   { t: "photo", src: "p1883v", dwell: 9000, cap: "Benjamin &amp; Clara", small: true, sub: "Il était une fois… un samedi d’automne, sous un grand soleil", pos: "50% 28%" },
   { t: "toc" },
   { t: "thanks", src: "p027", msg: "Merci de nous avoir accompagnés<br>dans cette belle journée" },
-  { t: "pano", src: "p025", side: "L", mcap: "Eux deux" },                  // eux deux, en double page avant les préparatifs
-  { t: "pano", src: "p025", side: "R", cap: "Eux deux" },
+  { t: "pano", src: "p025", side: "L", mcap: "Eux deux", ccap: "Eux" },   // eux deux, en double page avant les préparatifs (légende centrée sur les 2 pages)
+  { t: "pano", src: "p025", side: "R", ccap: "deux" },
 ]);
 sec("prep", [
   // chapitre I — chez Clara : la maison et le jardin (musique : Renaud, It Is Not Because You Are)
   { t: "opener" },
   { t: "collage", items: ["f1820", "f1852", "f1855", "f1829", "f1817"] },
   { t: "collage", items: ["f1831", "f1861", "f1862", "f1857"] },
-  { t: "photo", src: "f1868", cap: "Les derniers préparatifs", small: true, fit: "contain" },
+  { t: "photo", src: "f1868", fit: "contain" },
   { t: "collage", items: ["f1869", "f1870", "f1871"] },
   { t: "collage", items: ["f1859", "f1878", "f1886"] },
   { t: "collage", items: ["p024", "w008", "w010", "w007"] },
@@ -1092,7 +1099,7 @@ const R = {
   video: p => p.full
     ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full"><video class="feat" ${p.mute ? "data-mute muted" : ""} ${p.loop ? "loop data-loop" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap">${p.title ? `<h3 class="rv" style="--d:.7s">${p.title}</h3>` : ""}${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
     : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${p.slides ? `<div class="pip" aria-hidden="true">${p.slides.map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}${p.subs ? `<div class="subs" aria-hidden="true"></div>` : ""}`,
-  pano: p => `<div class="pano ${p.side}" data-bg="${ph(p.src)}"></div><div class="pano-m"><div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div><img data-src="${ph(p.src)}" alt=""></div><div class="veil"></div>${p.cap ? `<div class="cap"><h3 class="rv" style="--d:.8s">${p.cap}</h3></div>` : ""}${p.mcap ? `<div class="cap mcap"><h3 class="rv" style="--d:.8s">${p.mcap}</h3></div>` : ""}`,
+  pano: p => `<div class="pano ${p.side}" data-bg="${ph(p.src)}"></div><div class="pano-m"><div class="blurbg" data-bg="media/photos/${p.src}_flou.jpg"></div><img data-src="${ph(p.src)}" alt=""></div><div class="veil"></div>${p.cap ? `<div class="cap"><h3 class="rv" style="--d:.8s">${p.cap}</h3></div>` : ""}${p.mcap ? `<div class="cap mcap"><h3 class="rv" style="--d:.8s">${p.mcap}</h3></div>` : ""}${p.ccap ? `<div class="cap ccap"><span class="cc"><h3 class="rv" style="--d:.8s">${p.ccap}</h3></span></div>` : ""}`,
   text: p => p.sync ? `${ORN}<div class="kara" data-sync="${p.sync.video}" data-start="${p.sync.start}" data-end="${p.sync.end || ""}" data-lead="${p.sync.lead || 0}" data-lines="${p.sync.lines ? JSON.stringify(p.sync.lines) : ""}"><div class="kwait on">♪</div>${karaPairs(p.quote()).map(pr => `<div class="kl" data-first="${pr.first}" data-w="${pr.lines.join(" ").length + (pr.gap ? 30 : 0)}">${pr.lines.join("<br>")}</div>`).join("")}</div>${ORN}` : `${p.img ? `<figure class="pol lan txtpol"><span class="tape"></span><div class="m"><img data-src="${ph(p.img)}" alt=""></div></figure>` : ""}${ORN}<blockquote class="lyric rv" data-maxh="${p.img ? 330 : 560}" style="--d:.6s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote>`,
   words: p => p.poem ? `${ORN}<div class="w-poem rv" style="--d:.5s">${p.poem.map(l => l ? `<span>${l}</span>` : "<i></i>").join("")}</div><div class="w-sign rv" style="--d:1.4s">${p.sign || ""}</div>${ORN}` : `${ORN}<div class="w-top rv" style="--d:.3s">${p.top || ""}</div><div class="w-big rv" style="--d:.6s">${p.big}</div><div class="w-sub rv" style="--d:1s">${p.sub || ""}</div>${ORN}`,
   framed: p => `<div class="fr-wrap rv" style="--d:.4s"><img data-src="${ph(p.src)}" alt=""></div>`,
