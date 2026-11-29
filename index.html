@@ -986,6 +986,7 @@ sec("fin", [
   { t: "photo", src: "w023", fit: "contain" },
   { t: "span", src: "w020", side: "L" },   // pour terminer : en grand, centrée sur la double page
   { t: "span", src: "w020", side: "R" },
+  { t: "end", only: "Encore merci" },   // dernière page : juste « Encore merci », puis la page verte qui referme le livre
   { t: "back" },
 ]);
 
@@ -1147,7 +1148,7 @@ const R = {
     if (!m || p.nodisc) return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2>${ORN}<p class="rv" style="--d:.9s;font:italic 24px/1.4 var(--serif);color:var(--ink);opacity:.8;text-align:center;margin-top:18px">${c.desc || ""}</p>`;
     if (p.quote) return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2>${ORN}<blockquote class="lyric rv" style="--d:.9s"><span class="q">“</span>${p.quote().trim().replace(/\r?\n/g, "<br>")}<span class="q">”</span></blockquote><div class="song rv" style="--d:1.4s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div>`;
     return `<div class="kicker rv" style="--d:.2s">Chapitre ${c.num}</div><h2 class="rv" style="--d:.4s">${c.name}</h2><div class="vinyl rv" style="--d:.7s" title="Musique : lecture / pause"><div class="disc"><div class="lbl lbl-logo">${WREATH_LIGHT}<div class="aqua"><img src="${ph("w012")}" alt=""></div></div></div><div class="arm"></div></div><div class="song rv" style="--d:1s"><div class="eq"><i></i><i></i><i></i><i></i></div><div style="text-align:left"><b>${m.title}</b><small>${m.artist}</small></div></div><div class="hint rv" style="--d:1.3s">touchez le disque pour la musique</div>`; },
-  end: p => `<div class="kicker rv" style="--d:.2s">${COUPLE.date}</div><h2 class="rv" style="--d:.4s">Merci</h2>${ORN}<p class="rv" style="--d:.8s">À tous ceux qui ont chanté, dansé, parlé, pleuré et ri avec nous ce jour-là. Ce livre est le vôtre aussi.</p>${p.src ? `<figure class="pol por rv" style="--d:1.1s"><span class="tape"></span><div class="m"><img data-src="${ph(p.src)}" alt=""></div><figcaption>à suivre…</figcaption></figure>` : ""}`,
+  end: p => p.only ? `<h2 class="rv" style="--d:.4s;font-size:96px">${p.only}</h2>${ORN}` : `<div class="kicker rv" style="--d:.2s">${COUPLE.date}</div><h2 class="rv" style="--d:.4s">Merci</h2>${ORN}<p class="rv" style="--d:.8s">À tous ceux qui ont chanté, dansé, parlé, pleuré et ri avec nous ce jour-là. Ce livre est le vôtre aussi.</p>${p.src ? `<figure class="pol por rv" style="--d:1.1s"><span class="tape"></span><div class="m"><img data-src="${ph(p.src)}" alt=""></div><figcaption>à suivre…</figcaption></figure>` : ""}`,
 };
 
 const pageEls = [], leaves = [];
