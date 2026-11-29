@@ -735,8 +735,7 @@ const CH = {
   prep:   { name: "Les préparatifs",          num: "I",   music: "notbecause",    label: "p025", desc: "les photos en famille et entre amis" },
   mairie: { name: "La mairie",                num: "II",  music: "nousdeux", label: "p044", desc: "l’arrivée, le « oui », les alliances" },
   fete:   { name: "Autour de la table",       num: "III", music: "bonheur",  label: "p065", desc: "les discours, les chants, le gâteau" },
-  danse:  { name: "Et on a dansé",            num: "IV",  music: "jirai",    label: "p073", desc: "Alexandrie, Alexandra et les premières danses" },
-  nuit:   { name: "Jusqu’au bout de la nuit", num: "V",   music: "tendresse", label: "f2413", desc: "la tendresse, tard dans la nuit" },
+  danse:  { name: "Et on a dansé jusqu’au bout de la nuit", num: "IV", music: "jirai", label: "p073", desc: "Alexandrie, Alexandra, la piste et la tendresse" },
   fin:    { name: "Les mots de la fin",                 music: "doutes" },
 };
 
@@ -908,10 +907,7 @@ sec("danse", [
   // vidéos de danse en grand, une par page, muettes (la musique continue) ; en lecture auto on reste ~16 s sans attendre la fin
   { t: "video", v: "v23", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "collage", items: ["f2422"], big: true },                            // Marion sur la piste
-]);
-sec("nuit", [
-  // chapitre V — Bourvil, La tendresse
-  { t: "opener" },
+  // à partir d'ici : Bourvil, La tendresse (voir plus bas)
   { t: "video", v: "v25", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "video", v: "v28", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "collage", items: ["p074", "w015", "w016", "w017", "w018"] },
@@ -919,8 +915,7 @@ sec("nuit", [
   { t: "video", v: "v24", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "video", v: "v26", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "video", v: "v27", title: "", full: true, mute: true, loop: true, dwell: 16000 },
-  { t: "collage", items: ["p073"] },
-  { t: "collage", items: ["f2413", "f2416", "f2420"] },
+  { t: "collage", items: ["p073", "f2413", "f2416", "f2420"] },
   { t: "video", v: "v17", title: "Sous les étoiles" },
   { t: "collage", items: ["w019"] },
 ]);
@@ -1012,6 +1007,11 @@ function karaPairs(text) {
 const CLARA_END = P.findIndex(p => p.t === "opener" && p.ch === "mairie") - 1;
 (function () { const v = P.findIndex(p => p.v === "v02"); for (let i = CLARA_END + 1; i <= v; i++) if (!P[i].music) P[i].music = "intro"; })();
 for (let i = 0; i <= CLARA_END; i++) if (!P[i].music) P[i].music = "notbecause";
+// Bourvil – La tendresse : de la 3e vidéo de danse (v25) jusqu'aux mots de la fin
+(function () {
+  const a = P.findIndex(p => p.v === "v25"), b = P.findIndex(p => p.ch === "fin");
+  for (let i = a; i >= 0 && i < b; i++) if (!P[i].music) P[i].music = "tendresse";
+})();
 // Sia – Snowman (clé « bonheur ») : dès la page qui suit l'entrée dans la mairie (vidéo v02) jusqu'au coucher de soleil
 (function () {
   const a = P.findIndex(p => p.v === "v02") + 1, b = P.findIndex(p => p.src === "p023");
