@@ -817,8 +817,8 @@ sec("mairie", [
   { t: "photo", src: "w013", cap: "Juste avant le grand moment", small: true, pos: "50% 60%" },
   { t: "text", quote: () => QUOTE_15, music: "intro" },                     // le texte, en face de la vidéo de l'arrivée
   { t: "video", v: "v02", title: "L’arrivée", sub: "à la mairie", full: true, mute: true, music: "intro" },   // …jusqu'à la fin de l'arrivée ; vidéo muette, la musique continue
-  { t: "collage", items: ["m260", "m194", "m209", "m213"], caps: ["les voilà !", "", "", ""] },
-  { t: "collage", items: ["f2019", "f2025", "f2040", "f2046", "f2022"] },
+  { t: "collage", items: ["m260", "m194", "m209", "m213"], caps: ["les voilà !", "", "", ""], big: true },   // big : pas de regroupement automatique (pages équilibrées)
+  { t: "collage", items: ["f2019", "f2025", "f2040", "f2046", "f2022"], big: true },
   { t: "collage", items: ["p039", "p040", "p044", "p042"], caps: ["", "", "le grand moment", ""] },
   { t: "collage", items: ["m174", "m261", "m330", "m332"], caps: ["monsieur le maire", "", "", ""] },
   { t: "collage", items: ["f2050", "f2056", "f2066", "f2067", "f2034", "f2049"] },
