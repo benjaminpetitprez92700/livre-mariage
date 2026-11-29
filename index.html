@@ -300,6 +300,9 @@ body.mobile .subs:empty::before{content:"♪";font:400 56px/1 var(--serif);color
 .t-framed .fr-wrap img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block;box-sizing:border-box;border:14px solid #fffdf8;border-bottom-width:30px;box-shadow:0 2px 4px rgba(0,0,0,.2),0 22px 48px rgba(60,40,20,.38)}
 body.mobile .t-framed .fr-wrap{height:auto;width:86%}
 body.mobile .t-framed .fr-wrap img{width:100%;height:auto}
+/* petit zoom lent sur la carte quand la page est affichée */
+.page.on.t-framed .fr-wrap img{animation:frzoom 12s ease-in-out 1.4s both}
+@keyframes frzoom{from{transform:scale(1)}to{transform:scale(1.12)}}
 /* ---------- page texte (ex. page 35) ---------- */
 .t-text{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;gap:8px}
 .t-text .orn+.lyric{margin-top:14px}
@@ -796,10 +799,10 @@ sec("mairie", [
   { t: "pano", src: "m020", side: "R" },
   { t: "pano", src: "m073", side: "L" },                                    // double page
   { t: "pano", src: "m073", side: "R" },
-  { t: "collage", items: ["m128"], big: true },
-  { t: "collage", items: ["m032"], big: true },
+  { t: "collage", items: ["m128", "m032"], big: true },                     // les 2 photos sur une seule page
   { t: "collage", items: ["m007", "m008"], big: true },
-  { t: "collage", items: ["m094", "m021", "m151"], big: true },
+  { t: "collage", items: ["m094"], big: true },
+  { t: "collage", items: ["m021", "m151"], big: true },
   { t: "pano", src: "m138", side: "L" },                                    // double page
   { t: "pano", src: "m138", side: "R" },
   { t: "pano", src: "p034", side: "L", mcap: "Toute la famille" },
