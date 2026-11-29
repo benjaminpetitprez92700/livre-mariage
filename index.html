@@ -384,6 +384,9 @@ body.mobile .subs{font-size:30px;line-height:1.22;min-height:0}
 .t-vspan .vframe.full.span.land{left:0}
 body.mobile .vframe.full.land.span{left:0;width:100%;transform:translateY(-50%)}
 /* page « Sous les étoiles » : sobre, quelques étoiles qui scintillent */
+.t-chant{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:60px 56px}
+.t-chant h2{font:400 96px/1.05 var(--script);color:var(--ink)}
+.t-chant p{font:italic 26px/1.4 var(--serif);color:var(--ink2)}
 .t-stars{background:#141c27;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .t-stars h2{font:400 84px/1.1 var(--script);color:#f3ead8;position:relative;z-index:1;text-align:center}
 .t-stars .folio{color:rgba(255,255,255,.55)}
@@ -930,8 +933,8 @@ sec("fete", [
   { t: "collage", items: ["f2288", "f2296", "f2297", "f2304", "f2299"] },
   { t: "collage", items: ["f2310", "f2319", "f2302", "f2369", "f2309", "f2311"] },
   { t: "video", v: "v06", title: "Le chant de la famille Petitprez" },
-  { t: "video", v: "v18", title: "Tous en chœur", land: true, full: true, span: true },   // en grand sur la double page
-  { t: "vspan", v: "v18", land: true },
+  { t: "video", v: "v18", title: "Tous en chœur", land: true, notitle: true },   // la vidéo à gauche (titre en face)
+  { t: "chant", title: "Tous en chœur", sub: "la ballade irlandaise" },   // en face : le titre de la chanson
   { t: "collage", items: ["f2380", "f2404"] },
   { t: "collage", items: ["m181", "m039", "m040", "m093"] },
   { t: "video", v: "v13", title: "Un mot sur le tilleul" },
@@ -1143,6 +1146,7 @@ const R = {
     ? `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full${p.land ? " land" : ""}${p.span ? " span" : ""}"><video class="feat" ${p.mute ? "data-mute muted" : ""} ${p.loop ? "loop data-loop" : ""} ${p.sound ? "data-snd" : ""} data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="veil"></div><div class="cap">${p.title ? `<h3 class="rv" style="--d:.7s">${p.title}</h3>` : ""}${p.sub ? `<p class="rv" style="--d:1s">${p.sub}</p>` : ""}</div>`
     : `${p.notitle ? "" : `<div class="vhead rv" style="--d:.2s"><div class="kicker">${CH[p.ch].name}</div><h3>${p.title}</h3>${p.sub ? `<p>${p.sub}</p>` : ""}</div>`}<div class="vframe ${p.land ? "land" : ""} rv" style="--d:.45s"><video class="feat" data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video><button class="vbtn" aria-label="Lecture"></button></div><div class="vbar rv" style="--d:.7s"><div class="vprog"><i></i></div><span class="vtime">–:–</span></div>${(p.slides || p.pipAll || p.pipList) ? `<div class="pip${p.pipAll ? " all" : ""}" aria-hidden="true">${(p.pipList || p.slides || p.pipAll).map((id, k) => `<img data-src="${ph(id)}" alt="" class="${k ? "" : "on"}">`).join("")}</div>` : ""}${p.subs ? `<div class="subs" aria-hidden="true"></div>` : ""}`,
   // moitié droite d'une vidéo centrée sur la double page : copie muette, calée sur la vidéo de gauche
+  chant: p => `<div class="kicker rv" style="--d:.2s">${CH[p.ch].name}</div><h2 class="rv" style="--d:.4s">${p.title}</h2>${ORN}<p class="rv" style="--d:.8s">${p.sub}</p>`,
   stars: p => `<div class="sky">${[[18,14,14,0],[72,10,10,1.3],[86,30,16,2.6],[12,42,9,.7],[64,24,7,3.1],[30,72,12,1.9],[80,68,9,.4],[48,86,13,2.2],[22,90,7,3.4],[90,88,11,1.1],[40,8,8,2.9]].map(([x, y, s, d]) => `<i style="left:${x}%;top:${y}%;--s:${s}px;--d:${d}s"></i>`).join("")}</div><h2 class="rv" style="--d:.4s">${p.title}</h2>${ORN}`,
   vspan: p => `<div class="vfull-bg" data-bg="media/videos/${p.v}_flou.jpg"></div><div class="vframe full span${p.land ? " land" : ""}"><video class="slave" muted data-src="media/videos/${p.v}.mp4" data-poster="media/videos/${p.v}.jpg" playsinline preload="none"></video></div>`,
   // photo centrée sur la double page (fond flou de chaque côté)
@@ -1370,7 +1374,7 @@ function after() { layout(); refresh(); }
 
 /* ---------- lecture automatique ---------- */
 // temps passé sur chaque type de page (ms) ; les vidéos, elles, sont lues jusqu'au bout
-const DWELL = { framed: 10000, words: 8000, text: 9000, pano: 6000, slides: 7000, cover: 1500, endpaper: 11000, title: 7000, toc: 6000, thanks: 9000, photo: 8000, collage: 11000, opener: 9000, end: 11000, span: 12000, vspan: 6000, stars: 8000, back: 3000, video: 6000 };   // pages 1-2 : réglage à part (dwell)
+const DWELL = { framed: 10000, words: 8000, text: 9000, pano: 6000, slides: 7000, cover: 1500, endpaper: 11000, title: 7000, toc: 6000, thanks: 9000, photo: 8000, collage: 11000, opener: 9000, end: 11000, span: 12000, vspan: 6000, stars: 8000, chant: 8000, back: 3000, video: 6000 };   // pages 1-2 : réglage à part (dwell)
 let auto = false, autoT = null;
 const aprog = $("#aprog");
 function progress(ms) {
