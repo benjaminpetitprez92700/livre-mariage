@@ -715,7 +715,9 @@ sec("mairie", [
   { t: "pano", src: "p034", side: "R", cap: "Toute la famille" },
   { t: "photo", src: "f1975", cap: "Tous ensemble !", fit: "contain" },
   { t: "collage", items: ["f1991", "f2000"], big: true },
-  { t: "collage", items: ["f2003", "f2006"], big: true },
+  { t: "pano", src: "f2006", side: "L" },                                   // double page
+  { t: "pano", src: "f2006", side: "R" },
+  { t: "collage", items: ["f2003"], big: true },
   { t: "collage", items: ["p035", "p036"], big: true },
   { t: "collage", items: ["p037", "p038"], big: true },
   { t: "collage", items: ["m072", "m083"], big: true },
@@ -728,21 +730,23 @@ sec("mairie", [
   { t: "collage", items: ["p039", "p040", "p044", "p042"], caps: ["", "", "le grand moment", ""] },
   { t: "collage", items: ["m174", "m261", "m330", "m332"], caps: ["monsieur le maire", "", "", ""] },
   { t: "collage", items: ["f2050", "f2056", "f2066", "f2067"] },
+  { t: "photo", src: "f2099", fit: "contain" },                              // en pleine page
   { t: "video", v: "v12", title: "La cérémonie" },
   { t: "collage", items: ["m321", "m112", "m129", "m140"], caps: ["dans la salle", "", "", ""] },
   { t: "video", v: "v08", title: "Le discours du marié", notitle: true },   // titre déjà sur le diaporama en face
   { t: "collage", items: ["m077", "m292", "m318", "m215"], caps: ["", "", "", "Clara"] },
   { t: "collage", items: ["p045", "p048", "p050"], caps: ["les mots", "l’émotion", ""] },
-  { t: "collage", items: ["m342", "m335", "m334", "m344"], caps: ["", "", "", "les éclats de rire"] },
   { t: "text", quote: () => QUOTE_35, sync: SYNC_35 },   // texte qui défile avec la vidéo d'en face (réglages : QUOTE_35 et SYNC_35)
   { t: "video", v: "v05", title: "Le chant du marié" },
+  { t: "collage", items: ["m342", "m335", "m334", "m344"], caps: ["", "", "", "les éclats de rire"] },
   { t: "photo", src: "p047", cap: "Oui.", sub: "pour la vie", pos: "50% 50%" },
   { t: "video", v: "v01", title: "Les alliances" },
   { t: "photo", src: "x_alliance", fit: "contain" },                         // les alliances, en pleine page
   { t: "photo", src: "f2085", cap: "Le baiser", fit: "contain" },
   { t: "collage", items: ["f2108", "f2109", "f2098", "f2104"] },
   { t: "collage", items: ["m173", "m171", "m188", "m208"], caps: ["les signatures", "", "", "c’est officiel"] },
-  { t: "collage", items: ["f2110", "f2111", "f2115", "f2106", "f2117", "f2120", "f2126", "f2068"] },
+  { t: "collage", items: ["f2110", "f2111", "f2115", "f2106"] },
+  { t: "collage", items: ["f2117", "f2120", "f2126", "f2068"] },
   { t: "collage", items: ["w003", "w004", "w005"], caps: ["", "", "", "les témoins"] },
   { t: "collage", items: ["m164", "m079", "m299", "m333"] },
   { t: "collage", items: ["p051", "p052", "p053", "p049"] },
@@ -1331,15 +1335,20 @@ function updateMusic() {
   document.querySelectorAll(".t-opener").forEach(el => el.classList.toggle("playing", !!want && trackOf(+el.dataset.p) === want));
 }
 // iPhone/iPad : le volume ne peut pas être réglé par programme → pas de fondu, on coupe/relance directement
-const CAN_FADE = (() => { try { const a = new Audio(); a.volume = .5; return a.volume === .5; } catch (e) { return false; } })();
+// (sur iOS, un lecteur pas encore chargé « retient » le volume demandé sans l'appliquer : on se fie aussi au type d'appareil)
+const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const CAN_FADE = !IS_IOS && (() => { try { const a = new Audio(); a.volume = .5; return a.volume === .5; } catch (e) { return false; } })();
 setInterval(() => {
   Object.values(audios).forEach(a => {
-    if (!CAN_FADE) { if (a._t === 0 && !a.paused) a.pause(); return; }
+    if (a._t === 0) { if (!a._zeroAt) a._zeroAt = Date.now(); } else a._zeroAt = 0;
+    if (!CAN_FADE || a._nofade) { if (a._t === 0 && !a.paused) a.pause(); return; }
+    // sécurité : une chanson qui devait s'éteindre est arrêtée au plus tard après 7 s, quoi qu'il arrive
+    if (a._t === 0 && !a.paused && Date.now() - a._zeroAt > 7000) { a.pause(); a.volume = 0; a._slow = false; return; }
     const d = a._t - a.volume;
     // la nouvelle chanson attend que l'ancienne soit presque éteinte (pas de mélange des deux)
     if (d > 0 && Object.values(audios).some(o => o !== a && o._slow && o.volume > .2)) return;
     const step = d < 0 && a._slow ? .0075 : .02;
-    if (Math.abs(d) > .005) a.volume = Math.min(1, Math.max(0, a.volume + Math.sign(d) * Math.min(Math.abs(d), step)));
+    if (Math.abs(d) > .005) { const nv = Math.min(1, Math.max(0, a.volume + Math.sign(d) * Math.min(Math.abs(d), step))); a.volume = nv; if (Math.abs(a.volume - nv) > .01) a._nofade = true; }   // volume ignoré par l'appareil → coupure directe
     if (a._t === 0 && a.volume <= .006) a._slow = false;
     if (a._t === 0 && a.volume <= .006 && !a.paused) a.pause();
   });
