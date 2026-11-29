@@ -649,7 +649,8 @@ const CH = {
   prep:   { name: "Les préparatifs",          num: "I",   music: "notbecause",    label: "p025", desc: "les photos en famille et entre amis" },
   mairie: { name: "La mairie",                num: "II",  music: "nousdeux", label: "p044", desc: "l’arrivée, le « oui », les alliances" },
   fete:   { name: "Autour de la table",       num: "III", music: "bonheur",  label: "p065", desc: "les discours, les chants, le gâteau" },
-  danse:  { name: "Et on a dansé",            num: "IV",  music: "jirai",    label: "p073", desc: "jusqu’au bout de la nuit" },
+  danse:  { name: "Et on a dansé",            num: "IV",  music: "jirai",    label: "p073", desc: "Alexandrie, Alexandra et les premières danses" },
+  nuit:   { name: "Jusqu’au bout de la nuit", num: "V",   music: "tendresse", label: "f2413", desc: "la tendresse, tard dans la nuit" },
   fin:    { name: "Les mots de la fin",                 music: "doutes" },
 };
 
@@ -823,6 +824,10 @@ sec("danse", [
   // vidéos de danse en grand, une par page, muettes (la musique continue) ; en lecture auto on reste ~16 s sans attendre la fin
   { t: "video", v: "v23", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "collage", items: ["f2422"], big: true },                            // Marion sur la piste
+]);
+sec("nuit", [
+  // chapitre V — Bourvil, La tendresse
+  { t: "opener" },
   { t: "video", v: "v25", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "video", v: "v28", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "collage", items: ["p074", "w015", "w016", "w017", "w018"] },
