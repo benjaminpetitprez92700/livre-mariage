@@ -862,8 +862,10 @@ const PORTRAIT = new Set("f2181 f2193 f2194 w023 w002 w009 w011 w012 w013 w015 w
       if (all.length >= 5 && all.length <= 9) {
         let k = B.items.findIndex(id => !PORTRAIT.has(id)); if (k < 0) k = 0;   // la grande photo : de préférence en paysage
         const solo = B.items[k];
+        const cap = [A, B].map(p => p.caps && p.caps[p.items.indexOf(solo)]).find(Boolean) || "";   // la grande photo garde sa légende (ex. « c’est officiel »)
         A.items = all.filter(id => id !== solo); A.caps = null;
         B.items = [solo]; B.caps = null;
+        if (cap) { B.t = "photo"; B.src = solo; B.cap = cap; B.fit = "contain"; }   // grande photo légendée en pleine page
       }
     }
     i++;   // on ne réutilise pas B dans la paire suivante
