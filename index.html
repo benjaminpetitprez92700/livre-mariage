@@ -1248,7 +1248,7 @@ function onFeatureEnded(v) {
   else { progress(1800); clearTimeout(autoT); autoT = setTimeout(next, 1800); }
 }
 function setAuto(on) {
-  if (!on && autoIntro) { autoIntro = false; if (audios.intro) audios.intro.loop = true; }
+  if (!on && autoIntro) { autoIntro = false; }
   if (on && paused) setPaused(false);
   auto = on;
   document.body.classList.toggle("auto", on);
@@ -1317,19 +1317,28 @@ document.querySelectorAll("video.feat").forEach(v => {
 /* ---------- musique (fondus enchaînés) ---------- */
 const audios = {};
 function aud(k) {
-  if (!audios[k]) { const a = new Audio("media/musique/" + MUSIC[k].src); a.loop = true; a.volume = 0; a._t = 0; audios[k] = a; }
+  if (!audios[k]) {
+    const a = new Audio("media/musique/" + MUSIC[k].src); a.loop = k === "snowman"; a.volume = 0; a._t = 0; audios[k] = a;   // seule la musique du making of tourne en boucle
+    // une chanson ne reprend pas au début quand elle est finie : on reste en silence jusqu'à la chanson suivante
+    a.addEventListener("ended", () => { a._fin = true; updateMusic(); });
+  }
   return audios[k];
 }
 // musique d'une page (réglable page par page) — pages 17 à 26 : silence, on n'entend que la mairie
 // pas de musique pendant la mairie : de la page qui suit l'arrivée (v02) jusqu'à la vidéo de la sortie (v14) incluse
 // plus de silence pendant la mairie : « Nous deux contre le reste du monde » dès la page qui suit l'arrivée (elle s'efface pendant les vidéos qui ont du son)
 const SILENCE = [-1, -1];
+var lastPageTrack = null;
 const trackOf = i => (i >= SILENCE[0] && i <= SILENCE[1]) ? "silence" : (P[i].music || CH[P[i].ch].music);
 function currentTrack() { const vis = visible(); return trackOf(Math.max(...vis)); }
 function updateMusic() {
   let want = (!started || muted || musicOff || feature || paused) ? null : currentTrack();
   if (typeof moOpen !== "undefined" && moOpen) want = (muted || moVidSound) ? null : "snowman";   // musique douce pendant le making of (coupée si on écoute la vidéo)
   if (want === "silence") want = null;
+  // en changeant de chanson, l'ancienne pourra être réentendue depuis le début si on revient en arrière
+  const pt = started ? currentTrack() : null;
+  if (pt !== lastPageTrack) { if (lastPageTrack && audios[lastPageTrack]) { audios[lastPageTrack]._fin = false; } lastPageTrack = pt; }
+  if (want && !moOpen && aud(want)._fin) want = null;
   if (want) { const a = aud(want); a._t = 1; if (a.paused) a.play().catch(() => {}); }
   // changement de chanson en tournant les pages : fondu de sortie lent (~4 s) ; pause, son coupé ou vidéo : fondu rapide
   const slow = started && !muted && !paused && !feature && !musicOff;
@@ -1357,6 +1366,7 @@ setInterval(() => {
 }, 30);
 document.querySelectorAll(".vinyl").forEach(v => v.addEventListener("click", e => {
   e.stopPropagation();
+  const ct = audios[currentTrack()]; if (ct && ct._fin) { ct._fin = false; ct.currentTime = 0; musicOff = true; }   // disque d'une chanson finie : on la réécoute
   if (paused) { setPaused(false); musicOff = false; }
   else if (feature) { feature.pause(); musicOff = false; } else musicOff = !musicOff;
   updateMusic();
