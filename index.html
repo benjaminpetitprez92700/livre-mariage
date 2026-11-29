@@ -770,7 +770,6 @@ const CH = {
   fete:   { name: "À table",       num: "III", music: "silence",  label: "p065", desc: "les discours, les chants, le gâteau" },
   danse:  { name: "Après les chants… la danse…", num: "IV", music: "silence", label: "p073", desc: "" },
   balade: { name: "Le lendemain, balade dans les bois", num: "V",   music: "tendresse", label: "f2463", desc: "le lendemain, en forêt" },
-  fin:    { name: "Encore merci",             num: "VI",  music: "tendresse", label: "w022", desc: "" },
 };
 
 const P = [];
@@ -973,10 +972,8 @@ sec("balade", [
   { t: "collage", items: ["f2489", "f2491"], big: true },
   { t: "collage", items: ["f2492", "f2494"], big: true },
 ]);
-sec("fin", [
-  // chapitre VI — Encore merci : La tendresse continue (pas de nouveau disque), puis les cadeaux
-  { t: "pano", src: "p077", side: "L", mcap: "Encore merci", ccap: "Encore" },   // « Encore merci » en grand, sur la double page
-  { t: "pano", src: "p077", side: "R", ccap: "merci" },
+sec("balade", [
+  // la fin (plus de chapitre « Encore merci ») : La tendresse continue, puis les cadeaux
   // les cadeaux : une photo par page
   { t: "photo", src: "w022", fit: "contain" },
   { t: "photo", src: "x_lumiere", fit: "contain" },
@@ -1035,7 +1032,7 @@ const SLIDES = {
     i++;
   }
   // le livre doit avoir un nombre pair de pages : au besoin, une page de garde avant la 4e de couverture
-  if (P.length % 2) P.splice(P.length - 1, 0, { t: "endpaper", ch: "fin", src: "", cap: "", src2: "", cap2: "" });
+  if (P.length % 2) P.splice(P.length - 1, 0, { t: "endpaper", ch: "balade", src: "", cap: "", src2: "", cap2: "" });
 })();
 // texte qui défile avec une vidéo : la vidéo concernée affiche aussi des sous-titres (vus sur téléphone)
 P.forEach(p => { if (p.t === "text" && p.sync) { const v = P.find(q => q.v === p.sync.video); if (v) v.subs = true; } });
