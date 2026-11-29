@@ -128,6 +128,8 @@ body.started #leaves{opacity:.6}
 .cframe.cov2{border:0;outline:0;inset:40px 40px 40px 56px;gap:10px;z-index:4}
 .cframe.cov2 .kicker{color:var(--gold2);filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
 .medal{position:relative;width:300px;height:300px;margin:4px 0 2px}
+.medal.cdraw{border-radius:50%;padding:7px;background:linear-gradient(135deg,#f6e7b8,#c9a35b 35%,#f3dfa6 55%,#a8813a 80%,#e6cf8f);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,240,200,.4)}
+.medal.cdraw img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 40%;display:block}
 .wreath{width:100%;height:100%;filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.65)) drop-shadow(0 -1px 0 rgba(255,240,200,.15))}
 .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px;padding-bottom:16px}
 .mono span,.mono em{background:linear-gradient(100deg,#9c7a3c 0%,#f3e2b0 22%,#b8913f 40%,#f7e9c0 52%,#a98637 70%,#e9d59a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s linear infinite;filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.6))}
@@ -634,7 +636,7 @@ const MUSIC = {
   jirai:    { src: "jirai-ou-tu-iras.mp3",     title: "J’irai où tu iras",                 artist: "Céline Dion" },
   doutes:   { src: "mes-doutes.mp3",           title: "Mes doutes avec toi",               artist: "Grand Corps Malade" },
   nousdeux: { src: "nous-deux.mp3",            title: "Nous deux contre le reste du monde", artist: "Ben Mazué" },
-  bonheur:  { src: "bonheur.mp3",              title: "Il est où le bonheur",              artist: "Christophe Maé" },
+  bonheur:  { src: "snowman.mp3",              title: "Snowman",                           artist: "Sia" },
   tendresse:{ src: "tendresse.mp3",            title: "La tendresse",                      artist: "Bourvil" },
   notbecause:{ src: "not-because.mp3",         title: "It Is Not Because You Are",         artist: "Renaud" },
   snowman:  { src: "snowman.mp3",              title: "Snowman",                           artist: "Sia" },
@@ -696,13 +698,15 @@ sec("mairie", [
   { t: "pano", src: "m020", side: "L" },                                    // double page
   { t: "pano", src: "m020", side: "R" },
   { t: "photo", src: "m060", fit: "contain" },                               // en pleine page
-  { t: "collage", items: ["m069", "m073"], big: true },
+  { t: "collage", items: ["m069"], big: true },
+  { t: "pano", src: "m073", side: "L" },                                    // double page
+  { t: "pano", src: "m073", side: "R" },
   { t: "collage", items: ["m128"], big: true },
   { t: "collage", items: ["m032"], big: true },
   { t: "collage", items: ["m007", "m008"], big: true },
   { t: "collage", items: ["m094", "m021", "m151"], big: true },
-  { t: "photo", src: "m138", fit: "contain" },                               // en pleine page
-  { t: "photo", src: "f1955", fit: "contain" },                              // en pleine page
+  { t: "pano", src: "m138", side: "L" },                                    // double page
+  { t: "pano", src: "m138", side: "R" },
   { t: "pano", src: "p034", side: "L", mcap: "Toute la famille" },
   { t: "pano", src: "p034", side: "R", cap: "Toute la famille" },
   { t: "photo", src: "f1975", cap: "Tous ensemble !", fit: "contain" },
@@ -815,17 +819,17 @@ sec("danse", [
   { t: "video", v: "v24", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "video", v: "v26", title: "", full: true, mute: true, loop: true, dwell: 16000 },
   { t: "video", v: "v27", title: "", full: true, mute: true, loop: true, dwell: 16000 },
-  { t: "collage", items: ["p073", "w019"] },
+  { t: "collage", items: ["p073"] },
   { t: "collage", items: ["f2413", "f2416", "f2420"] },
   { t: "video", v: "v17", title: "Sous les étoiles" },
-  { t: "collage", items: ["w020"] },
+  { t: "collage", items: ["w019"] },
 ]);
 sec("fin", [
   { t: "collage", items: ["f2445", "f2449", "f2454", "f2457"] },   // le lendemain
   { t: "photo", src: "p077", cap: "Et l’histoire continue…" },
   { t: "collage", items: ["f2466", "f2472", "f2481", "f2487"] },
   { t: "collage", items: ["f2489", "f2491", "f2492", "f2494"] },
-  { t: "collage", items: ["x_alliance", "x_lumiere", "f2361", "f2363"] },   // les alliances, la lumière et les cadeaux
+  { t: "collage", items: ["x_alliance", "x_lumiere", "w020", "f2361", "f2363"] },   // les alliances, la lumière et les cadeaux
   { t: "end", src: "w021" },
   { t: "back" },
 ]);
@@ -944,7 +948,7 @@ const TPL = {
 
 const R = {
   cover: () => `<div class="weave"></div>${["tl", "tr", "bl", "br"].map(c => `<svg class="corner-orn ${c}" viewBox="0 0 90 90" aria-hidden="true"><path d="M6 84V22Q6 6 22 6h62M14 84V28q0-14 14-14h56" fill="none" stroke="url(#gold)" stroke-width="1.6"/><path d="M28 28c10-2 16 4 14 12-2 7-12 7-12 0 0-4 5-5 6-2" fill="none" stroke="url(#gold)" stroke-width="1.4"/><path d="M48 14c4 6 10 7 16 4-5-5-11-6-16-4zM14 48c6 4 7 10 4 16-5-5-6-11-4-16z" fill="url(#gold)"/><circle cx="22" cy="22" r="2.5" fill="url(#gold)"/></svg>`).join("")}
-    <div class="cframe cov2"><div class="kicker rv0">Le mariage de</div><div class="medal">${WREATH}<div class="mono"><span>${COUPLE.names[0][0]}</span><em>&amp;</em><span>${COUPLE.names[1][0]}</span></div></div><div class="foil one">${COUPLE.names[0]} <span>&amp;</span> ${COUPLE.names[1]}</div>${ORN}<div class="cdate">${COUPLE.date}</div><div class="cplace">${COUPLE.place}</div></div>${'<i class="spark"></i>'.repeat(9)}`,
+    <div class="cframe cov2"><div class="kicker rv0">Le mariage de</div><div class="medal cdraw"><img src="${ph("w012")}" alt=""></div><div class="foil one">${COUPLE.names[0]} <span>&amp;</span> ${COUPLE.names[1]}</div>${ORN}<div class="cdate">${COUPLE.date}</div><div class="cplace">${COUPLE.place}</div></div>${'<i class="spark"></i>'.repeat(9)}`,
   back: () => `<div class="cframe"><div class="cmono">${COUPLE.mono}</div><div class="cdate" style="font-size:17px">${COUPLE.date}</div></div>`,
   endpaper: p => `<div class="pattern"></div><div class="duo">${[[p.src, p.cap, -4], [p.src2, p.cap2, 3]].filter(c => c[0]).map(([s, c, r], k) => `<figure class="pol por" style="opacity:1;--r:${r}deg">${k ? "" : "<span class=\"tape\"></span>"}<div class="m"><img data-src="${ph(s)}" alt=""></div>${c ? `<figcaption>${c}</figcaption>` : ""}</figure>`).join("")}</div>`,
   title: () => `<div class="kicker rv" style="--d:.3s">${COUPLE.sub}</div>${ORN}<div class="name">${[...COUPLE.names[0]].map((c, i) => `<span style="animation-delay:${.5 + i * .1}s">${c}</span>`).join("")}<em class="amp rv" style="--d:1.3s">&amp;</em>${[...COUPLE.names[1]].map((c, i) => `<span style="animation-delay:${1.5 + i * .12}s">${c}</span>`).join("")}</div><div class="sub rv" style="--d:1.4s">Un jour d’automne, entourés de ceux qu’ils aiment</div><div class="date rv" style="--d:1.7s">${COUPLE.date}</div>`,
