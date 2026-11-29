@@ -747,7 +747,7 @@ const CH = {
   fete:   { name: "Autour de la table",       num: "III", music: "silence",  label: "p065", desc: "les discours, les chants, le gâteau" },
   danse:  { name: "Et on a dansé jusqu’au bout de la nuit", num: "IV", music: "jirai", label: "p073", desc: "Alexandrie, Alexandra et la piste de danse" },
   balade: { name: "Balade dans les bois",     num: "V",   music: "tendresse", label: "f2463", desc: "le lendemain, en forêt" },
-  fin:    { name: "Les mots de la fin",                 music: "doutes" },
+  fin:    { name: "Encore merci",             num: "VI",  music: "doutes", label: "w022", desc: "la suite de l’histoire et les cadeaux" },
 };
 
 const P = [];
@@ -939,6 +939,8 @@ sec("balade", [
   { t: "collage", items: ["f2468", "f2469", "f2470", "f2471", "f2475", "f2484", "f2490"] },
 ]);
 sec("fin", [
+  // chapitre VI — Encore merci (Grand Corps Malade, Mes doutes avec toi)
+  { t: "opener" },
   { t: "photo", src: "p077", cap: "Et l’histoire continue…" },
   { t: "collage", items: ["f2466", "f2472", "f2481", "f2487"] },
   { t: "collage", items: ["f2489", "f2491", "f2492", "f2494"] },
@@ -946,8 +948,7 @@ sec("fin", [
   { t: "photo", src: "f2361", fit: "contain", cap: "Les cadeaux" },
   { t: "photo", src: "f2364", fit: "contain" },
   { t: "photo", src: "f2363", fit: "contain" },
-  { t: "photo", src: "w022", fit: "contain", cap: "Le cadre" },
-  { t: "photo", src: "x_lumiere", fit: "contain" },
+  { t: "collage", items: ["w022", "x_lumiere"], big: true },              // le cadre et les boules noires, sur la même page
   { t: "photo", src: "f2258", fit: "contain" },
   { t: "photo", src: "f2273", fit: "contain" },
   { t: "photo", src: "w023", fit: "contain" },
