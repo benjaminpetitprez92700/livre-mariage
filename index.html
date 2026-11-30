@@ -1406,7 +1406,12 @@ function schedule() {
   const atEnd = single ? fp >= 2 * N - 1 : cur >= N;
   const feats = visFeats();
   feats.forEach(v => v._done = false);
-  if (feats.length && !atEnd) return;               // on attend la fin des vidéos (événement "ended")
+  if (feats.length && !atEnd) {                     // on attend la fin des vidéos (événement "ended")
+    // sécurité : si une vidéo reste bloquée (chargement interrompu), on passe quand même à la suite
+    const tot = feats.reduce((s, v) => s + (isFinite(v.duration) ? v.duration : 120), 0);
+    autoT = setTimeout(() => { if (auto && !paused) next(); }, (tot + 15) * 1000);
+    return;
+  }
   // téléphone : une seule page par écran → chaque page reste moins longtemps (≈ 55 % du temps ordinateur)
   const keep = visible().some(i => P[i].keep);   // vidéos de danse : même durée sur téléphone
   let ms = Math.round(Math.max(...visible().map(i => P[i].dwell || DWELL[P[i].t] || 7000)) * (single && !keep ? .55 : 1));
