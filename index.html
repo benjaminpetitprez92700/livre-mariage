@@ -1344,7 +1344,7 @@ function refresh() {
   for (let i = fp - 5; i <= fp + 8; i++) hydrate(i);
   if (single) pageEls.forEach((el, i) => { if (i < fp - 14 || i > fp + 24) dehydrate(i); });   // téléphone : mémoire libérée loin derrière / loin devant
   vis.forEach(i => pageEls[i].classList.add("on"));
-  const leaving = [...onSet].filter(i => !vis.includes(i));
+  const leaving =[...onSet].filter(i => !vis.includes(i));
   setTimeout(() => leaving.forEach(i => { if (!visible().includes(i)) pageEls[i].classList.remove("on"); }), 2700);
   onSet = new Set(vis);
 
@@ -1408,8 +1408,15 @@ function schedule() {
   feats.forEach(v => v._done = false);
   if (feats.length && !atEnd) {                     // on attend la fin des vidéos (événement "ended")
     // sécurité : si une vidéo reste bloquée (chargement interrompu), on passe quand même à la suite
-    const tot = feats.reduce((s, v) => s + (isFinite(v.duration) ? v.duration : 120), 0);
-    autoT = setTimeout(() => { if (auto && !paused) next(); }, (tot + 15) * 1000);
+    // (la durée n'est connue qu'une fois la vidéo chargée : on revérifie toutes les 5 s si elle avance encore)
+    let last = -1, still = 0;
+    const watch = () => {
+      if (!auto || paused || !feats.some(v => visFeats().includes(v))) return;
+      const t = feats.reduce((s, v) => s + v.currentTime, 0);
+      still = t === last && feats.some(v => !v.paused && !v._done) ? still + 1 : 0; last = t;   // bloquée = en lecture mais n'avance plus
+      if (still >= 6) next(); else autoT = setTimeout(watch, 5000);   // 30 s sans avancer : page suivante
+    };
+    autoT = setTimeout(watch, 5000);
     return;
   }
   // téléphone : une seule page par écran → chaque page reste moins longtemps (≈ 55 % du temps ordinateur)
