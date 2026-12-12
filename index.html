@@ -399,6 +399,7 @@ body.mobile .vframe.full.land.span{left:0;width:100%;transform:translateY(-50%)}
 .spanm{position:absolute;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);box-shadow:0 0 50px rgba(0,0,0,.6)}
 .spanm.L{left:100%}.spanm.R{left:0}
 body.mobile .vframe.full.span,body.mobile .spanm.L{left:50%}
+body.mobile .spanm.L{top:50%;width:100%;height:auto;transform:translate(-50%,-50%)}
 .vframe.land{height:auto;width:470px;aspect-ratio:16/9;margin-top:70px}
 .vframe video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 .vframe::before,.vframe::after{content:"";position:absolute;width:40px;height:40px;z-index:3;border:2px solid var(--gold);pointer-events:none}
@@ -1298,7 +1299,11 @@ function layout() {
   $(".edge.l").style.opacity = cur > 0 ? 1 : 0;
   $(".edge.r").style.opacity = cur < N ? 1 : 0;
 }
-addEventListener("resize", () => { layout(); refresh(); });
+// la barre d'adresse du téléphone qui apparaît/disparaît change la taille de l'écran : on recadre, sans relancer vidéo ni minuteur
+addEventListener("resize", () => {
+  const was = single; layout();
+  if (was !== single) { pageEls.forEach((el, i) => dehydrate(i)); refresh(); }
+});
 
 /* téléphone : la bulle de photos se place toujours au même endroit, en bas à droite de la vidéo */
 document.querySelectorAll(".page .pip").forEach(pp => { const vf = pp.parentElement.querySelector(".vframe"); if (vf) vf.append(pp); });
@@ -1308,20 +1313,22 @@ function hydrate(idx) {
   const el = pageEls[idx]; if (!el || el._h) return; el._h = 1;
   el.querySelectorAll("[data-src]").forEach(m => { if (m.tagName === "IMG") m.decoding = "async"; m.src = m.dataset.src; if (m.decode) m.decode().catch(() => {}); });
   el.querySelectorAll("[data-poster]").forEach(m => { m.poster = m.dataset.poster; });
-  el.querySelectorAll("[data-bg]").forEach(m => { m.style.backgroundImage = `url("${m.dataset.bg}")`; });
+  el.querySelectorAll("[data-bg]").forEach(m => { if (single && m.classList.contains("pano")) return; m.style.backgroundImage = `url("${m.dataset.bg}")`; });
 }
 
 function dehydrate(idx) {
   const el = pageEls[idx]; if (!el || !el._h) return; el._h = 0;
   el.querySelectorAll("img[data-src]").forEach(m => m.removeAttribute("src"));
   el.querySelectorAll("video[data-src]").forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); });
+  el.querySelectorAll("[data-poster]").forEach(m => m.removeAttribute("poster"));
   el.querySelectorAll("[data-bg]").forEach(m => { m.style.backgroundImage = ""; });
 }
 
 /* ---------- pages visibles, animations, médias ---------- */
 let onSet = new Set();
-let mPrev = null;
+let mPrev = null, mTimer = null;
 function mobileShow() {
+  if (mPrev !== fp || !single) clearTimeout(mTimer);   // page retournée avant la fin de l'animation : l'ancienne fin d'animation ne doit plus rien changer
   if (!single) { pageEls.forEach(el => el.classList.remove("mshow", "mout", "min")); mPrev = null; return; }
   if (mPrev === fp) { pageEls[fp].classList.add("mshow"); return; }
   const old = mPrev, now = pageEls[fp], fwd = old === null || fp > old;
@@ -1330,19 +1337,20 @@ function mobileShow() {
   else if (fwd) {                      // la page actuelle pivote et s'en va, la suivante est dessous
     const o = pageEls[old]; o.classList.remove("mshow", "min"); o.classList.add("mout");
     now.classList.remove("mout", "min"); now.classList.add("mshow");
-    setTimeout(() => o.classList.remove("mout"), 900);
+    mTimer = setTimeout(() => o.classList.remove("mout"), 900);
   } else {                             // retour : la page précédente revient en pivotant par-dessus
     const o = pageEls[old];
-    now.classList.remove("mout"); now.classList.add("min");
-    setTimeout(() => { now.classList.remove("min"); now.classList.add("mshow"); o.classList.remove("mshow"); }, 900);
+    o.classList.remove("mout", "min"); o.classList.add("mshow");
+    now.classList.remove("mout", "mshow"); now.classList.add("min");
+    mTimer = setTimeout(() => { now.classList.remove("min"); now.classList.add("mshow"); o.classList.remove("mshow"); }, 900);
   }
   mPrev = fp;
 }
 function refresh() {
   mobileShow();
   const vis = visible();
-  for (let i = fp - 5; i <= fp + 8; i++) hydrate(i);
-  if (single) pageEls.forEach((el, i) => { if (i < fp - 14 || i > fp + 24) dehydrate(i); });   // téléphone : mémoire libérée loin derrière / loin devant
+  for (let i = fp - (single ? 2 : 5); i <= fp + (single ? 4 : 8); i++) hydrate(i);
+  if (single) pageEls.forEach((el, i) => { if (i < fp - 4 || i > fp + 6) dehydrate(i); });   // téléphone : on ne garde que les pages proches (sinon la mémoire sature et le site se recharge)
   vis.forEach(i => pageEls[i].classList.add("on"));
   const leaving =[...onSet].filter(i => !vis.includes(i));
   setTimeout(() => leaving.forEach(i => { if (!visible().includes(i)) pageEls[i].classList.remove("on"); }), 2700);
@@ -1412,7 +1420,7 @@ function schedule() {
     let last = -1, still = 0;
     const watch = () => {
       if (!auto || paused || !feats.some(v => visFeats().includes(v))) return;
-      const t = feats.reduce((s, v) => s + v.currentTime, 0);
+      const t = feats.reduce((s, v) => s + v.currentTime + (v.buffered.length ? v.buffered.end(v.buffered.length - 1) : 0), 0);   // avance ou se charge encore
       still = t === last && feats.some(v => !v.paused && !v._done) ? still + 1 : 0; last = t;   // bloquée = en lecture mais n'avance plus
       if (still >= 6) next(); else autoT = setTimeout(watch, 5000);   // 30 s sans avancer : page suivante
     };
@@ -1466,6 +1474,14 @@ function setPaused(p) {
   }
   pauseIcons(); updateMusic();
 }
+
+/* téléphone : écran verrouillé ou autre appli → tout s'arrête, et reprend au retour */
+let hidPause = false;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (single && started && !paused) { hidPause = true; setPaused(true); } }
+  else if (hidPause) { hidPause = false; setPaused(false); }
+  updateMusic();
+});
 
 /* ---------- vidéos principales ---------- */
 const fmt = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "–:–";
@@ -1524,7 +1540,7 @@ function currentTrack() { const vis = visible(); return trackOf(Math.max(...vis)
 function updateMusic() {
   let want = (!started || muted || musicOff || feature || paused) ? null : currentTrack();
   if (typeof moOpen !== "undefined" && moOpen) want = (muted || moVidSound) ? null : "mo";   // musique douce pendant le making of (coupée si on écoute la vidéo)
-  if (want === "silence") want = null;
+  if (want === "silence" || (single && document.hidden)) want = null;
   if (started && !moOpen && Math.max(...visible()) >= P.length - 1) want = null;   // livre refermé (sauf making of : Céline Dion) : la musique s'arrête
   // en changeant de chanson, l'ancienne pourra être réentendue depuis le début si on revient en arrière
   const pt = started ? currentTrack() : null;
@@ -1791,11 +1807,13 @@ $("#top").addEventListener("pointerdown", e => e.stopPropagation());
 /* ---------- navigation : clic, glisser, clavier ---------- */
 let sx = null, swiped = false;
 const stage = $("#stage");
-stage.addEventListener("pointerdown", e => { sx = e.clientX; swiped = false; });
+let sy = 0;
+stage.addEventListener("pointerdown", e => { if (!e.isPrimary) { sx = null; return; } sx = e.clientX; sy = e.clientY; swiped = false; });   // deux doigts : on ne tourne pas la page
+stage.addEventListener("pointercancel", () => { sx = null; });
 stage.addEventListener("pointerup", e => {
   if (sx === null) return;
-  const dx = e.clientX - sx; sx = null;
-  if (Math.abs(dx) > 50 && started) { swiped = true; dx < 0 ? next() : prev(); }
+  const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && started) { swiped = true; dx < 0 ? next() : prev(); }
 });
 stage.addEventListener("click", e => {
   if (!started) { $("#gate").click(); return; }
