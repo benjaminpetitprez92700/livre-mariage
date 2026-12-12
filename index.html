@@ -66,6 +66,7 @@ body.started #leaves{opacity:.6}
 
 .leaf{position:absolute;left:var(--W);top:0;width:var(--W);height:var(--H);transform-origin:left center;transform-style:preserve-3d}
 .leaf.flipped{transform:rotateY(-180deg)}
+.leaf.far{display:none}   /* pages loin de la page ouverte : pas dessinées (sinon la carte graphique des téléphones sature) */
 /* tournage voluptueux : la page se soulève, se courbe, passe, puis retombe avec un petit rebond */
 /* tournage simple, lent, avec la page qui se tord un peu en passant */
 .leaf.turnF{animation:turnF 2.6s cubic-bezier(.45,.05,.35,1) forwards}
@@ -1222,8 +1223,21 @@ function rustle() {
     src.connect(bp).connect(g).connect(actx.destination); src.start(t + .15);
   } catch (e) {}
 }
+/* seules les feuilles autour de la page ouverte sont dessinées ; pendant un tournage on garde toutes celles qui bougent */
+const TOUCH = matchMedia("(hover:none)").matches || navigator.maxTouchPoints > 0 && matchMedia("(pointer:coarse)").matches;   // téléphone, pliable ouvert, tablette
+const lite = () => single || TOUCH;
+let wLo = 0, wHi = 0, wT = null;
+function leafWindow(a, b) { wLo = a; wHi = b; leaves.forEach((L, i) => L.classList.toggle("far", i < a - 2 || i > b + 2)); }
 function flipTo(n, fast) {
   n = Math.max(0, Math.min(N, n));
+  if (TOUCH && Math.abs(n - cur) > 8) {   // grand saut sur écran tactile : on arrive directement tout près, sans faire défiler tout le livre
+    const near = n > cur ? n - 3 : n + 3;
+    leaves.forEach((L, i) => { clearTimeout(L._t); L.classList.remove("turning", "fast", "turnF", "turnB"); L.classList.toggle("flipped", i < near); });
+    cur = near; setZ(); wLo = wHi = near;
+  }
+  leafWindow(Math.min(wLo, cur, n), Math.max(wHi, cur, n));
+  clearTimeout(wT);
+  wT = setTimeout(() => leafWindow(cur, cur), Math.abs(n - cur) * 110 + 2900);
   const steps = [];
   if (n > cur) for (let i = cur; i < n; i++) steps.push([i, true]);
   else for (let i = cur - 1; i >= n; i--) steps.push([i, false]);
@@ -1349,8 +1363,8 @@ function mobileShow() {
 function refresh() {
   mobileShow();
   const vis = visible();
-  for (let i = fp - (single ? 2 : 5); i <= fp + (single ? 4 : 8); i++) hydrate(i);
-  if (single) pageEls.forEach((el, i) => { if (i < fp - 4 || i > fp + 6) dehydrate(i); });   // téléphone : on ne garde que les pages proches (sinon la mémoire sature et le site se recharge)
+  for (let i = fp - (single ? 2 : lite() ? 4 : 5); i <= fp + (single ? 4 : lite() ? 5 : 8); i++) hydrate(i);
+  if (lite()) pageEls.forEach((el, i) => { if (i < fp - 6 || i > fp + 7) dehydrate(i); });   // téléphone : on ne garde que les pages proches (sinon la mémoire sature et le site se recharge)
   vis.forEach(i => pageEls[i].classList.add("on"));
   const leaving =[...onSet].filter(i => !vis.includes(i));
   setTimeout(() => leaving.forEach(i => { if (!visible().includes(i)) pageEls[i].classList.remove("on"); }), 2700);
@@ -1478,7 +1492,7 @@ function setPaused(p) {
 /* téléphone : écran verrouillé ou autre appli → tout s'arrête, et reprend au retour */
 let hidPause = false;
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { if (single && started && !paused) { hidPause = true; setPaused(true); } }
+  if (document.hidden) { if (lite() && started && !paused) { hidPause = true; setPaused(true); } }
   else if (hidPause) { hidPause = false; setPaused(false); }
   updateMusic();
 });
@@ -1540,7 +1554,7 @@ function currentTrack() { const vis = visible(); return trackOf(Math.max(...vis)
 function updateMusic() {
   let want = (!started || muted || musicOff || feature || paused) ? null : currentTrack();
   if (typeof moOpen !== "undefined" && moOpen) want = (muted || moVidSound) ? null : "mo";   // musique douce pendant le making of (coupée si on écoute la vidéo)
-  if (want === "silence" || (single && document.hidden)) want = null;
+  if (want === "silence" || (lite() && document.hidden)) want = null;
   if (started && !moOpen && Math.max(...visible()) >= P.length - 1) want = null;   // livre refermé (sauf making of : Céline Dion) : la musique s'arrête
   // en changeant de chanson, l'ancienne pourra être réentendue depuis le début si on revient en arrière
   const pt = started ? currentTrack() : null;
@@ -1925,6 +1939,7 @@ setInterval(() => {
 /* ---------- citation de la page 15 : la taille s'adapte pour que chaque ligne tienne ---------- */
 function fitLyrics() {
   document.querySelectorAll(".lyric").forEach(q => {
+    const lf = q.closest(".leaf"), wasFar = lf && lf.classList.contains("far"); if (wasFar) { lf.classList.remove("far"); setTimeout(() => leafWindow(wLo, wHi)); }   // page masquée : on l'affiche le temps de la mesurer
     let fs = 44;
     q.style.fontSize = fs + "px";
     const maxh = +q.dataset.maxh || 530;
@@ -1937,7 +1952,7 @@ document.fonts && document.fonts.ready.then(fitLyrics);   // une fois la police 
 /* ---------- démarrage ---------- */
 const noAnim = [book, shadow, $("#scaler"), $("#stage")];
 noAnim.forEach(el => el.style.transition = "none");
-setZ(); layout(); refresh();
+setZ(); leafWindow(0, 0); layout(); refresh();
 requestAnimationFrame(() => requestAnimationFrame(() => { noAnim.forEach(el => el.style.transition = ""); }));
 </script>
 </body>
